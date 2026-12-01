@@ -8,7 +8,10 @@ sys.path.insert(0,'/home/claude/dgm')
 from lib import *
 from parse_ol import grab, split
 
-import glyphs, json, os
+import glyphs, json, os, cardfig
+for _m in ('fig24a','fig24b','fig08a','fig08b','fig09a','fig09b'):
+    try: __import__(_m)
+    except ModuleNotFoundError: pass
 CSS = """
 /* ---- 大綱:權重樹 + 小節卡片 ---- */
 .olw{margin:14px 0 6px;width:min(1180px,calc(100vw - 24px));position:relative;
@@ -31,6 +34,14 @@ CSS = """
   padding:10px 12px 8px;display:flex;flex-direction:column;min-width:0;min-height:0;
   overflow:hidden;box-sizing:border-box}
 .oc.s2{grid-row:span 2}
+.ocg.wide{width:min(1180px,calc(100vw - 24px));position:relative;left:50%;transform:translateX(-50%);
+  grid-template-columns:repeat(auto-fill,minmax(440px,1fr));grid-auto-rows:220px}
+.ocg.wide.m{grid-auto-rows:auto}
+.oc.fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);column-gap:12px}
+.oc.fx .tx{display:flex;flex-direction:column;min-width:0;min-height:0}
+.oc.fx .fg{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;overflow:hidden}
+.oc.fx .fg svg{width:100%;height:100%;max-height:204px;display:block}
+.oc.fx.s2 .fg svg{max-height:300px}
 .oc.kg{border-color:var(--accent);background:var(--accent-soft)}
 .oc .h{font-weight:600;font-size:.93rem;line-height:1.4;margin-bottom:6px;
   display:flex;align-items:flex-start;gap:6px}
@@ -45,7 +56,9 @@ CSS = """
 .oc .pg{margin-top:auto;padding-top:4px;flex:0 0 auto;font-family:var(--font-mono);
   font-size:.7rem;color:var(--muted);opacity:.8}
 @media (max-width:640px){.ocg{grid-template-columns:1fr;grid-auto-rows:auto}
-  .oc.s2{grid-row:auto}.oc{padding:9px 10px 7px}.oc .ill{flex:0 0 64px}}
+  .oc.s2{grid-row:auto}.oc{padding:9px 10px 7px}.oc .ill{flex:0 0 64px}
+  .ocg.wide{width:calc(100vw - 20px);grid-template-columns:1fr;grid-auto-rows:auto}
+  .oc.fx{grid-template-columns:1fr}.oc.fx .fg{height:190px;margin-top:6px}}
 """
 
 ASK = {
@@ -107,8 +120,10 @@ def card(it, key='', ch='ch08', span=False, measure=False):
     raw,_,pg,kg = split(it['t'], raw=True)
     t,b = headbody(raw)
     c,l = chips(b)
-    cls='oc'+(' kg' if kg else '')+(' s2' if span and not measure else '')
+    fx = key in cardfig.FIGS
+    cls='oc'+(' fx' if fx else '')+(' kg' if kg else '')+(' s2' if span and not measure else '')
     o=[f'<div class="{cls}" data-k="{key}">']
+    if fx: o.append('<div class="tx">')
     o.append('<div class="h"><span>'+H.escape(t)+'</span>'
              +('<span class="x">國考</span>' if kg else '')+'</div>')
     if c: o.append('<div class="ch">'+''.join('<span>'+H.escape(x)+'</span>' for x in c)+'</div>')
@@ -126,6 +141,10 @@ def card(it, key='', ch='ch08', span=False, measure=False):
             for x in kl: o.append('<p class="ln">'+H.escape(x)+'</p>')
             if kp: pgs.append(kp)
         o.append('</div>')
+    if fx:
+        if pgs: o.append('<div class="pg">'+H.escape(' · '.join(pgs))+'</div>')
+        o.append('</div><div class="fg">'+cardfig.render(key)+'</div></div>')
+        return ''.join(o)
     if not measure:
         alltext = raw + ' ' + ' '.join(split(k['t'], raw=True)[0] for k in it['kids'])
         g = glyphs.ASSIGN.get(key) or glyphs.pick(ch, alltext)
@@ -206,6 +225,8 @@ def build(ch, measure=False):
         cards=[]
         for i,it in enumerate(sec['kids']):
             key=f'{ch}-{num}-{i}'
-            cards.append(card(it, key, ch, spans.get(key,0)>SPAN_AT, measure))
-        body.append('<div class="ocg'+(' m' if measure else '')+'">'+''.join(cards)+'</div>')
+            lim = 196 if key in cardfig.FIGS else SPAN_AT
+            cards.append(card(it, key, ch, spans.get(key,0)>lim, measure))
+        wide = any(f'{ch}-{num}-{i}' in cardfig.FIGS for i in range(len(sec['kids'])))
+        body.append('<div class="ocg'+(' wide' if wide else '')+(' m' if measure else '')+'">'+''.join(cards)+'</div>')
     return tree(ch,secs)+''.join(body)
