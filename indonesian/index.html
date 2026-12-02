@@ -114,6 +114,8 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .ohint{color:var(--soft);font-size:14px;padding:12px 4px}
 .tile.good{border-color:var(--ok);color:var(--ok);animation:hop .5s ease both}
 .tile.warn{border-color:light-dark(#e0a800,#ffc93c);background:light-dark(#fff7d6,#3a3010)}
+.tile.bad{border-color:var(--red);background:var(--redbg)}
+.ofb.warn{display:block;background:light-dark(#fff7d6,#3a3010);border:2px solid light-dark(#e0a800,#ffc93c)}
 @keyframes hop{0%,100%{transform:none}40%{transform:translateY(-12px)}70%{transform:translateY(2px)}}
 @media(prefers-reduced-motion:reduce){.tile.good{animation:none}}
 .tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -194,7 +196,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
   <div class="btns"><button class="btn" id="oskip">跳過</button><button class="btn p" id="ochk" style="flex:1" disabled>檢查</button></div>
 </div>
 <div class="oend" id="oend" hidden></div>
-<p class="note">玩法：看中文，依序點下方字卡排出印尼語句子；點上方已排好的字卡可以退回。字卡裡混有 2–3 個不屬於這句的干擾字。答錯的題目會在這一輪最後再出一次。標「示範句」的是數字時間單元的示範回答，「課堂筆記」是手寫筆記裡的問候問答。</p>
+<p class="note">玩法：看中文，依序點下方字卡排出印尼語句子；點上方已排好的字卡可以退回。字卡裡混有 2–3 個不屬於這句的干擾字。只錯一個地方會變黃框，可以再修正一次；錯兩個以上會變紅框並直接公布答案。答錯的題目會在這一輪最後再出一次。標「示範句」的是數字時間單元的示範回答，「課堂筆記」是手寫筆記裡的問候問答。</p>
 </div>
 </section>
 <section id="num" hidden>
@@ -577,8 +579,8 @@ function onext(){
   $("#ozh").textContent=q[1];$("#ofb").className="ofb";$("#ofb").innerHTML="";ostate="play";orender();
 }
 function orender(){
-  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map((i,k)=>`<button class="tile placed ${ostate==="fb"&&ocur.res==="ok"?"good":""} ${ocur.warn&&ocur.warn.has(i)?"warn":""}" style="${ostate==="fb"&&ocur.res==="ok"?`animation-delay:${k*90}ms`:""}" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
-  $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""} ${ocur.warn&&ocur.warn.has(t.i)&&!t.used?"warn":""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
+  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map((i,k)=>`<button class="tile placed ${ostate==="fb"&&ocur.res==="ok"?"good":""} ${ocur.mark&&ocur.warn&&ocur.warn.has(i)?ocur.mark:""}" style="${ostate==="fb"&&ocur.res==="ok"?`animation-delay:${k*90}ms`:""}" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
+  $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""} ${ocur.mark&&ocur.warn&&ocur.warn.has(t.i)&&!t.used?ocur.mark:""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
   $("#ochk").disabled=ostate==="play"&&!ocur.ans.length;$("#ochk").textContent=ostate==="play"?"檢查":"繼續";
   $("#oskip").hidden=ostate!=="play";
 }
@@ -596,21 +598,27 @@ function ocheck(skip){const q=ocur.q;
       if(!best||score>best.score){const keepG=new Set(),keepT=new Set();let a=0,c=0;
         while(a<G.length&&c<T.length){if(G[a]===T[c]){keepG.add(a);keepT.add(c);a++;c++}else if(L[a+1][c]>=L[a][c+1])a++;else c++}
         best={score,T,keepG,keepT}}}
-    ocur.ans.forEach((i,k)=>{if(!best.keepG.has(k))ocur.warn.add(i)});
+    let wrongPlaced=0;ocur.ans.forEach((i,k)=>{if(!best.keepG.has(k)){ocur.warn.add(i);wrongPlaced++}});
     const need=best.T.filter((w,c)=>!best.keepT.has(c));
-    for(const w of need){const t=ocur.tiles.find(t=>!t.used&&!ocur.warn.has(t.i)&&t.w.toLowerCase()===w);if(t)ocur.warn.add(t.i)}}
-  odone++;if(ok&&!ocur.retry)ofirst++;
+    for(const w of need){const t=ocur.tiles.find(t=>!t.used&&!ocur.warn.has(t.i)&&t.w.toLowerCase()===w);if(t)ocur.warn.add(t.i)}
+    ocur.errs=Math.max(wrongPlaced,need.length)}
+  /* 只錯一個、還沒用過補救機會：黃框，再試一次 */
+  if(!ok&&!skip&&ocur.errs===1&&!ocur.rescued){ocur.rescued=true;ocur.mark="warn";
+    $("#ofb").className="ofb warn";$("#ofb").innerHTML=`<b>差一點！</b>黃框的地方不對，調整後再按一次「檢查」。`;
+    orender();return}
+  ocur.mark=ok?"":"bad";
+  odone++;if(ok&&!ocur.retry&&!ocur.rescued)ofirst++;
   if(!ok){oqueue.push({q,retry:true});ototal++;if(!omissed.includes(q))omissed.push(q)}
   const alt=(q[3]||[]).length?`<div style="font-size:14px;margin-top:4px">也可以：${q[3].map(esc).join("／")}</div>`:"";
   $("#ofb").className="ofb "+(ok?"ok":"no");
-  $("#ofb").innerHTML=ok?`<b>答對了！</b><div class="s">${esc(q[2])}</div>${alt}`:`<b>${skip?"跳過，正確答案是：":"不對喔，正確答案是："}</b><div class="s">${esc(q[2])}</div>${alt}`;
+  $("#ofb").innerHTML=ok?`<b>${ocur.rescued?"修正成功，答對了！":"答對了！"}</b><div class="s">${esc(q[2])}</div>${alt}`:`<b>${skip?"跳過，正確答案是：":"不對喔，正確答案是："}</b><div class="s">${esc(q[2])}</div>${alt}`;
   ostate="fb";orender();speak(q[2]);
 }
 $("#ochk").addEventListener("click",()=>{if(ostate==="play"){if(ocur.ans.length)ocheck(false)}else onext()});
 $("#oskip").addEventListener("click",()=>{if(ostate==="play")ocheck(true)});
 function oend(){$("#oplay").hidden=true;
   $("#oend").hidden=false;
-  $("#oend").innerHTML=`<p class="big">${ofirst}/${ostart}</p><p>第一次就答對的題數</p>${omissed.length?`<p class="stat">答錯過：${omissed.map(q=>esc(q[1])).join("、")}</p>`:"<p>全部一次答對！</p>"}<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn p" id="oagain">再來一輪（隨機 10 題）</button>${omissed.length?'<button class="btn" id="owrong">只練答錯的</button>':""}</div>`;
+  $("#oend").innerHTML=`<p class="big">${ofirst}/${ostart}</p><p>一次就答對的題數（黃框修正後才對的不算）</p>${omissed.length?`<p class="stat">答錯過：${omissed.map(q=>esc(q[1])).join("、")}</p>`:"<p>全部一次答對！</p>"}<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn p" id="oagain">再來一輪（隨機 10 題）</button>${omissed.length?'<button class="btn" id="owrong">只練答錯的</button>':""}</div>`;
   $("#oagain").onclick=()=>oround();if(omissed.length){const m=omissed.slice();$("#owrong").onclick=()=>oround(shuffle(m))}}
 $("#osel").addEventListener("change",e=>{osc=e.target.value;oround()});
 
