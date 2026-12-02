@@ -9,7 +9,7 @@ from lib import *
 from parse_ol import grab, split
 
 import glyphs, json, os, cardfig
-for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f'):
+for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f','fig09g','fig09h','fig09i'):
     try: __import__(_m)
     except ModuleNotFoundError: pass
 CSS = """
