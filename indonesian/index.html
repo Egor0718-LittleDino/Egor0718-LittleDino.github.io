@@ -97,6 +97,26 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .n{min-height:72px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:clamp(22px,6vw,30px);font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s,background .15s}
 .n.ok{border-color:var(--ok);background:var(--okbg)}.n.bad{border-color:var(--red);background:var(--redbg)}
 .warn{font-size:14px;color:var(--red);text-align:center}
+.ord{max-width:620px;margin:0 auto}
+.obar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.obar i{display:block;height:100%;background:var(--ok);border-radius:7px;transition:width .3s}
+.oq{font-size:13px;font-weight:700;color:var(--soft);margin:0 0 4px}
+.oq .ex{margin-left:6px}
+.ozh{font:800 clamp(20px,5vw,26px)/1.3 "Noto Sans TC",sans-serif;margin:0 0 14px}
+.oans{min-height:112px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:10px 0;border-top:2px solid var(--line);border-bottom:2px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0 55px,var(--line) 55px 57px)}
+.obank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0}
+.tile{font-family:inherit;font-size:17px;font-weight:600;min-height:46px;padding:0 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.tile:active{transform:translateY(2px);border-bottom-width:2px}
+.tile.used{visibility:hidden}
+.tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ofb{border-radius:14px;padding:14px 16px;margin:10px 0;display:none}
+.ofb.ok{display:block;background:var(--okbg);border:2px solid var(--ok)}
+.ofb.no{display:block;background:var(--redbg);border:2px solid var(--red)}
+.ofb b{display:block;font-size:17px;margin-bottom:4px}.ofb .s{font-weight:700}
+.oend{text-align:center;padding:24px 0}.oend .big{font-size:44px;font-weight:800;margin:0}
+.btn.w100{width:100%;min-height:52px;font-size:17px}
+.btn:disabled{opacity:.4;cursor:default}
+
 </style>
 </head>
 <body>
@@ -106,6 +126,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 <div class="pages" role="group" aria-label="頁面">
   <button data-p="game" aria-pressed="true">連連看</button>
   <button data-p="words" aria-pressed="false">單字區</button>
+  <button data-p="order" aria-pressed="false">排序</button>
   <button data-p="num" aria-pressed="false">數字聽力</button>
 </div>
 
@@ -149,6 +170,25 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 <p class="note">點任一列會念出印尼語。紅色「12/3 考試」與綠色「12/24 考試」標出兩次課堂測驗的範圍；「課堂筆記」是手寫筆記裡的其他單字（重複的已略過）。標「補充」的是筆記沒有逐字列出、但寫了「要認得」的星期、月份、數字。詞性：名＝名詞、動＝動詞、形＝形容詞、副＝副詞、介＝介系詞、連＝連接詞、代＝代名詞、疑＝疑問詞、數＝數詞、語＝語氣詞、口＝口語用法。</p>
 </section>
 
+<section id="order" hidden>
+<div class="ord">
+<div class="bar"><label for="osel" class="stat">範圍</label><select id="osel">
+  <option value="all">全部句子</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>
+  <option value="b">基本句型・12/3</option><option value="n">數字時間・12/3</option><option value="t">交通問路・12/24</option><option value="l">生活・12/24</option><option value="c">課堂筆記問答</option>
+</select></div>
+<div class="obar"><i id="oprog" style="width:0"></i></div>
+<div id="oplay">
+  <p class="oq" id="otag"></p>
+  <p class="ozh" id="ozh"></p>
+  <div class="oans" id="oans" aria-label="你的答案"></div>
+  <div class="obank" id="obank" aria-label="字卡"></div>
+  <div class="ofb" id="ofb" aria-live="polite"></div>
+  <div class="btns"><button class="btn" id="oskip">跳過</button><button class="btn p" id="ochk" style="flex:1" disabled>檢查</button></div>
+</div>
+<div class="oend" id="oend" hidden></div>
+<p class="note">玩法：看中文，依序點下方字卡排出印尼語句子；點上方已排好的字卡可以退回。字卡裡混有 2–3 個不屬於這句的干擾字。答錯的題目會在這一輪最後再出一次。標「示範句」的是數字時間單元的示範回答，「課堂筆記」是手寫筆記裡的問候問答。</p>
+</div>
+</section>
 <section id="num" hidden>
 <div class="bar"><div class="seg" id="nr" role="group" aria-label="數字範圍">
   <button data-r="0" aria-pressed="true">1–20</button>
@@ -469,11 +509,96 @@ $("#slow").addEventListener("click",()=>speak(idn(ans),.6));
 $("#nnext").addEventListener("click",nq);
 $("#nr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nr=+b.dataset.r;document.querySelectorAll("#nr button").forEach(x=>x.setAttribute("aria-pressed",x===b));nq()});
 
+/* ---------- 排序題 ---------- */
+const OD=[
+ ["b","這是什麼？","Apa ini?",["Ini apa?"]],["b","那是什麼？","Apa itu?",["Itu apa?"]],
+ ["b","你是台灣人嗎？","Apakah kamu orang Taiwan?",["Kamu orang Taiwan tidak?","Kamu orang Taiwan gak?"]],
+ ["b","你是印尼人嗎？","Kamu orang Indonesia tidak?",["Apakah kamu orang Indonesia?","Kamu orang Indonesia gak?"]],
+ ["b","我不是台灣人。","Saya bukan orang Taiwan."],["b","我不是印尼人。","Saya bukan orang Indonesia."],
+ ["b","不要","tidak mau",["gak mau"]],["b","沒有","tidak ada",["gak ada"]],
+ ["n","這個多少（錢）？","Ini berapa?"],["n","價格多少？","Harganya berapa?"],["n","幾號？","Nomor berapa?"],
+ ["n","現在幾點？","Jam berapa sekarang?",["Sekarang jam berapa?"]],["n","火車幾點出發？","Jam berapa kereta api berangkat?"],
+ ["n","你通常幾點起床？","Biasanya kamu bangun tidur jam berapa?"],["n","幾點下班？","Jam berapa pulang kerja?"],
+ ["n","你在這裡已經幾小時？","Kamu di sini sudah berapa jam?"],["n","今天幾號？","Hari ini tanggal berapa?"],
+ ["n","待會下午要去哪裡？","Mau ke mana nanti sore?",["Nanti sore mau ke mana?"]],["n","要去市區。","Mau ke kota."],
+ ["n","你剛才早上吃了什麼？","Kamu makan apa tadi pagi?",["Tadi pagi kamu makan apa?"]],["n","你何時將會到？","Kapan kamu akan sampai?"],
+ ["n","你何時出發？","Kapan kamu berangkat?"],["n","你何時要去印尼？","Kapan kamu mau ke Indonesia?"],
+ ["n","這個五千印尼盾。","Ini lima ribu rupiah.",0,1],["n","價格是兩萬印尼盾。","Harganya dua puluh ribu rupiah.",0,1],
+ ["n","現在早上十點。","Sekarang jam sepuluh pagi.",0,1],["n","火車下午兩點出發。","Kereta api berangkat jam dua siang.",0,1],
+ ["n","我通常早上六點起床。","Biasanya saya bangun jam enam pagi.",0,1],["n","我下午五點下班。","Saya pulang kerja jam lima sore.",0,1],
+ ["n","我在這裡已經兩小時了。","Saya di sini sudah dua jam.",0,1],["n","今天是十一月二十六日。","Hari ini tanggal dua puluh enam November.",0,1],
+ ["n","待會下午我要去市場。","Nanti sore saya mau ke pasar.",["Saya mau ke pasar nanti sore."],1],["n","我今天早上吃了炒飯。","Tadi pagi saya makan nasi goreng.",["Saya makan nasi goreng tadi pagi."],1],
+ ["n","我明天晚上會到。","Saya akan sampai besok malam.",0,1],["n","我星期一出發。","Saya berangkat hari Senin.",0,1],
+ ["n","我十二月要去印尼。","Saya mau ke Indonesia bulan Desember.",0,1],
+ ["t","費用多少？","Biayanya berapa?"],["t","車費多少？","Ongkosnya berapa?"],["t","如果我買多，可以減價嗎？","Bisa kurang kalau saya beli banyak?"],
+ ["t","可以便宜一點嗎？","Bisa murah sedikit?"],["t","多久？","Berapa lama?"],["t","多遠？","Berapa jauh?"],
+ ["t","從這裡到那裡，搭什麼？","Dari sini ke sana naik apa?"],["t","如果要去機場，應該搭什麼？","Kalau mau ke bandara, harus naik apa?"],
+ ["t","你可以搭火車。","Kamu bisa naik kereta api."],["t","你可以搭飛機。","Kamu bisa naik pesawat."],
+ ["t","如果去萬隆，搭火車比較快。","Kalau ke Bandung, naik kereta api lebih cepat."],["t","如果去萬隆，搭火車最舒適。","Kalau ke Bandung, naik kereta api paling nyaman."],
+ ["t","如果要去銀行，經過哪裡？","Kalau mau ke bank, lewat mana?"],["t","直走","Jalan lurus."],["t","左轉","Belok kiri."],["t","右轉","Belok kanan."],["t","可以幫你什麼？","Bisa dibantu?"],
+ ["l","我點一個炒飯和一杯柳橙汁。","Saya pesan nasi goreng satu sama jus jeruk satu."],["l","哪一個不辣？","Yang mana tidak pedas?"],
+ ["l","我只吃蔬菜。","Saya makan sayur saja."],["l","不要加辣椒醬喔。","Gak pakai sambal ya.",["Tidak pakai sambal ya."]],
+ ["l","可以要湯匙和叉子嗎？","Boleh minta sendok dan garpu?"],["l","請給我帳單。","Minta bon."],["l","請稍候／等一下。","Tunggu sebentar."],
+ ["l","冷氣已經壞了。","AC sudah rusak."],["l","有什麼問題嗎？","Ada masalah apa?"],["l","這食物不新鮮。","Makanan ini tidak segar."],
+ ["l","應該在哪裡付錢？","Harus bayar di mana?"],["l","在收銀處支付。","Bayar di kasir."],["l","可以用信用卡付錢嗎？","Boleh bayar pakai kartu kredit?"],
+ ["l","只能用現金付錢。","Bayar pakai uang tunai saja."],["l","正在做什麼？","Sedang apa?",["Lagi apa?"]],["l","先來坐坐。","Mampir dulu."],
+ ["l","下次好了。","Lain kali saja."],["l","來一起吃！","Ayo makan bareng!"],["l","還（仍然）飽。","Masih kenyang."],
+ ["c","你好嗎？","Apa kabar?"],["c","我很好。那你呢？","Kabar baik. Kalau kamu?"],["c","我也很好。","Saya juga baik."],
+ ["c","你叫什麼名字？","Nama kamu siapa?",["Siapa nama kamu?"]],["c","吃過了嗎？","Sudah makan belum?"],["c","想吃什麼？","Mau makan apa?"],
+ ["c","你的興趣是什麼？","Hobi kamu apa?"],["c","有男／女朋友了嗎？","Sudah punya pacar belum?"],["c","還沒，還是單身。","Belum, masih single."],
+ ["c","你住在哪裡？","Kamu tinggal di mana?"],["c","你在哪裡出生？","Kamu lahir di mana?"],["c","你是哪裡人？","Kamu orang mana?"],
+ ["c","你工作還是讀大學？","Kamu kerja atau kuliah?"],["c","沒關係。","Tidak apa-apa."],["c","生日快樂","Selamat ulang tahun."],["c","很高興認識你","Salam kenal."]
+];
+const PROPER=new Set(["taiwan","indonesia","bandung","november","desember","senin","ac"]);
+const otok=s=>s.replace(/[?.!,]/g," ").split(/\s+/).filter(Boolean);
+const oshow=w=>PROPER.has(w.toLowerCase())?(w.toLowerCase()==="ac"?"AC":w):w.toLowerCase();
+let ostart=0,osc="all",oqueue=[],ocur=null,odone=0,ototal=0,ofirst=0,omissed=[],ostate="play",oseen=new Set();
+const oin=(q,sc)=>sc==="all"||sc===q[0]||(sc==="d3"&&EXAM[q[0]]==="12/3")||(sc==="d24"&&EXAM[q[0]]==="12/24");
+function oround(list){const pool=list||shuffle(OD.filter(q=>oin(q,osc))).slice(0,10);
+  oqueue=pool.map(q=>({q,retry:false}));ototal=oqueue.length;ostart=ototal;odone=0;ofirst=0;omissed=[];oseen=new Set();
+  $("#oend").hidden=true;$("#oplay").hidden=false;onext()}
+function onext(){
+  $("#oprog").style.width=(ototal?odone/ototal*100:0)+"%";
+  if(!oqueue.length){oend();return}
+  ocur=oqueue.shift();const q=ocur.q;
+  const toks=otok(q[2]).map(oshow),low=new Set(toks.map(t=>t.toLowerCase()));
+  const others=shuffle([...new Set(OD.filter(x=>x[0]===q[0]&&x!==q).flatMap(x=>otok(x[2]).map(oshow)))].filter(t=>!low.has(t.toLowerCase())));
+  const nd=toks.length<=2?2:3;
+  ocur.tiles=shuffle([...toks,...others.slice(0,nd)]).map((w,i)=>({w,i,used:false}));ocur.ans=[];
+  $("#otag").innerHTML=`${esc(F[q[0]]==="課堂筆記"?"課堂筆記":F[q[0]])}${q[4]?"・示範句":""}${ocur.retry?"・再練一次":""}${EXAM[q[0]]?`<span class="ex ${EXAM[q[0]]==="12/24"?"e24":""}">${EXAM[q[0]]}</span>`:""}`;
+  $("#ozh").textContent=q[1];$("#ofb").className="ofb";$("#ofb").innerHTML="";ostate="play";orender();
+}
+function orender(){
+  $("#oans").innerHTML=ocur.ans.map(i=>`<button class="tile" data-a="${i}">${esc(ocur.tiles[i].w)}</button>`).join("");
+  $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
+  $("#ochk").disabled=ostate==="play"&&!ocur.ans.length;$("#ochk").textContent=ostate==="play"?"檢查":"繼續";
+  $("#oskip").hidden=ostate!=="play";
+}
+$("#obank").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||ostate!=="play")return;const t=ocur.tiles[+b.dataset.b];if(t.used)return;t.used=true;ocur.ans.push(t.i);orender();speak(t.w)});
+$("#oans").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||ostate!=="play")return;const i=+b.dataset.a;ocur.ans=ocur.ans.filter(x=>x!==i);ocur.tiles[i].used=false;orender()});
+function ocheck(skip){const q=ocur.q;
+  const got=ocur.ans.map(i=>ocur.tiles[i].w.toLowerCase()).join(" ");
+  const ok=!skip&&[q[2],...(q[3]||[])].some(s=>otok(s).map(w=>w.toLowerCase()).join(" ")===got);
+  odone++;if(ok&&!ocur.retry)ofirst++;
+  if(!ok){oqueue.push({q,retry:true});ototal++;if(!omissed.includes(q))omissed.push(q)}
+  const alt=(q[3]||[]).length?`<div style="font-size:14px;margin-top:4px">也可以：${q[3].map(esc).join("／")}</div>`:"";
+  $("#ofb").className="ofb "+(ok?"ok":"no");
+  $("#ofb").innerHTML=ok?`<b>答對了！</b><div class="s">${esc(q[2])}</div>${alt}`:`<b>${skip?"跳過，正確答案是：":"不對喔，正確答案是："}</b><div class="s">${esc(q[2])}</div>${alt}`;
+  ostate="fb";orender();speak(q[2]);
+}
+$("#ochk").addEventListener("click",()=>{if(ostate==="play"){if(ocur.ans.length)ocheck(false)}else onext()});
+$("#oskip").addEventListener("click",()=>{if(ostate==="play")ocheck(true)});
+function oend(){$("#oplay").hidden=true;
+  $("#oend").hidden=false;
+  $("#oend").innerHTML=`<p class="big">${ofirst}/${ostart}</p><p>第一次就答對的題數</p>${omissed.length?`<p class="stat">答錯過：${omissed.map(q=>esc(q[1])).join("、")}</p>`:"<p>全部一次答對！</p>"}<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn p" id="oagain">再來一輪（隨機 10 題）</button>${omissed.length?'<button class="btn" id="owrong">只練答錯的</button>':""}</div>`;
+  $("#oagain").onclick=()=>oround();if(omissed.length){const m=omissed.slice();$("#owrong").onclick=()=>oround(shuffle(m))}}
+$("#osel").addEventListener("change",e=>{osc=e.target.value;oround()});
+
 /* ---------- 頁面切換 ---------- */
 document.querySelector(".pages").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   document.querySelectorAll(".pages button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  for(const p of["game","words","num"])$("#"+p).hidden=b.dataset.p!==p;
-  if(b.dataset.p==="game")draw();if(b.dataset.p==="num"&&!ans)nq()});
+  for(const p of["game","words","order","num"])$("#"+p).hidden=b.dataset.p!==p;
+  if(b.dataset.p==="game")draw();if(b.dataset.p==="num"&&!ans)nq();if(b.dataset.p==="order"&&!ocur)oround()});
 renderWords();setup();
 }
 </script>
