@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>印尼語連連看</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Noto+Sans+TC:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom drill, quick and clear
+   IDEA: a matching worksheet that grades itself, plus a pocket glossary and a listening drill
+   PICTURE: the board itself — two columns of cards joined by coloured lines
+   COLOUR and TYPE: Indonesian red + warm white, teal for correct; Plus Jakarta Sans + Noto Sans TC
+   LAYOUT: title, page tabs, unit/mode/group tabs, board; glossary as grouped rows; listening as big number buttons */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f2,#1a1414);--card:light-dark(#ffffff,#2a2121);--ink:light-dark(#1e1616,#f4ecea);
+--soft:light-dark(#6d5f5c,#bfaeaa);--line:light-dark(#e6dcd5,#3d3131);
+--red:light-dark(#c8102e,#ff5a6e);--redbg:light-dark(#fde7ea,#4a1d24);
+--ok:light-dark(#0d7a6f,#4fd1bf);--okbg:light-dark(#e2f4f1,#123a35);--sel:light-dark(#1e1616,#f4ecea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 48px}
+header{border-bottom:3px solid var(--red);padding-bottom:12px;margin-bottom:12px}
+h1{font:800 clamp(26px,5vw,40px)/1.08 "Plus Jakarta Sans","Noto Sans TC",sans-serif;margin:0;text-wrap:balance}
+h1 span{display:block;font-size:15px;font-weight:600;color:var(--soft);margin-top:6px}
+.pages{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--line);margin-bottom:12px}
+.pages button{border:0;background:none;color:var(--soft);font-family:inherit;font-size:17px;font-weight:800;min-height:46px;padding:0 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.pages button[aria-pressed=true]{color:var(--red);border-color:var(--red)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1;padding:0 13px;min-height:40px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002;color:var(--red)}
+.seg button .d{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:middle;visibility:hidden}
+.seg button.done .d{visibility:visible}
+select{font-family:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:100%}
+.heads{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);font-size:13px;color:var(--soft);font-weight:600;margin:14px 0 6px}
+.board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}
+@media(min-width:640px){.board,.heads{grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.col.l{grid-column:1}.col.r{grid-column:3}
+svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.c{position:relative;flex:1 0 auto;display:flex;align-items:center;gap:8px;text-align:left;width:100%;min-height:64px;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;line-height:1.35;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.c b{flex:none;font-size:12px;font-weight:800;color:var(--soft);width:20px}
+.c::after{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--line)}
+.l .c::after{right:-6px}.r .c::after{left:-6px}
+.c.big{font-size:17px;font-weight:700}
+.c:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.c.sel{border-color:var(--sel);transform:translateY(-1px);box-shadow:0 3px 10px #0002}
+.c.sel::after{background:var(--sel)}
+.c.ok{border-color:var(--ok);background:var(--okbg);cursor:default}
+.c.ok::after{background:var(--ok)}
+.c.bad{border-color:var(--red);background:var(--redbg);animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.c,.c.bad,.n{transition:none;animation:none}}
+.zh{font-family:"Noto Sans TC",sans-serif}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.stat{font-size:15px;color:var(--soft)}.stat strong{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;line-height:1;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer}
+.btn.p{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,.seg button:focus-visible,.pages button:focus-visible,.w:focus-visible,.n:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.win{display:none;margin-top:16px;padding:16px;border-radius:14px;background:var(--okbg);border:2px solid var(--ok)}
+.win.show{display:block}.win p{margin:0 0 10px;font-weight:600}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+[hidden]{display:none!important}
+input[type=search]{width:100%;font-family:inherit;font-size:16px;min-height:46px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:6px 0 4px}
+input[type=search]:focus{outline:none;border-color:var(--red)}
+.cat h2{font-size:18px;font-weight:800;margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.cat h2 small{font-size:13px;color:var(--soft);font-weight:600;margin-left:6px}
+.w{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;color:var(--ink);font-family:inherit;font-size:16px;cursor:pointer}
+.w:hover{background:var(--card)}
+.w .id{font-weight:800}
+.w .zh{line-height:1.4}
+.w .t{font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.w .t.s{color:var(--ok);border-color:var(--ok)}
+@media(max-width:480px){.w{grid-template-columns:minmax(0,1fr) auto}.w .zh{grid-column:1/-1;grid-row:2}}
+.empty{color:var(--soft);padding:20px 4px}
+.ex{display:inline-block;font-size:12px;font-weight:800;line-height:1;color:#fff;background:var(--red);border-radius:6px;padding:4px 6px;margin-left:8px;vertical-align:middle;font-style:normal}
+.ex.e24{background:var(--ok)}
+.vbox{margin-top:16px}
+.vbox>h3{font-size:16px;font-weight:800;margin:0 0 8px}
+.vbox>h3 small{font-size:13px;color:var(--soft);font-weight:600;margin-left:6px}
+.vhint{font-size:14px;color:var(--soft);border:2px dashed var(--line);border-radius:14px;padding:14px;margin:0}
+.vc{background:var(--card);border:2px solid var(--line);border-left:5px solid var(--ok);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.vc .s{font-weight:700;line-height:1.4}.vc .s2{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.vw{display:flex;flex-wrap:wrap;gap:6px}
+.vw button{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 10px;min-height:36px;font-family:inherit;font-size:15px;cursor:pointer;text-align:left}
+.vw button b{font-weight:800}.vw button span{font-family:"Noto Sans TC",sans-serif;color:var(--soft);font-size:14px}
+.vw button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.listen{display:flex;flex-direction:column;align-items:center;gap:14px;margin:18px 0 8px}
+.play{width:132px;height:132px;border-radius:50%;border:0;background:var(--red);color:#fff;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 0 light-dark(#8e0b20,#a8323f)}
+.play:active{transform:translateY(4px);box-shadow:0 4px 0 light-dark(#8e0b20,#a8323f)}
+.play:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.spell{min-height:28px;font-size:18px;font-weight:700;text-align:center}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:520px}
+.n{min-height:72px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-family:inherit;font-size:clamp(22px,6vw,30px);font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;transition:border-color .15s,background .15s}
+.n.ok{border-color:var(--ok);background:var(--okbg)}.n.bad{border-color:var(--red);background:var(--redbg)}
+.warn{font-size:14px;color:var(--red);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>印尼語連連看<span>115-1 初級醫用印尼語・考試複習</span></h1></header>
+
+<div class="pages" role="group" aria-label="頁面">
+  <button data-p="game" aria-pressed="true">連連看</button>
+  <button data-p="words" aria-pressed="false">單字區</button>
+  <button data-p="num" aria-pressed="false">數字聽力</button>
+</div>
+
+<section id="game">
+<div class="bar"><div class="seg" id="units" role="group" aria-label="單元"></div></div>
+<div class="bar"><div class="seg" id="modes" role="group" aria-label="配對模式">
+  <button data-m="zh" aria-pressed="true">對中文翻譯<i class="d"></i></button>
+  <button data-m="ans" aria-pressed="false">對印尼語回答<i class="d"></i></button>
+</div></div>
+<div class="bar"><div class="seg" id="groups" role="group" aria-label="題組"></div></div>
+<div class="bar" id="wbar" hidden>
+  <label for="wsel" class="stat">範圍</label>
+  <select id="wsel"></select>
+</div>
+
+<div class="heads"><div id="lh">印尼語原句</div><div></div><div id="rh">中文意思</div></div>
+<div class="board" id="board">
+  <svg class="lines" id="svg" aria-hidden="true"></svg>
+  <div class="col l" id="L"></div>
+  <div class="col r" id="R"></div>
+</div>
+
+<div class="vbox" id="vbox"><h3>這組句子的單字<small id="vcount"></small></h3><div id="vlist"></div></div>
+<div class="win" id="win"><p id="wint"></p><div class="btns"><button class="btn p" id="next">下一組</button><button class="btn" id="again">這組再玩一次</button></div></div>
+
+<div class="foot">
+  <div class="stat" id="stat"></div>
+  <div class="btns">
+    <button class="btn" id="voice" aria-pressed="true">發音：開</button>
+    <button class="btn" id="show">看答案</button>
+    <button class="btn" id="shuf">重新打亂</button>
+  </div>
+</div>
+<p class="note">玩法：先點左邊，再點右邊對應的卡片（反過來也行）。配對成功會連線並念出印尼語。數字時間單元的「印尼語回答」為示範答句，數字與時間可自由替換；第 11 句本身是回答句，所以配對的是它的問句。交通問路單元已拿掉與數字時間重複的 Harganya berapa?。「單字」單元每組隨機抽 5 個，同一組不會出現意思相同的字。</p>
+</section>
+
+<section id="words" hidden>
+<input type="search" id="q" placeholder="搜尋印尼語或中文，例如 belok、付錢" aria-label="搜尋單字">
+<div class="seg" id="wf" role="group" aria-label="單字範圍" style="margin-top:6px"></div>
+<div id="wl"></div>
+<p class="note">點任一列會念出印尼語。紅色「12/3 考試」與綠色「12/24 考試」標出兩次課堂測驗的範圍；「課堂筆記」是手寫筆記裡的其他單字（重複的已略過）。標「補充」的是筆記沒有逐字列出、但寫了「要認得」的星期、月份、數字。詞性：名＝名詞、動＝動詞、形＝形容詞、副＝副詞、介＝介系詞、連＝連接詞、代＝代名詞、疑＝疑問詞、數＝數詞、語＝語氣詞、口＝口語用法。</p>
+</section>
+
+<section id="num" hidden>
+<div class="bar"><div class="seg" id="nr" role="group" aria-label="數字範圍">
+  <button data-r="0" aria-pressed="true">1–20</button>
+  <button data-r="1" aria-pressed="false">21–100</button>
+  <button data-r="2" aria-pressed="false">百位</button>
+  <button data-r="3" aria-pressed="false">千～百萬</button>
+</div></div>
+<div class="listen">
+  <button class="play" id="play">按我聽</button>
+  <div class="spell" id="spell" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+  <div class="btns"><button class="btn" id="nnext">下一題</button><button class="btn" id="slow">慢速再聽</button></div>
+  <div class="stat" id="nstat"></div>
+  <p class="warn" id="nowarn" hidden>這台裝置找不到印尼語語音，會用預設語音念，發音可能不準。可到手機設定 → 文字轉語音，下載印尼語（Bahasa Indonesia）。</p>
+</div>
+<p class="note">聽到數字後點出正確答案，答完會顯示印尼語拼法。記法：belas＝十幾、puluh＝幾十、ratus＝百、ribu＝千、juta＝百萬；開頭的 se- 表示「一」（seratus 一百、seribu 一千、sejuta 一百萬）。</p>
+</section>
+</div>
+
+<script>
+{
+/* ---------- 數字轉印尼語 ---------- */
+const D=["nol","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan"];
+function idn(n){
+  if(n<10)return D[n];
+  if(n===10)return"sepuluh";if(n===11)return"sebelas";
+  if(n<20)return D[n-10]+" belas";
+  const j=(a,b)=>b?a+" "+idn(b):a;
+  if(n<100)return j(D[Math.floor(n/10)]+" puluh",n%10);
+  if(n<1000){const h=Math.floor(n/100);return j(h===1?"seratus":D[h]+" ratus",n%100)}
+  if(n<1e6){const t=Math.floor(n/1000);return j(t===1?"seribu":idn(t)+" ribu",n%1000)}
+  const m=Math.floor(n/1e6);return j(m===1?"sejuta":idn(m)+" juta",n%1e6);
+}
+const fmt=n=>n.toLocaleString("en-US");
+
+/* ---------- 句子單元 ---------- */
+const U=[
+ {name:"基本句型",date:"12/3",q:[
+  ["Apa ini? / Ini apa?","這是什麼？"],
+  ["Apa itu? / Itu apa?","那是什麼？"],
+  ["Apakah kamu orang Taiwan / Indonesia? ＝ Kamu orang Taiwan / Indonesia tidak (gak)?","你是否是台灣人／印尼人？"],
+  ["Saya bukan orang Taiwan / Indonesia.","我不是台灣人／印尼人。"],
+  ["tidak mau ＝ gak mau","不要"],
+  ["tidak ada ＝ gak ada","沒有"]]},
+ {name:"數字時間",date:"12/3",ans:true,q:[
+  ["Ini berapa?","這個多少（錢）？","Ini lima ribu rupiah."],
+  ["Harganya berapa?","價格多少？","Harganya dua puluh ribu rupiah."],
+  ["Nomor berapa?","幾號？","Nomor tujuh."],
+  ["Jam berapa sekarang?","現在幾點？","Sekarang jam sepuluh pagi."],
+  ["Jam berapa kereta api berangkat?","火車幾點出發？","Kereta api berangkat jam dua siang."],
+  ["Biasanya kamu bangun tidur jam berapa?","你通常幾點起床？","Biasanya saya bangun jam enam pagi."],
+  ["Jam berapa pulang kerja?","幾點下班？","Saya pulang kerja jam lima sore."],
+  ["Kamu di sini sudah berapa jam?","你在這裡已經幾小時？","Saya di sini sudah dua jam."],
+  ["Hari ini tanggal berapa?","今天幾號？","Hari ini tanggal dua puluh enam November."],
+  ["Mau ke mana nanti sore?","待會下午要去哪裡？","Nanti sore saya mau ke pasar."],
+  ["Mau ke kota.","要去市區。","Mau ke mana?"],
+  ["Kamu makan apa tadi pagi?","你剛才早上吃了什麼？","Tadi pagi saya makan nasi goreng."],
+  ["Kapan kamu akan sampai?","你何時將會到？","Saya akan sampai besok malam."],
+  ["Kapan kamu berangkat?","你何時出發？","Saya berangkat hari Senin."],
+  ["Kapan kamu mau ke Indonesia?","你何時要去印尼？","Saya mau ke Indonesia bulan Desember."]]},
+ {name:"交通問路",date:"12/24",q:[
+  ["Biayanya berapa?","費用多少？"],
+  ["Ongkosnya berapa?","車費（郵資、運費）多少？"],
+  ["Bisa kurang kalau saya beli banyak?","如果我買多，可以減價嗎？"],
+  ["Bisa murah sedikit?","可以便宜一點嗎？"],
+  ["Berapa lama?","多久？"],
+  ["Berapa jauh?","多遠？"],
+  ["Dari sini ke sana naik apa?","從這裡到那裡，搭什麼？"],
+  ["Kalau mau ke bandara, harus naik apa?","如果要去機場，應該搭什麼？"],
+  ["Kamu bisa naik bus / kereta api / pesawat.","你可以搭巴士／火車／飛機。"],
+  ["Kalau ke Bandung, naik kereta api (lebih / paling) cepat / lambat / nyaman / enak / bagus.","如果去萬隆，搭火車（比較／最）快／慢／舒適／舒服／好。"],
+  ["Kalau mau ke bank, lewat mana?","如果要去銀行，經過哪裡？"],
+  ["Jalan lurus.","直走。"],
+  ["Belok kiri.","左轉。"],
+  ["Belok kanan.","右轉。"],
+  ["Bisa dibantu?","可以幫你什麼？"]]},
+ {name:"生活",date:"12/24",q:[
+  ["Saya pesan nasi goreng satu sama jus jeruk satu.","我點一個炒飯和一杯柳橙汁。"],
+  ["Yang mana tidak pedas?","哪一個不辣？"],
+  ["Saya makan sayur saja.","我只吃蔬菜。"],
+  ["Gak pakai sambal ya.","不要加辣椒醬喔。"],
+  ["Boleh minta sendok dan garpu?","可以要湯匙和叉子嗎？"],
+  ["Minta bon.","請給我帳單。"],
+  ["Tunggu sebentar.","請稍候／等一下。"],
+  ["AC sudah rusak.","冷氣已經壞了。"],
+  ["Ada masalah apa?","有什麼問題嗎？"],
+  ["Makanan ini tidak segar.","這食物不新鮮。"],
+  ["Harus bayar di mana?","應該在哪裡付錢？"],
+  ["Bayar di kasir.","在收銀處支付。"],
+  ["Boleh bayar pakai kartu kredit?","可以用信用卡付錢嗎？"],
+  ["Bayar pakai uang tunai saja.","只能用現金付錢。"],
+  ["Sedang apa? / Lagi apa?","正在做什麼？"],
+  ["Mampir dulu.","先來坐坐。"],
+  ["Lain kali saja.","下次好了。"],
+  ["Ayo makan bareng!","來一起吃！"],
+  ["Masih kenyang.","還（仍然）飽。"]]},
+ {name:"單字",words:true,q:[]}
+];
+
+/* ---------- 單字資料 f: b基本 n數字時間 t交通問路 l生活 ---------- */
+const F={b:"基本",n:"數字時間",t:"交通問路",l:"生活",c:"課堂筆記"};
+const EXAM={b:"12/3",n:"12/3",t:"12/24",l:"12/24"};
+const inScope=(sc,c,ci)=>sc==="all"||sc===c.f||sc==="c"+ci||(sc==="d3"&&EXAM[c.f]==="12/3")||(sc==="d24"&&EXAM[c.f]==="12/24");
+const W=[
+ {f:"b",h:"人稱代名詞",w:[["saya","我","代"],["aku","我（口語，對熟人）","代"],["kamu","你","代"],["dia","他／她","代"],["kita","我們（包含聽話的人）","代"],["kami","我們（不包含聽話的人）","代"],["kalian","你們","代"],["mereka","他們","代"]]},
+ {f:"b",h:"食物",w:[["nasi","飯","名"],["nasi goreng","炒飯","名"],["mi / mie","麵","名"],["bakso","肉丸","名"],["tahu","豆腐；知道（動詞）","名"],["tempe","天貝（黃豆餅）","名"],["sayur","蔬菜","名"],["ayam","雞","名"],["sambal","辣椒醬","名"]]},
+ {f:"b",h:"飲料",w:[["es teh","冰茶","名"],["kopi panas","熱咖啡","名"],["susu","牛奶","名"],["jus jeruk","柳橙汁","名"]]},
+ {f:"b",h:"人・物・地方",w:[["baju","衣服","名"],["mobil","車","名"],["kereta api","火車","名"],["rumah","屋子／家","名"],["rumah makan","餐廳","名"],["rumah sakit","醫院","名"],["ayah","爸爸","名"],["ibu","媽媽；女士（Ms.）","名"],["orang tua","老人／父母","名"],["orang asing","外國人","名"],["pintu","門","名"],["uang","錢","名"],["buku","書","名"],["kamus","字典","名"]]},
+ {f:"b",h:"形容詞",w:[["enak","好吃的、美味","形"],["cantik","美麗的","形"]]},
+ {f:"b",h:"句型關鍵字",w:[["apa","什麼","疑"],["ini","這、這個（放在名詞後：buku ini 這本書）","代"],["itu","那、那個（放在名詞後：buku itu 那本書）","代"],["apakah","是否（放句首，變成是非問句）","疑"],["orang","人","名"],["tidak","不","副"],["gak","不（＝tidak）","口"],["bukan","不是（否定名詞）","副"],["mau","要、想要","動"],["ada","有","動"]]},
+ {f:"n",h:"需拼讀單字",w:[["pertama","第一","數"],["kedua","第二","數"],["setengah","一半","數"],["anak","小孩","名"]]},
+ {f:"n",h:"日・週・月・年",w:[["hari","日子、天","名"],["tanggal","日期","名"],["minggu","週","名"],["bulan","月","名"],["tahun","年、歲","名"],["minggu ini","這星期","副"],["bulan lalu","上個月","副"],["tahun depan","明年","副"],["hari ini","今天","副"],["besok","明天","副"],["kemarin","昨天","副"]]},
+ {f:"n",h:"時間副詞",w:[["tadi","剛才","副"],["sekarang","現在","副"],["nanti","待會","副"],["baru","才剛、新","副"],["sebentar","等一下、一陣子","副"],["lagi","再、（正在）","副"],["biasanya","通常","副"],["kira-kira","差不多","副"]]},
+ {f:"n",h:"必考句型裡的字",w:[["berapa","多少、幾","疑"],["jam","點鐘；小時","名"],["nomor","號碼","名"],["harga","價格","名"],["berangkat","出發","動"],["bangun tidur","起床","動"],["pulang","回（家）","動"],["kerja","工作","動"],["sudah","已經","副"],["kapan","何時","疑"],["akan","將會","副"],["sampai","到達","動"],["kota","市區、城市","名"],["pagi","早上","名"],["sore","下午（約 3–6 點）","名"]]},
+ {f:"n",h:"星期",sup:1,w:[["Senin","星期一","名"],["Selasa","星期二","名"],["Rabu","星期三","名"],["Kamis","星期四","名"],["Jumat","星期五","名"],["Sabtu","星期六","名"],["Minggu","星期日（大寫；小寫 minggu＝週）","名"]]},
+ {f:"n",h:"月份",sup:1,w:[["Januari","一月","名"],["Februari","二月","名"],["Maret","三月","名"],["April","四月","名"],["Mei","五月","名"],["Juni","六月","名"],["Juli","七月","名"],["Agustus","八月","名"],["September","九月","名"],["Oktober","十月","名"],["November","十一月","名"],["Desember","十二月","名"]]},
+ {f:"n",h:"數字",sup:1,w:[...Array.from({length:21},(_,i)=>[idn(i),String(i),"數"]),["seratus","100","數"],["seribu","1,000","數"],["sejuta","1,000,000","數"]]},
+ {f:"t",h:"問價・殺價",w:[["harga","價格","名"],["-nya","它的、那個（接在名詞後，指特定的那個）","詞尾"],["biaya","費用","名"],["ongkos","車費、運費、郵資","名"],["berapa","多少、幾","疑"],["bisa","可以、能夠","動"],["kurang","少；（殺價時）算少一點","形"],["kalau","如果","連"],["beli","買","動"],["banyak","多","形"],["murah","便宜","形"],["sedikit","一點、少許","副"]]},
+ {f:"t",h:"時間・距離・交通",w:[["lama","久","形"],["jauh","遠","形"],["dari","從","介"],["sini","這裡","代"],["sana","那裡","代"],["ke","到、往","介"],["naik","搭（乘）；上、上升","動"],["apa","什麼","疑"],["mau","要、想要","動"],["bandara","機場","名"],["harus","應該、必須","動"],["kamu","你","代"],["bus","巴士","名"],["kereta api","火車","名"],["pesawat","飛機","名"],["Bandung","萬隆（城市名）","名"],["lebih","比較、更","副"],["paling","最","副"],["cepat","快","形"],["lambat","慢","形"],["nyaman","舒適","形"],["enak","舒服；（食物）好吃","形"],["bagus","好、棒","形"]]},
+ {f:"t",h:"問路・方向",w:[["bank","銀行","名"],["lewat","經過、通過","動"],["mana","哪裡、哪個（di mana 在哪／ke mana 去哪／lewat mana 經哪）","疑"],["jalan","走；路","動"],["lurus","直","形"],["belok","轉彎","動"],["kiri","左","名"],["kanan","右","名"],["bantu","幫忙","動"],["dibantu","被幫忙（di- 被動）；Bisa dibantu? 店員招呼用語","動"]]},
+ {f:"l",h:"點餐",w:[["saya","我","代"],["pesan","點（餐）、訂","動"],["nasi","飯","名"],["goreng","炒、炸","動"],["nasi goreng","炒飯","名"],["satu","一","數"],["sama","和、跟","口"],["jus","果汁","名"],["jeruk","柳橙、橘子","名"],["yang mana","哪一個","疑"],["tidak","不","副"],["gak","不（＝tidak）","口"],["pedas","辣","形"],["makan","吃","動"],["sayur","蔬菜","名"],["saja","只、就好","副"],["pakai","用；加（配料）","動"],["sambal","辣椒醬","名"],["ya","是、對；喔、好嗎（句尾語氣）","語"],["boleh","可以（請求許可）","動"],["minta","要、請求","動"],["sendok","湯匙","名"],["garpu","叉子","名"],["dan","和","連"],["bon","帳單","名"]]},
+ {f:"l",h:"狀況・抱怨",w:[["tunggu","等","動"],["sebentar","一下、片刻","副"],["AC","冷氣（念 a-se）","名"],["sudah","已經","副"],["rusak","壞了","形"],["ada","有","動"],["masalah","問題","名"],["makanan","食物","名"],["ini","這、這個（放在名詞後：buku ini 這本書）","代"],["segar","新鮮","形"]]},
+ {f:"l",h:"付款",w:[["bayar","付錢","動"],["di","在","介"],["kasir","收銀處；收銀員","名"],["kartu kredit","信用卡","名"],["uang","錢","名"],["tunai","現金的","形"],["uang tunai","現金","名"]]},
+ {f:"l",h:"寒暄・社交",w:[["sedang","正在","副"],["lagi","正在（＝sedang）；再","口"],["mampir","順道拜訪、停留一下","動"],["dulu","先","副"],["lain","別的、其他","形"],["kali","次","名"],["lain kali","下次","副"],["ayo","來吧、走吧","語"],["bareng","一起（＝bersama）","口"],["masih","還、仍然","副"],["kenyang","飽","形"]]},
+ {f:"c",h:"稱呼・代名詞",w:[["Anda","您","代"],["ia","他／她（＝dia）","代"],["Bapak / Pak","先生（稱呼年長男性）","名"],["mas","大哥（稱呼年輕男性）","名"],["mbak / embak","大姊（稱呼年輕女性）","名"],["tuan","先生","名"],["nyonya","女士","名"]]},
+ {f:"c",h:"連接詞・介系詞・副詞",w:[["dengan","和、跟、用","介"],["lalu / kemudian","然後","連"],["karena","因為","連"],["soalnya","因為（口語）","口"],["akhir","最後、終於","副"],["atau","或、還是","連"],["ingin","想要（＝mau）","動"],["juga","也","副"],["belum","還沒","副"],["memang","的確、確實","副"]]},
+ {f:"c",h:"問候・常用語",w:[["Silakan","請（請用、請進）","語"],["Selamat pagi","早安","語"],["Selamat siang","午安（中午）","語"],["Selamat sore","午安（下午）","語"],["Selamat malam","晚安（晚上好）","語"],["Selamat tidur","晚安（睡前）","語"],["Selamat tinggal","再見（要離開的人說）","語"],["Selamat jalan","再見（送行的人說）","語"],["Sampai jumpa","再見（dadah）","語"],["Selamat datang","歡迎","語"],["Sama-sama","不客氣","語"],["Terima kasih","謝謝（縮寫 mks）","語"],["Tidak tahu","不知道","語"],["Apa kabar?","你好嗎？","語"],["Kabar baik","我很好","語"],["Kalau kamu?","那你呢？","語"],["Saya juga baik","我也很好","語"],["Permisi","不好意思、借過","語"],["(Minta) maaf","對不起","語"],["Tidak apa-apa","沒關係（縮寫 gpp）","語"],["Mimpi yang indah","祝你好夢","語"],["Selamat ulang tahun","生日快樂","語"],["Selamat tahun baru","新年快樂","語"],["Selamat Hari Raya Idul Fitri","開齋節快樂","語"],["Assalamualaikum","願你平安（穆斯林問候）","語"],["Om swastiastu","願你平安（印度教問候）","語"],["Salam kenal","很高興認識你","語"],["salaman","握手","動"],["Aku suka kamu","我喜歡你","語"],["Aku sayang kamu","我愛你","語"],["Apa saja ＝ Terserah","隨便","語"]]},
+ {f:"c",h:"自我介紹・問答",w:[["Nama kamu / Anda siapa?","你叫什麼名字？","語"],["Nama saya …","我的名字是…","語"],["umur","年紀","名"],["Berapa umur …?","…幾歲？","語"],["… tahun","…歲","語"],["Berapa harga …?","…多少錢？","語"],["siapa","誰","疑"],["Dari mana …?","…從哪裡來？","語"],["… tinggal di mana?","…住在哪裡？","語"],["… lahir di mana?","…在哪裡出生？","語"],["… orang mana?","…是哪裡人？","語"],["di mana","在哪裡","疑"],["ke mana","去哪裡","疑"],["dari mana","從哪裡","疑"],["Sudah makan belum?","吃過了嗎？","語"],["Mau makan apa?","想吃什麼？","語"],["Saya mau …","我想要…","語"],["Apa pekerjaanmu?","你的工作是什麼？","語"],["-mu","你的（接在名詞後）","詞尾"],["… kerja atau kuliah?","…工作還是讀大學？","語"],["kuliah","上大學、讀大學","動"],["jurusan","主修、科系","名"],["Sudah punya pacar belum?","有男／女朋友了嗎？","語"],["Belum, masih single / jomblo","還沒，還是單身","語"],["jomblo","單身（口語）","口"],["Hobi kamu apa?","你的興趣是什麼？","語"],["hobi","興趣","名"],["Bolehkah … bareng?","可以一起…嗎？","語"]]},
+ {f:"c",h:"動詞",w:[["punya","有、擁有","動"],["suka","喜歡","動"],["minum","喝","動"],["menulis","寫","動"],["membaca","讀","動"],["duduk","坐","動"],["masuk","進入、進來","動"],["bersekolah","上學","動"],["cinta","愛","動"],["sayang","愛、疼愛","動"],["belajar","學習","動"],["bicara","說話","動"],["pergi","去","動"],["tinggal","住（＋di 地點）；剩下（＋數量）","動"],["datang","來（datang dari 從…來）","動"],["berasal","來自、源自","動"],["lahir","出生","動"]]},
+ {f:"c",h:"休閒活動",w:[["nyanyi","唱歌","動"],["tari","跳舞","動"],["baca buku","看書","動"],["ngobrol","聊天","口"],["jalan-jalan","出去玩、旅遊","動"],["berwisata","旅遊","動"],["nonton film","看電影","動"],["main gitar","彈吉他","動"],["main HP","玩手機","動"],["main bola","踢球、打球","動"],["belanja","購物","動"],["olahraga","運動","動"],["melamun","發呆","動"]]},
+ {f:"c",h:"食物・飲料・調味",w:[["apel","蘋果","名"],["stroberi","草莓","名"],["tomat","番茄","名"],["pisang","香蕉","名"],["air","水","名"],["kopi","咖啡","名"],["es teler","水果冰","名"],["minuman","飲料","名"],["telur","蛋","名"],["roti","麵包","名"],["kue","蛋糕、糕點","名"],["cokelat","巧克力","名"],["kacang","花生、豆子","名"],["daging","肉","名"],["soto / sup","湯","名"],["sarapan","早餐","名"],["bubur","粥","名"],["lontong","米糕","名"],["merica","胡椒","名"],["gula","糖","名"],["garam","鹽","名"],["kecap","甜醬油","名"]]},
+ {f:"c",h:"地方・建築",w:[["restoran","餐廳","名"],["dapur","廚房","名"],["sekolah","學校","名"],["gedung","建築物、大樓","名"],["pasar","市場","名"],["pasar malam","夜市","名"],["W.C.","廁所（念 we-se）","名"]]},
+ {f:"c",h:"顏色・動物",w:[["merah","紅色","形"],["hitam","黑色","形"],["putih","白色","形"],["biru","藍色","形"],["kuning","黃色","形"],["hijau","綠色","形"],["oranye","橘色","形"],["ungu","紫色","形"],["abu-abu","灰色","形"],["kucing","貓","名"]]},
+ {f:"c",h:"物品・衣著",w:[["surat","信","名"],["koran","報紙","名"],["gaun","洋裝","名"],["salam","問候","名"],["pekerjaan","工作（名詞）","名"],["H.P.","手機（念 ha-pe）","名"],["pensil","鉛筆","名"],["pena","筆","名"],["kacamata","眼鏡","名"],["sabun","肥皂","名"],["sepatu","鞋子","名"],["celana","褲子","名"],["pacar","男／女朋友","名"],["budaya","文化","名"]]},
+ {f:"c",h:"醫療・健康",w:[["dokter","醫生","名"],["kedokteran","醫學","名"],["kedokteran gigi","牙醫學","名"],["farmasi","藥學","名"],["perawat","護理師","名"],["keperawatan","護理（學）","名"],["sehat","健康的","形"],["kesehatan","健康","名"],["kesehatan masyarakat","公共衛生","名"],["medis","醫療的","形"]]},
+ {f:"c",h:"形容詞",w:[["kuat","強壯","形"],["kaya","有錢","形"],["besar","大","形"],["manis","甜","形"],["panas","熱","形"],["senang","開心","形"]]},
+ {f:"c",h:"數字補充",w:[["dua puluh satu","21","數"],["dua puluh dua","22","數"]]}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice=true,idVoice=null;
+function findVoice(){try{const v=speechSynthesis.getVoices();idVoice=v.find(x=>/^id|^in[-_]/i.test(x.lang))||null;$("#nowarn").hidden=!v.length||!!idVoice}catch(e){}}
+if(window.speechSynthesis){findVoice();try{speechSynthesis.addEventListener("voiceschanged",findVoice)}catch(e){}}
+const plain=s=>s.replace(/\s*[\/＝=]\s*/g,", ").replace(/[()]/g,"").replace(/^-/,"");
+function speak(t,rate){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(plain(t));x.lang="id-ID";if(idVoice)x.voice=idVoice;x.rate=rate||.9;speechSynthesis.speak(x)}catch(e){}}
+
+/* ---------- 連連看 ---------- */
+const L=$("#L"),R=$("#R"),svg=$("#svg"),board=$("#board");
+let u=0,mode="zh",g=0,sel=null,matched={},miss=0,done={},flash=null,cur=[];
+const nG=uu=>Math.ceil(U[uu].q.length/5);
+const bounds=(uu,k)=>{const n=U[uu].q.length,m=nG(uu);return[Math.round(k*n/m),Math.round((k+1)*n/m)]};
+const key=(uu=u,m=mode,gg=g)=>uu+m+gg;
+
+/* 單字池 */
+let wscope="all",wqueue=[],wseen=new Set();
+const zkey=z=>z.replace(/（[^）]*）/g,"").replace(/[、；／].*$/,"").trim();
+function wpool(){const seen=new Set(),out=[];
+  W.forEach((c,ci)=>{if(!inScope(wscope,c,ci))return;
+    c.w.forEach(w=>{if(seen.has(w[0]))return;seen.add(w[0]);out.push(w)})});return out}
+function wround(){const pool=wpool();
+  if(!wqueue.length)wqueue=shuffle(pool);
+  const pick=[],keys=new Set();
+  for(let i=0;i<wqueue.length&&pick.length<5;){const w=wqueue[i],k=zkey(w[1]);
+    if(!keys.has(k)&&!pick.some(p=>p[0]===w[0])){keys.add(k);pick.push(w);wqueue.splice(i,1)}else i++}
+  if(pick.length<5){const extra=shuffle(pool).filter(w=>!pick.includes(w)&&!keys.has(zkey(w[1])));
+    for(const w of extra){if(pick.length>=5)break;if(!keys.has(zkey(w[1]))){keys.add(zkey(w[1]));pick.push(w)}}}
+  pick.forEach(w=>wseen.add(w[0]));return pick}
+
+function renderTabs(){
+  $("#units").innerHTML=U.map((x,i)=>{const all=!x.words&&[...Array(nG(i)).keys()].every(k=>done[key(i,"zh",k)]);
+    return `<button data-u="${i}" aria-pressed="${i===u}" class="${all?"done":""}">${x.name}${x.date?`<small class="ex ${x.date==="12/24"?"e24":""}">${x.date}</small>`:""}<i class="d"></i></button>`}).join("");
+  const W_=!!U[u].words;
+  $("#modes").parentElement.hidden=!U[u].ans;$("#groups").parentElement.hidden=W_;$("#wbar").hidden=!W_;
+  document.querySelectorAll("#modes button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.m===mode);b.classList.toggle("done",[...Array(nG(u)).keys()].every(k=>done[key(u,b.dataset.m,k)]))});
+  if(!W_)$("#groups").innerHTML=[...Array(nG(u)).keys()].map(k=>{const[a,b]=bounds(u,k);return `<button data-g="${k}" aria-pressed="${k===g}" class="${done[key(u,mode,k)]?"done":""}">第 ${a+1}–${b} 句<i class="d"></i></button>`}).join("");
+}
+
+/* ---------- 句子拆單字 ---------- */
+const EX=[["Taiwan","台灣","名"],["Indonesia","印尼","名"],["orang Taiwan","台灣人","名"],["orang Indonesia","印尼人","名"],
+ ["bangun","起來、醒來","動"],["tidur","睡覺","動"],["siang","中午（約 11–15 點）","名"],["malam","晚上","名"],["pasar","市場","名"],
+ ["rupiah","印尼盾（貨幣）","名"],["puluh","十（幾十）","數"],["belas","十（十幾）","數"],["ratus","百","數"],["ribu","千","數"],["juta","百萬","數"]];
+const UF={"基本句型":"b","數字時間":"n","交通問路":"t","生活":"l"};
+const DICT={};
+W.forEach(c=>c.w.forEach(w=>{const k=w[0].toLowerCase().replace(/\s*\/\s*/g,"/");(DICT[k]=DICT[k]||[]).push({w:w[0],z:w[1],f:c.f})}));
+EX.forEach(w=>{const k=w[0].toLowerCase();(DICT[k]=DICT[k]||[]).push({w:w[0],z:w[1],f:"x"})});
+DICT["mi"]=DICT["mie"]=DICT["mi/mie"];
+function look(k,f){const e=DICT[k];if(!e)return null;return e.find(x=>x.f===f)||e[0]}
+function split(sent,f){
+  const t=sent.replace(/[?!.,()＝=\/]/g," ").split(/\s+/).filter(Boolean),out=[],seen=new Set();
+  const push=(w,z)=>{const k=w.toLowerCase();if(!seen.has(k)){seen.add(k);out.push([w,z])}};
+  for(let i=0;i<t.length;){let hit=null;
+    for(let n=3;n>=1&&!hit;n--){if(i+n>t.length)continue;const k=t.slice(i,i+n).join(" ").toLowerCase();const e=look(k,f);if(e)hit=[e,n]}
+    if(hit){push(hit[0].w,hit[0].z);i+=hit[1];continue}
+    const w=t[i],lw=w.toLowerCase();
+    if(lw.endsWith("nya")){const b=look(lw.slice(0,-3),f);if(b){push(b.w,b.z);push("-nya",look("-nya",f).z);i++;continue}}
+    push(w,"（未收錄）");i++}
+  return out}
+let vcards=[];
+function vrender(){const show=!U[u].words;$("#vbox").hidden=!show;if(!show)return;
+  $("#vcount").textContent=vcards.length?`已連對 ${vcards.length} 句`:"";
+  $("#vlist").innerHTML=vcards.length?vcards.map(c=>`<div class="vc"><div class="s">${esc(c.s)}</div><div class="s2">${esc(c.z)}</div><div class="vw">${
+    c.w.map(w=>`<button data-say="${esc(w[0])}"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></button>`).join("")}</div></div>`).join("")
+    :`<p class="vhint">連對一句，這句裡的單字就會出現在這裡。點單字可以聽發音。</p>`}
+function vadd(k){const x=cur[k];if(U[u].words||!x||vcards.some(c=>c.k===k))return;const f=UF[U[u].name];
+  const q=U[u].q[x[3]],ans=mode==="ans"&&U[u].ans;
+  const sent=ans?q[0]+"  →  "+q[2]:q[0],zh=q[1];
+  const ws=split(q[0],f);if(ans)split(q[2],f).forEach(w=>{if(!ws.some(v=>v[0].toLowerCase()===w[0].toLowerCase()))ws.push(w)});
+  vcards.unshift({k,s:sent,z:zh,w:ws});vrender()}
+$("#vlist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)speak(b.dataset.say)});
+function setup(newRound){
+  const W_=!!U[u].words;
+  if(W_){if(newRound!==false||!cur.length)cur=wround()}
+  else{const[a,b]=bounds(u,g);cur=U[u].q.slice(a,b).map((q,k)=>[q[0],mode==="zh"?q[1]:q[2],a+k])}
+  cur=cur.map((x,k)=>[x[0],x[1],W_?k:x[2],x[2]]);
+  const ix=cur.map((_,k)=>k);let o;do{o=shuffle(ix)}while(ix.length>1&&o.every((v,i)=>v===ix[i]));
+  matched={};sel=null;miss=0;flash=null;
+  L.innerHTML=cur.map((x,k)=>`<button class="c ${W_?"big":""}" data-s="l" data-i="${k}"><b>${W_?"":x[2]+1}</b><span>${esc(x[0])}</span></button>`).join("");
+  R.innerHTML=o.map((k,j)=>`<button class="c ${mode==="zh"||W_?"zh":""}" data-s="r" data-i="${k}"><b>${"ABCDE"[j]}</b><span>${esc(cur[k][1])}</span></button>`).join("");
+  $("#lh").textContent=W_?"印尼語單字":"印尼語原句";
+  $("#rh").textContent=W_||mode==="zh"?"中文意思":"印尼語回答（或對應句）";
+  $("#win").classList.remove("show");vcards=[];vrender();renderTabs();stat();draw();
+}
+function stat(){let s=`已配對 <strong>${Object.keys(matched).length}/${cur.length}</strong>・連錯 <strong>${miss}</strong> 次`;
+  if(U[u].words)s+=`・此範圍已練 <strong>${wpool().filter(w=>wseen.has(w[0])).length}/${wpool().length}</strong> 個`;$("#stat").innerHTML=s}
+function pt(el,side){const b=board.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:(side==="l"?r.right:r.left)-b.left,y:r.top+r.height/2-b.top}}
+function draw(){
+  let h="";
+  for(const i in matched){const a=L.querySelector(`[data-i="${i}"]`),b=R.querySelector(`[data-i="${i}"]`);if(!a||!b)continue;const p=pt(a,"l"),q=pt(b,"r"),m=(p.x+q.x)/2;
+    h+=`<path d="M${p.x} ${p.y} C${m} ${p.y} ${m} ${q.y} ${q.x} ${q.y}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round"/>`}
+  if(flash){const p=pt(flash[0],"l"),q=pt(flash[1],"r");h+=`<path d="M${p.x} ${p.y} L${q.x} ${q.y}" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>`}
+  svg.innerHTML=h;
+}
+const ro=new ResizeObserver(draw);ro.observe(board);
+board.addEventListener("click",e=>{
+  const c=e.target.closest(".c");if(!c||c.classList.contains("ok"))return;
+  if(!sel||sel.dataset.s===c.dataset.s){if(sel)sel.classList.remove("sel");if(sel===c){sel=null;return}sel=c;c.classList.add("sel");return}
+  const a=sel.dataset.s==="l"?sel:c,b=sel.dataset.s==="l"?c:sel;sel.classList.remove("sel");sel=null;
+  if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);
+    const x=cur[+a.dataset.i];speak(mode==="ans"&&!U[u].words?x[0]+" ... "+x[1]:x[0]);
+    if(Object.keys(matched).length===cur.length)finish();
+  }else{miss++;stat();a.classList.add("bad");b.classList.add("bad");flash=[a,b];draw();
+    setTimeout(()=>{a.classList.remove("bad");b.classList.remove("bad");flash=null;draw()},650)}
+});
+function nextStep(){
+  if(U[u].words)return[u,"zh",0,"再來 5 個"];
+  if(g<nG(u)-1)return[u,mode,g+1,"下一組"];
+  if(U[u].ans&&mode==="zh")return[u,"ans",0,"換「印尼語回答」模式"];
+  const nu=(u+1)%U.length;return[nu,"zh",0,"下一單元："+U[nu].name];
+}
+function finish(){if(!U[u].words)done[key()]=1;renderTabs();
+  $("#wint").textContent=miss===0?"全對，一次都沒連錯！":`完成！這組連錯 ${miss} 次，可以再玩一次加強。`;
+  $("#next").textContent=nextStep()[3];$("#win").classList.add("show")}
+function go(nu,m,ng,fresh){u=nu;mode=U[nu].ans?m:"zh";g=ng;setup(fresh)}
+$("#units").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.u,"zh",0)});
+$("#modes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(u,b.dataset.m,g)});
+$("#groups").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(u,mode,+b.dataset.g)});
+$("#shuf").addEventListener("click",()=>setup(false));
+$("#again").addEventListener("click",()=>setup(false));
+$("#next").addEventListener("click",()=>{const s=nextStep();go(s[0],s[1],s[2]);$("#units").scrollIntoView({behavior:"smooth",block:"start"})});
+$("#show").addEventListener("click",()=>{cur.forEach((_,k)=>{matched[k]=1;if(!U[u].words)vadd(k)});
+  document.querySelectorAll("#board .c").forEach(c=>{c.classList.add("ok");c.classList.remove("sel")});sel=null;stat();draw()});
+$("#voice").addEventListener("click",e=>{voice=!voice;e.currentTarget.textContent="發音："+(voice?"開":"關");e.currentTarget.setAttribute("aria-pressed",voice);if(!voice&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}});
+$("#wsel").innerHTML=`<option value="all">全部單字</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>`+Object.entries(F).map(([k,v])=>`<option value="${k}">${v}（全部）</option>`).join("")+
+  W.map((c,i)=>`<option value="c${i}">${F[c.f]}・${c.h}${c.sup?"（補充）":""}${EXAM[c.f]?"・"+EXAM[c.f]:""}</option>`).join("");
+$("#wsel").addEventListener("change",e=>{wscope=e.target.value;wqueue=[];setup()});
+
+/* ---------- 單字區 ---------- */
+let wf="all";
+$("#wf").innerHTML=`<button data-f="all" aria-pressed="true">全部</button><button data-f="d3" aria-pressed="false">12/3 考試</button><button data-f="d24" aria-pressed="false">12/24 考試</button>`+Object.entries(F).map(([k,v])=>`<button data-f="${k}" aria-pressed="false">${v}</button>`).join("");
+function renderWords(){
+  const q=$("#q").value.trim().toLowerCase();
+  const html=W.map((c,ci)=>[c,ci]).filter(([c,ci])=>inScope(wf,c,ci)).map(([c])=>{
+    const rows=c.w.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].includes(q));
+    if(!rows.length)return"";
+    return `<div class="cat"><h2>${c.h}<small>${F[c.f]}・${rows.length} 個</small>${EXAM[c.f]?`<span class="ex ${EXAM[c.f]==="12/24"?"e24":""}">${EXAM[c.f]} 考試</span>`:""}</h2>`+
+      rows.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="id">${esc(w[0])}</span><span class="zh">${esc(w[1])}</span><span class="t ${c.sup?"s":""}">${c.sup?"補充":esc(w[2])}</span></button>`).join("")+`</div>`}).join("");
+  $("#wl").innerHTML=html||`<p class="empty">找不到符合的單字。</p>`;
+}
+$("#wl").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)speak(b.dataset.say)});
+$("#q").addEventListener("input",renderWords);
+$("#wf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;wf=b.dataset.f;document.querySelectorAll("#wf button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderWords()});
+
+/* ---------- 數字聽力 ---------- */
+let nr=0,ans=0,answered=false,nOk=0,nAll=0;
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function gen(){
+  if(nr===0)return rnd(1,20);
+  if(nr===1)return rnd(21,100);
+  if(nr===2)return Math.random()<.5?rnd(1,9)*100:rnd(101,999);
+  const t=rnd(0,9);
+  if(t===0)return 1e6;if(t<3)return rnd(1,9)*1000;if(t<6)return rnd(10,99)*1000+(Math.random()<.5?0:rnd(1,9)*100);
+  return rnd(100,999)*1000;
+}
+function distract(n){
+  const s=new Set(),add=x=>{if(x>0&&x!==n&&x<=1e6)s.add(x)};
+  const t=Math.floor(n/10)%10,o=n%10;
+  if(n>=11&&n<=19)add((n-10)*10);if(n<100&&o===0&&t>1)add(10+t);
+  if(n>=10&&n<100)add(o*10+t);
+  const step=n>=1e4?1000:n>=1000?100:n>=100?10:1;
+  add(n+step);add(n-step);add(n+10*step);add(n-10*step);
+  if(n>=1000)add(n*10>1e6?n/10:n*10);
+  let arr=shuffle([...s]).slice(0,3);
+  while(arr.length<3){const x=gen();if(x!==n&&!arr.includes(x))arr.push(x)}
+  return arr;
+}
+function nq(){ans=gen();answered=false;$("#spell").textContent="";
+  $("#opts").innerHTML=shuffle([ans,...distract(ans)]).map(x=>`<button class="n" data-v="${x}">${fmt(x)}</button>`).join("");
+  nstat();speak(idn(ans))}
+function nstat(){$("#nstat").innerHTML=nAll?`答對 <strong>${nOk}/${nAll}</strong>`:"按紅色按鈕聽數字"}
+$("#opts").addEventListener("click",e=>{const b=e.target.closest(".n");if(!b||answered)return;answered=true;nAll++;
+  const right=+b.dataset.v===ans;if(right)nOk++;
+  b.classList.add(right?"ok":"bad");if(!right)$(`#opts [data-v="${ans}"]`).classList.add("ok");
+  $("#spell").textContent=fmt(ans)+" ＝ "+idn(ans);nstat()});
+$("#play").addEventListener("click",()=>speak(idn(ans)));
+$("#slow").addEventListener("click",()=>speak(idn(ans),.6));
+$("#nnext").addEventListener("click",nq);
+$("#nr").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;nr=+b.dataset.r;document.querySelectorAll("#nr button").forEach(x=>x.setAttribute("aria-pressed",x===b));nq()});
+
+/* ---------- 頁面切換 ---------- */
+document.querySelector(".pages").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".pages button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  for(const p of["game","words","num"])$("#"+p).hidden=b.dataset.p!==p;
+  if(b.dataset.p==="game")draw();if(b.dataset.p==="num"&&!ans)nq()});
+renderWords();setup();
+}
+</script>
+</body>
+</html>
