@@ -108,7 +108,9 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .tile{font-family:inherit;font-size:17px;font-weight:600;min-height:46px;padding:0 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
 .tile:active{transform:translateY(2px);border-bottom-width:2px}
 .tile.used{visibility:hidden}
-.tile.placed{border-color:var(--ink);animation:pop .15s}
+.tile.placed{border-color:var(--ink);animation:pop .15s;touch-action:none;user-select:none;-webkit-user-select:none}
+.tile.dragging{position:relative;z-index:5;box-shadow:0 8px 20px #0003;transition:none;cursor:grabbing}
+.tile.drop{border-style:dashed;border-color:var(--red)}
 @keyframes pop{from{transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){.tile.placed{animation:none}}
 .ohint{color:var(--soft);font-size:14px;padding:12px 4px}
@@ -196,7 +198,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
   <div class="btns"><button class="btn" id="oskip">跳過</button><button class="btn p" id="ochk" style="flex:1" disabled>檢查</button></div>
 </div>
 <div class="oend" id="oend" hidden></div>
-<p class="note">玩法：看中文，依序點下方字卡排出印尼語句子；點上方已排好的字卡可以退回。字卡裡混有 2–3 個不屬於這句的干擾字。只錯一個地方會變黃框，可以再修正一次；錯兩個以上會變紅框並直接公布答案。答錯的題目會在這一輪最後再出一次。標「示範句」的是數字時間單元的示範回答，「課堂筆記」是手寫筆記裡的問候問答。</p>
+<p class="note">玩法：看中文，依序點下方字卡排出印尼語句子；點上方已排好的字卡可以退回，按住拖到另一張字卡上可以對調位置。字卡裡混有 2–3 個不屬於這句的干擾字。只錯一個地方會變黃框，可以再修正一次；錯兩個以上會變紅框並直接公布答案。答錯的題目會在這一輪最後再出一次。標「示範句」的是數字時間單元的示範回答，「課堂筆記」是手寫筆記裡的問候問答。</p>
 </div>
 </section>
 <section id="num" hidden>
@@ -579,13 +581,32 @@ function onext(){
   $("#ozh").textContent=q[1];$("#ofb").className="ofb";$("#ofb").innerHTML="";ostate="play";orender();
 }
 function orender(){
-  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map((i,k)=>`<button class="tile placed ${ostate==="fb"&&ocur.res==="ok"?"good":""} ${ocur.mark&&ocur.warn&&ocur.warn.has(i)?ocur.mark:""}" style="${ostate==="fb"&&ocur.res==="ok"?`animation-delay:${k*90}ms`:""}" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
+  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map((i,k)=>`<button class="tile placed ${ostate==="fb"&&ocur.res==="ok"?"good":""} ${ocur.mark&&ocur.warn&&ocur.warn.has(i)?ocur.mark:""}" style="${ostate==="fb"&&ocur.res==="ok"?`animation-delay:${k*90}ms`:""}" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡點一下退回、按住拖曳可對調</span>`;
   $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""} ${ocur.mark&&ocur.warn&&ocur.warn.has(t.i)&&!t.used?ocur.mark:""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
   $("#ochk").disabled=ostate==="play"&&!ocur.ans.length;$("#ochk").textContent=ostate==="play"?"檢查":"繼續";
   $("#oskip").hidden=ostate!=="play";
 }
 $("#obank").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||ostate!=="play")return;const t=ocur.tiles[+b.dataset.b];if(t.used)return;t.used=true;ocur.ans.push(t.i);orender();speak(t.w)});
-$("#oans").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b||ostate!=="play")return;const i=+b.dataset.a;ocur.ans=ocur.ans.filter(x=>x!==i);ocur.tiles[i].used=false;orender()});
+$("#oans").addEventListener("click",e=>{const b=e.target.closest(".tile");if(odrag.skip){odrag.skip=false;return}if(!b||ostate!=="play")return;const i=+b.dataset.a;ocur.ans=ocur.ans.filter(x=>x!==i);ocur.tiles[i].used=false;orender()});
+
+/* 拖曳對調已排好的字卡 */
+const odrag={el:null,skip:false};
+$("#oans").addEventListener("pointerdown",e=>{const b=e.target.closest(".tile");if(!b||ostate!=="play")return;
+  odrag.el=b;odrag.id=e.pointerId;odrag.x=e.clientX;odrag.y=e.clientY;odrag.on=false;odrag.over=null});
+document.addEventListener("pointermove",e=>{const d=odrag;if(!d.el||e.pointerId!==d.id)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.on){if(Math.hypot(dx,dy)<8)return;d.on=true;d.el.classList.add("dragging");try{d.el.setPointerCapture(d.id)}catch(x){}}
+  e.preventDefault();d.el.style.transform=`translate(${dx}px,${dy}px)`;
+  d.el.style.pointerEvents="none";const t=document.elementFromPoint(e.clientX,e.clientY);d.el.style.pointerEvents="";
+  const over=t&&t.closest("#oans .tile");const ov=over&&over!==d.el?over:null;
+  if(ov!==d.over){if(d.over)d.over.classList.remove("drop");if(ov)ov.classList.add("drop");d.over=ov}},{passive:false});
+function oend_drag(e){const d=odrag;if(!d.el||(e&&e.pointerId!==d.id))return;
+  if(d.on){odrag.skip=true;setTimeout(()=>odrag.skip=false,350);
+    if(d.over){const a=+d.el.dataset.a,b=+d.over.dataset.a,ia=ocur.ans.indexOf(a),ib=ocur.ans.indexOf(b);
+      if(ia>=0&&ib>=0){[ocur.ans[ia],ocur.ans[ib]]=[ocur.ans[ib],ocur.ans[ia]]}}
+    orender()}
+  odrag.el=null}
+document.addEventListener("pointerup",oend_drag);document.addEventListener("pointercancel",oend_drag);
 function ocheck(skip){const q=ocur.q;
   const got=ocur.ans.map(i=>ocur.tiles[i].w.toLowerCase()).join(" ");
   const ok=!skip&&[q[2],...(q[3]||[])].some(s=>otok(s).map(w=>w.toLowerCase()).join(" ")===got);
