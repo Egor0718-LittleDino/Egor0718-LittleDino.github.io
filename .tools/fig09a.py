@@ -60,7 +60,7 @@ def _():
     o += arrow(126, 60, 126, 82, M)
     o += f'<rect x="96" y="88" width="60" height="26" rx="13" fill="{AS}" fill-opacity=".4" stroke="{M}" stroke-width="1.4"/>'
     o += f'<circle cx="114" cy="101" r="5" fill="none" stroke="{A}" stroke-width="1.6"/>'
-    o += tag(156, 101, 168, 98, '④ transformation', I, 'start', 9, sub='送進細菌')
+    o += tag(156, 101, 168, 98, '④ 送進細菌', I, 'start', 9, sub='transformation')
     o += f'<ellipse cx="60" cy="128" rx="34" ry="14" fill="none" stroke="{M}" stroke-width="1.4"/>'
     for x, y, c in ((46, 126, A), (60, 132, None), (74, 124, A)):
         o += f'<circle cx="{x}" cy="{y}" r="4" fill="{c or P}" stroke="{A if c else M}" stroke-width="1.2"/>'
