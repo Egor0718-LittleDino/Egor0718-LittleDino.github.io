@@ -4,6 +4,7 @@ Principle (user's standing rule): the figure teaches the card. Every key term in
 card text is written on the figure and tied by a leader line to the part it names.
 Figure sits on the right of the card. viewBox 240x150; site CSS vars only; no ids."""
 import math
+from lib import w_em
 A='var(--accent)'; M='var(--muted)'; G='var(--good)'; B='var(--bad)'
 L='var(--line)'; I='var(--ink)'; AS='var(--accent-soft)'; GS='var(--good-soft)'
 BS='var(--bad-soft)'; P='var(--surface)'
@@ -28,8 +29,19 @@ def t(x, y, s, col=I, size=10.5, anchor='start', w=None, mono=False):
 
 def tag(px, py, lx, ly, s, col=A, anchor='start', size=10.5, w='600', sub=None):
     """Leader line from a part (px,py) to a label at (lx,ly). Dot marks the part."""
-    ex = lx-3 if anchor=='start' else (lx+3 if anchor=='end' else lx)
-    ey = ly-4 if anchor=='middle' and ly<py else (ly+3 if anchor=='middle' else ly-3.5)
+    # leader ends on the nearest edge of the label's box, never inside the text
+    tw = w_em(s)*size
+    x0 = lx if anchor=='start' else (lx-tw if anchor=='end' else lx-tw/2)
+    x1 = x0+tw
+    top, bot = ly-size, ly+2
+    if sub:
+        sw = w_em(sub)*(size-1.5)
+        sx0 = lx if anchor=='start' else (lx-sw if anchor=='end' else lx-sw/2)
+        x0, x1, bot = min(x0,sx0), max(x1,sx0+sw), ly+14
+    ex = min(max(px, x0-3), x1+3)
+    ey = min(max(py, top-2), bot+2)
+    if x0-3 < px < x1+3 and top-2 < py < bot+2:     # point under the label: drop to its top
+        ey = top-2
     o=(f'<line x1="{px}" y1="{py}" x2="{ex}" y2="{ey}" stroke="{col}" stroke-width="1" stroke-opacity=".75"/>'
        f'<circle cx="{px}" cy="{py}" r="2.2" fill="{col}"/>')
     o+=t(lx, ly, s, col, size, anchor, w)
