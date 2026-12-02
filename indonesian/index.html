@@ -112,6 +112,10 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 @keyframes pop{from{transform:scale(.85)}}
 @media(prefers-reduced-motion:reduce){.tile.placed{animation:none}}
 .ohint{color:var(--soft);font-size:14px;padding:12px 4px}
+.tile.good{border-color:var(--ok);color:var(--ok);animation:hop .5s ease both}
+.tile.warn{border-color:light-dark(#e0a800,#ffc93c);background:light-dark(#fff7d6,#3a3010)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-12px)}70%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.tile.good{animation:none}}
 .tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ofb{border-radius:14px;padding:14px 16px;margin:10px 0;display:none}
 .ofb.ok{display:block;background:var(--okbg);border:2px solid var(--ok)}
@@ -573,8 +577,8 @@ function onext(){
   $("#ozh").textContent=q[1];$("#ofb").className="ofb";$("#ofb").innerHTML="";ostate="play";orender();
 }
 function orender(){
-  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map(i=>`<button class="tile placed" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
-  $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
+  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map((i,k)=>`<button class="tile placed ${ostate==="fb"&&ocur.res==="ok"?"good":""} ${ocur.warn&&ocur.warn.has(i)?"warn":""}" style="${ostate==="fb"&&ocur.res==="ok"?`animation-delay:${k*90}ms`:""}" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
+  $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""} ${ocur.warn&&ocur.warn.has(t.i)&&!t.used?"warn":""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
   $("#ochk").disabled=ostate==="play"&&!ocur.ans.length;$("#ochk").textContent=ostate==="play"?"檢查":"繼續";
   $("#oskip").hidden=ostate!=="play";
 }
@@ -583,6 +587,18 @@ $("#oans").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b|
 function ocheck(skip){const q=ocur.q;
   const got=ocur.ans.map(i=>ocur.tiles[i].w.toLowerCase()).join(" ");
   const ok=!skip&&[q[2],...(q[3]||[])].some(s=>otok(s).map(w=>w.toLowerCase()).join(" ")===got);
+  ocur.res=ok?"ok":"no";ocur.warn=new Set();
+  if(!ok&&!skip){const G=ocur.ans.map(i=>ocur.tiles[i].w.toLowerCase());let best=null;
+    for(const s of[q[2],...(q[3]||[])]){const T=otok(s).map(w=>w.toLowerCase());
+      const L=Array.from({length:G.length+1},()=>Array(T.length+1).fill(0));
+      for(let a=G.length-1;a>=0;a--)for(let c=T.length-1;c>=0;c--)L[a][c]=G[a]===T[c]?L[a+1][c+1]+1:Math.max(L[a+1][c],L[a][c+1]);
+      const score=L[0][0]*100-Math.abs(T.length-G.length);
+      if(!best||score>best.score){const keepG=new Set(),keepT=new Set();let a=0,c=0;
+        while(a<G.length&&c<T.length){if(G[a]===T[c]){keepG.add(a);keepT.add(c);a++;c++}else if(L[a+1][c]>=L[a][c+1])a++;else c++}
+        best={score,T,keepG,keepT}}}
+    ocur.ans.forEach((i,k)=>{if(!best.keepG.has(k))ocur.warn.add(i)});
+    const need=best.T.filter((w,c)=>!best.keepT.has(c));
+    for(const w of need){const t=ocur.tiles.find(t=>!t.used&&!ocur.warn.has(t.i)&&t.w.toLowerCase()===w);if(t)ocur.warn.add(t.i)}}
   odone++;if(ok&&!ocur.retry)ofirst++;
   if(!ok){oqueue.push({q,retry:true});ototal++;if(!omissed.includes(q))omissed.push(q)}
   const alt=(q[3]||[]).length?`<div style="font-size:14px;margin-top:4px">也可以：${q[3].map(esc).join("／")}</div>`:"";
