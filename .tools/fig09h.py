@@ -16,7 +16,7 @@ def _():
     o += f'<circle cx="56" cy="114" r="4.5" fill="{G}"/>'
     o += tag(56, 114, 84, 112, 'GFP 融合', G, 'start', 9, sub='活細胞就能看')
     o += tag(40, 137, 84, 140, '免疫螢光:要固定', B, 'start', 9)
-    o += t(8, 150, 'epitope tag:沒抗體時改標小標籤', M, 8)
+    o += t(8, 146, 'epitope tag:沒抗體時改標小標籤', M, 8)
     return o
 
 @fig('ch09-9.2-4', 'Connection:純化法看既有複合體,two-hybrid 測特定兩者')

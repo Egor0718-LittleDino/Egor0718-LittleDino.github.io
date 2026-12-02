@@ -15,7 +15,7 @@ def _():
     hosts = (('細菌', '便宜、快', '不會轉譯後修飾', '易形成 inclusion body', B),
              ('baculovirus', '昆蟲細胞', '修飾較接近', '', M),
              ('哺乳類細胞', '修飾正確', '', '昂貴', A))
-    y = 96
+    y = 90
     for n, p1, p2, con, c in hosts:
         o += f'<circle cx="16" cy="{y - 4}" r="5" fill="{c}"/>'
         o += t(28, y, n, c, 9.5, w='700')
@@ -23,8 +23,8 @@ def _():
         o += t(100, y, good, G, 8.5)
         if con:
             o += t(100, y + 11, con, B, 8.5)
-            y += 11
-        y += 22
+            y += 10
+        y += 19
     return o
 
 @fig('ch09-9.1-7', '定點突變:甲基化專一核酸酶除掉親代模板')

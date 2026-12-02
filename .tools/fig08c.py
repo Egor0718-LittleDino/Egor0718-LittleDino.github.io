@@ -45,7 +45,7 @@ def _():
         o += f'<line x1="8" y1="{y}" x2="96" y2="{y}" stroke="{G if k == 2 else M}" stroke-width="2"/>'
     for x in (22, 44, 66, 88):
         o += f'<line x1="{x}" y1="104" x2="{x}" y2="110" stroke="{G}" stroke-width="1.4" stroke-dasharray="2 1"/>'
-    o += tag(56, 112, 30, 138, 'triplex', G, 'start', 9.5, sub='Hoogsteen 配對 · 低 pH')
+    o += tag(56, 112, 30, 134, 'triplex', G, 'start', 9.5, sub='Hoogsteen 配對 · 低 pH')
     for (dx, dy) in ((0, 0), (22, 0), (0, 22), (22, 22)):
         o += f'<rect x="{128 + dx}" y="{90 + dy}" width="16" height="16" rx="3" fill="{AS}" stroke="{A}" stroke-width="1.4"/>'
         o += t(136 + dx, 102 + dy, 'G', A, 9, 'middle', w='700')
