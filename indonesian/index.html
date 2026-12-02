@@ -108,6 +108,10 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .tile{font-family:inherit;font-size:17px;font-weight:600;min-height:46px;padding:0 14px;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
 .tile:active{transform:translateY(2px);border-bottom-width:2px}
 .tile.used{visibility:hidden}
+.tile.placed{border-color:var(--ink);animation:pop .15s}
+@keyframes pop{from{transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){.tile.placed{animation:none}}
+.ohint{color:var(--soft);font-size:14px;padding:12px 4px}
 .tile:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .ofb{border-radius:14px;padding:14px 16px;margin:10px 0;display:none}
 .ofb.ok{display:block;background:var(--okbg);border:2px solid var(--ok)}
@@ -569,7 +573,7 @@ function onext(){
   $("#ozh").textContent=q[1];$("#ofb").className="ofb";$("#ofb").innerHTML="";ostate="play";orender();
 }
 function orender(){
-  $("#oans").innerHTML=ocur.ans.map(i=>`<button class="tile" data-a="${i}">${esc(ocur.tiles[i].w)}</button>`).join("");
+  $("#oans").innerHTML=ocur.ans.length?ocur.ans.map(i=>`<button class="tile placed" data-a="${i}" aria-label="${esc(ocur.tiles[i].w)}，點一下退回">${esc(ocur.tiles[i].w)}</button>`).join(""):`<span class="ohint">點下方字卡排成句子；排上來的字卡再點一次就會退回</span>`;
   $("#obank").innerHTML=ocur.tiles.map(t=>`<button class="tile ${t.used?"used":""}" data-b="${t.i}" ${t.used||ostate!=="play"?'tabindex="-1"':""}>${esc(t.w)}</button>`).join("");
   $("#ochk").disabled=ostate==="play"&&!ocur.ans.length;$("#ochk").textContent=ostate==="play"?"檢查":"繼續";
   $("#oskip").hidden=ostate!=="play";
