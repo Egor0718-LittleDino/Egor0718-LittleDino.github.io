@@ -148,6 +148,43 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .fish-sheet input[type=text]{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px inherit;margin-bottom:10px}
 .fish-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:calc(100vw - 28px);text-align:center}
 
+/* 複習曲線、錯字本與月報 */
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 14px}
+@media(min-width:600px){.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi .kl{font-size:12.5px;font-weight:700;color:var(--soft)}
+.kpi .kv{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0 2px;color:var(--ink)}
+.kpi.ok .kv{color:var(--ok)}.kpi.red .kv{color:var(--red)}
+.kpi .ks{font-size:12px;color:var(--soft)}
+.scard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.scard h2{margin:0 0 4px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scard .sub{margin:0 0 12px;font-size:13.5px;color:var(--soft);line-height:1.5}
+.curve-svg{width:100%;height:auto;display:block;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.bk-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+@media(max-width:520px){.bk-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center}
+.bk.due{border-color:var(--red);background:var(--redbg)}
+.bk .bn{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.bk .bl{font-size:11.5px;color:var(--soft);font-weight:600;margin-top:2px}
+.u-row{display:grid;grid-template-columns:96px minmax(0,1fr) 52px;align-items:center;gap:8px;margin:8px 0;font-size:14px}
+.u-bar{height:12px;border-radius:999px;background:var(--line);overflow:hidden}
+.u-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--ok));transition:width .35s}
+.u-pct{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ww-list{display:flex;flex-direction:column;gap:8px}
+.ww-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line)}
+.ww-item.hot{border-color:var(--red);background:var(--redbg)}
+.ww-main{flex:1;min-width:160px;text-align:left;background:none;border:0;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.ww-main b{font-size:16px;font-weight:800;display:block}
+.ww-main span{font-size:13.5px;color:var(--soft)}
+.ww-meta{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700}
+.ww-badge{padding:3px 8px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--red);font-variant-numeric:tabular-nums}
+.ww-badge.ok{color:var(--ok);border-color:var(--ok)}
+.w-m{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:middle}
+.w-m.bad{background:var(--redbg);color:var(--red)}.w-m.ok{background:var(--okbg);color:var(--ok)}.w-m.mid{background:var(--line);color:var(--ink)}
+.rep-wrap{display:flex;flex-direction:column;gap:10px}
+.rep-cv{width:100%;height:auto;border-radius:14px;border:2px solid var(--line);background:#fbf7f2;display:block}
+@media(prefers-reduced-motion:reduce){.u-bar i{transition:none}}
+
 </style>
 </head>
 <body>
@@ -160,6 +197,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
   <button data-p="words" aria-pressed="false">單字區</button>
   <button data-p="order" aria-pressed="false">排序</button>
   <button data-p="num" aria-pressed="false">數字聽力</button>
+  <button data-p="stats" aria-pressed="false">複習曲線＆月報</button>
 </div>
 
 <section id="game">
@@ -205,7 +243,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 <section id="order" hidden>
 <div class="ord">
 <div class="bar"><label for="osel" class="stat">範圍</label><select id="osel">
-  <option value="all">全部句子</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>
+  <option value="all">全部句子</option><option value="due">🔥 錯句／待複習優先</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>
   <option value="b">基本句型・12/3</option><option value="n">數字時間・12/3</option><option value="t">交通問路・12/24</option><option value="l">生活・12/24</option><option value="c">課堂筆記問答</option><option value="w">旅遊課本 W14</option>
 </select></div>
 <div class="obar"><i id="oprog" style="width:0"></i></div>
@@ -237,6 +275,37 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
   <p class="warn" id="nowarn" hidden>這台裝置找不到印尼語語音，會用預設語音念，發音可能不準。可到手機設定 → 文字轉語音，下載印尼語（Bahasa Indonesia）。</p>
 </div>
 <p class="note">聽到數字後點出正確答案，答完會顯示印尼語拼法。記法：belas＝十幾、puluh＝幾十、ratus＝百、ribu＝千、juta＝百萬；開頭的 se- 表示「一」（seratus 一百、seribu 一千、sejuta 一百萬）。</p>
+</section>
+
+<section id="stats" hidden>
+  <div class="stats-grid" id="st-kpis"></div>
+  <div class="scard">
+    <h2><span>📈 艾賓浩斯記憶與複習規劃曲線</span><button type="button" class="btn p" id="st-drill-due" style="min-height:38px;padding:0 12px;font-size:13.5px">🔥 立即複習到期錯字</button></h2>
+    <p class="sub">依據間隔重複法（10分 → 1天 → 3天 → 7天 → 14天 → 30天）排程。每次答對往下一階段推進，答錯會回到錯字本並在 10 分鐘後排入優先複習。</p>
+    <div id="st-curve"></div>
+    <div class="bk-row" id="st-buckets"></div>
+  </div>
+  <div class="scard">
+    <h2><span>🧩 各單元句型熟悉度</span><button type="button" class="btn" id="st-drill-sent" style="min-height:38px;padding:0 12px;font-size:13.5px">排序弱項特訓</button></h2>
+    <p class="sub">統計連連看與句型排序的熟練度，優先補強低於 60% 的單元。</p>
+    <div id="st-units"></div>
+  </div>
+  <div class="scard">
+    <h2><span>📝 錯誤單字本</span><span class="stat" id="st-ww-cnt"></span></h2>
+    <p class="sub">連連看或排序答錯的單字會自動收錄於此；點一下聽發音，練熟後會自動晉級或可手動標記已掌握。</p>
+    <div class="ww-list" id="st-ww"></div>
+  </div>
+  <div class="scard">
+    <h2><span>🖼️ 本月學習成果月報圖（自動同步至魚堡）</span></h2>
+    <p class="sub">每次在這裡達成今日任務，系統會自動把這張包含答對率、複習曲線、掌握度與錯字摘要的圖卡傳送到魚堡 App 紀錄並收入每月畢業養成書！</p>
+    <div class="rep-wrap">
+      <canvas id="st-canvas" class="rep-cv" width="840" height="540" aria-label="印尼語月度學習報告圖"></canvas>
+      <div class="btns">
+        <button type="button" class="btn p" id="st-sync-img">🐟 立即同步報告圖到魚堡</button>
+        <button type="button" class="btn" id="st-dl-img">📥 下載月報圖 PNG</button>
+      </div>
+    </div>
+  </div>
 </section>
 </div>
 
@@ -418,8 +487,14 @@ const key=(uu=u,m=mode,gg=g)=>uu+m+gg;
 let wscope="all",wqueue=[],wseen=new Set();
 const zkey=z=>z.replace(/（[^）]*）/g,"").replace(/[、；／].*$/,"").trim();
 function wpool(){const seen=new Set(),out=[];
-  W.forEach((c,ci)=>{if(!inScope(wscope,c,ci))return;
-    c.w.forEach(w=>{if(seen.has(w[0]))return;seen.add(w[0]);out.push(w)})});return out}
+  W.forEach((c,ci)=>{if(wscope!=="due"&&!inScope(wscope,c,ci))return;
+    c.w.forEach(w=>{if(seen.has(w[0]))return;
+      if(wscope==="due"&&!indoSRS.isWordDue(w[0]))return;
+      seen.add(w[0]);out.push(w)})});
+  if(wscope==="due"&&out.length<5){
+    W.forEach(c=>c.w.forEach(w=>{if(seen.has(w[0]))return;seen.add(w[0]);out.push(w)}));
+  }
+  return out}
 function wround(){const pool=wpool();
   if(!wqueue.length)wqueue=shuffle(pool);
   const pick=[],keys=new Set();
@@ -498,10 +573,18 @@ board.addEventListener("click",e=>{
   const c=e.target.closest(".c");if(!c||c.classList.contains("ok"))return;
   if(!sel||sel.dataset.s===c.dataset.s){if(sel)sel.classList.remove("sel");if(sel===c){sel=null;return}sel=c;c.classList.add("sel");return}
   const a=sel.dataset.s==="l"?sel:c,b=sel.dataset.s==="l"?c:sel;sel.classList.remove("sel");sel=null;
-  if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);fishSync.track("pair");
-    const x=cur[+a.dataset.i];speak(mode==="ans"&&!U[u].words?x[0]+" ... "+x[1]:x[0]);
+  if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);
+    const x=cur[+a.dataset.i];
+    if(U[u].words){indoSRS.hitWord(x[0],x[1],true)}
+    else{const uf=UF[U[u].name]||"w";indoSRS.hitSent(uf,x[0],x[1],true);split(x[0],uf).forEach(pw=>{if(pw[1]!=="（未收錄）")indoSRS.touchWord(pw[0],pw[1])})}
+    fishSync.track("pair",{word:U[u].words?x[0]:""});
+    speak(mode==="ans"&&!U[u].words?x[0]+" ... "+x[1]:x[0]);
     if(Object.keys(matched).length===cur.length)finish();
   }else{miss++;stat();a.classList.add("bad");b.classList.add("bad");flash=[a,b];draw();
+    const xa=cur[+a.dataset.i],xb=cur[+b.dataset.i];
+    if(U[u].words){if(xa)indoSRS.hitWord(xa[0],xa[1],false);if(xb&&xb!==xa)indoSRS.hitWord(xb[0],xb[1],false)}
+    else{const uf=UF[U[u].name]||"w";if(xa){indoSRS.hitSent(uf,xa[0],xa[1],false);split(xa[0],uf).slice(0,2).forEach(pw=>{if(pw[1]!=="（未收錄）")indoSRS.hitWord(pw[0],pw[1],false)})}}
+    fishSync.track("miss");
     setTimeout(()=>{a.classList.remove("bad");b.classList.remove("bad");flash=null;draw()},650)}
 });
 function nextStep(){
@@ -523,21 +606,24 @@ $("#next").addEventListener("click",()=>{const s=nextStep();go(s[0],s[1],s[2]);$
 $("#show").addEventListener("click",()=>{cur.forEach((_,k)=>{matched[k]=1;if(!U[u].words)vadd(k)});
   document.querySelectorAll("#board .c").forEach(c=>{c.classList.add("ok");c.classList.remove("sel")});sel=null;stat();draw()});
 $("#voice").addEventListener("click",e=>{voice=!voice;e.currentTarget.textContent="發音："+(voice?"開":"關");e.currentTarget.setAttribute("aria-pressed",voice);if(!voice&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}});
-$("#wsel").innerHTML=`<option value="all">全部單字</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>`+Object.entries(F).map(([k,v])=>`<option value="${k}">${v}（全部）</option>`).join("")+
+$("#wsel").innerHTML=`<option value="all">全部單字</option><option value="due">🔥 錯字／待複習優先</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>`+Object.entries(F).map(([k,v])=>`<option value="${k}">${v}（全部）</option>`).join("")+
   W.map((c,i)=>`<option value="c${i}">${F[c.f]}・${c.h}${c.sup?"（補充）":""}${EXAM[c.f]?"・"+EXAM[c.f]:""}</option>`).join("");
 $("#wsel").addEventListener("change",e=>{wscope=e.target.value;wqueue=[];setup()});
 
 /* ---------- 單字區 ---------- */
 let wf="all";
-$("#wf").innerHTML=`<button data-f="all" aria-pressed="true">全部</button><button data-f="d3" aria-pressed="false">12/3 考試</button><button data-f="d24" aria-pressed="false">12/24 考試</button>`+Object.entries(F).map(([k,v])=>`<button data-f="${k}" aria-pressed="false">${v}</button>`).join("");
+$("#wf").innerHTML=`<button data-f="all" aria-pressed="true">全部</button><button data-f="due" aria-pressed="false">🔥 錯字／待複習</button><button data-f="d3" aria-pressed="false">12/3 考試</button><button data-f="d24" aria-pressed="false">12/24 考試</button>`+Object.entries(F).map(([k,v])=>`<button data-f="${k}" aria-pressed="false">${v}</button>`).join("");
 function renderWords(){
   const q=$("#q").value.trim().toLowerCase();
-  const html=W.map((c,ci)=>[c,ci]).filter(([c,ci])=>inScope(wf,c,ci)).map(([c])=>{
-    const rows=c.w.filter(w=>!q||w[0].toLowerCase().includes(q)||w[1].includes(q));
+  const html=W.map((c,ci)=>[c,ci]).filter(([c,ci])=>wf==="due"||inScope(wf,c,ci)).map(([c])=>{
+    const rows=c.w.filter(w=>{
+      if(wf==="due"&&!indoSRS.isWordDue(w[0]))return false;
+      return !q||w[0].toLowerCase().includes(q)||w[1].includes(q);
+    });
     if(!rows.length)return"";
     return `<div class="cat"><h2>${c.h}<small>${F[c.f]}・${rows.length} 個</small>${EXAM[c.f]?`<span class="ex ${EXAM[c.f]==="12/24"?"e24":""}">${EXAM[c.f]} 考試</span>`:""}</h2>`+
-      rows.map(w=>`<button class="w" data-say="${esc(w[0])}"><span class="id">${esc(w[0])}</span><span class="zh">${esc(w[1])}</span><span class="t ${c.sup?"s":""}">${c.sup?"補充":esc(w[2])}</span></button>`).join("")+`</div>`}).join("");
-  $("#wl").innerHTML=html||`<p class="empty">找不到符合的單字。</p>`;
+      rows.map(w=>{const mb=indoSRS.wordBadge(w[0]);return`<button class="w" data-say="${esc(w[0])}"><span class="id">${esc(w[0])}${mb}</span><span class="zh">${esc(w[1])}</span><span class="t ${c.sup?"s":""}">${c.sup?"補充":esc(w[2])}</span></button>`}).join("")+`</div>`}).join("");
+  $("#wl").innerHTML=html||`<p class="empty">${wf==="due"?"太棒了！目前沒有待複習的錯字。":"找不到符合的單字。"}</p>`;
 }
 $("#wl").addEventListener("click",e=>{const b=e.target.closest(".w");if(b)speak(b.dataset.say)});
 $("#q").addEventListener("input",renderWords);
@@ -624,8 +710,10 @@ const PROPER=new Set(["taiwan","indonesia","bandung","november","desember","seni
 const otok=s=>s.replace(/[?.!,]/g," ").split(/\s+/).filter(Boolean);
 const oshow=w=>PROPER.has(w.toLowerCase())?(w.toLowerCase()==="ac"?"AC":w):w.toLowerCase();
 let ostart=0,osc="all",oqueue=[],ocur=null,odone=0,ototal=0,ofirst=0,omissed=[],ostate="play",oseen=new Set();
-const oin=(q,sc)=>sc==="all"||sc===q[0]||(sc==="d3"&&EXAM[q[0]]==="12/3")||(sc==="d24"&&EXAM[q[0]]==="12/24");
-function oround(list){const pool=list||shuffle(OD.filter(q=>oin(q,osc))).slice(0,10);
+const oin=(q,sc)=>sc==="all"||sc===q[0]||(sc==="d3"&&EXAM[q[0]]==="12/3")||(sc==="d24"&&EXAM[q[0]]==="12/24")||(sc==="due"&&indoSRS.isSentDue(q[2]));
+function oround(list){let cand=list||OD.filter(q=>oin(q,osc));
+  if(osc==="due"&&!cand.length)cand=OD;
+  const pool=list?cand:shuffle(cand).slice(0,10);
   oqueue=pool.map(q=>({q,retry:false}));ototal=oqueue.length;ostart=ototal;odone=0;ofirst=0;omissed=[];oseen=new Set();
   $("#oend").hidden=true;$("#oplay").hidden=false;onext()}
 function onext(){
@@ -692,7 +780,11 @@ function ocheck(skip){const q=ocur.q;
   const alt=(q[3]||[]).length?`<div style="font-size:14px;margin-top:4px">也可以：${q[3].map(esc).join("／")}</div>`:"";
   $("#ofb").className="ofb "+(ok?"ok":"no");
   $("#ofb").innerHTML=ok?`<b>${ocur.rescued?"修正成功，答對了！":"答對了！"}</b><div class="s">${esc(q[2])}</div>${alt}`:`<b>${skip?"跳過，正確答案是：":"不對喔，正確答案是："}</b><div class="s">${esc(q[2])}</div>${alt}`;
-  ostate="fb";orender();speak(q[2]);fishSync.track("order",{ok});
+  ostate="fb";orender();speak(q[2]);
+  indoSRS.hitSent(q[0],q[2],q[1],ok&&!ocur.rescued);
+  if(!ok){split(q[2],q[0]).forEach(pw=>{if(pw[1]!=="（未收錄）")indoSRS.hitWord(pw[0],pw[1],false)})}
+  else{split(q[2],q[0]).forEach(pw=>{if(pw[1]!=="（未收錄）")indoSRS.touchWord(pw[0],pw[1])})}
+  fishSync.track("order",{ok});
 }
 $("#ochk").addEventListener("click",()=>{if(ostate==="play"){if(ocur.ans.length)ocheck(false)}else onext()});
 $("#oskip").addEventListener("click",()=>{if(ostate==="play")ocheck(true)});
@@ -703,10 +795,259 @@ function oend(){$("#oplay").hidden=true;
 $("#osel").addEventListener("change",e=>{osc=e.target.value;oround()});
 
 /* ---------- 頁面切換 ---------- */
-document.querySelector(".pages").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
-  document.querySelectorAll(".pages button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  for(const p of["game","words","order","num"])$("#"+p).hidden=b.dataset.p!==p;
-  if(b.dataset.p==="game")draw();if(b.dataset.p==="num"&&!ans)nq();if(b.dataset.p==="order"&&!ocur)oround()});
+function switchPage(p){
+  document.querySelectorAll(".pages button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.p===p));
+  for(const k of["game","words","order","num","stats"])$("#"+k).hidden=k!==p;
+  if(p==="game")draw();if(p==="num"&&!ans)nq();if(p==="order"&&!ocur)oround();if(p==="stats")indoSRS.renderPage();if(p==="words")renderWords();
+}
+document.querySelector(".pages").addEventListener("click",e=>{const b=e.target.closest("button");if(b)switchPage(b.dataset.p)});
+
+/* ---------- 錯字本、SRS 複習規劃曲線與月度報告圖 ---------- */
+const FK_SRS="indo.srs.v1";
+const SRS_INT=[10*60e3,86400e3,3*86400e3,7*86400e3,14*86400e3,30*86400e3];
+const SRS_LAB=["10分內","1天後","3天後","7天後","14天後","30天穩固"];
+const normW=s=>String(s||"").trim().toLowerCase();
+const indoSRS={
+  data:null,
+  load(){
+    if(this.data)return this.data;
+    try{const v=JSON.parse(localStorage.getItem(FK_SRS)||"null");this.data=v&&typeof v==="object"?v:{words:{},sents:{}}}catch(e){this.data={words:{},sents:{}}}
+    if(!this.data.words)this.data.words={};
+    if(!this.data.sents)this.data.sents={};
+    return this.data;
+  },
+  save(){try{localStorage.setItem(FK_SRS,JSON.stringify(this.load()))}catch(e){}},
+  _rec(bucket,key,meta,ok){
+    const now=Date.now(),cur=bucket[key]||{...meta,ok:0,wrong:0,streak:0,stage:0,lastTs:now,nextAt:now};
+    if(meta.zh&&!cur.zh)cur.zh=meta.zh;
+    if(meta.u&&!cur.u)cur.u=meta.u;
+    if(ok){cur.ok=(cur.ok||0)+1;cur.streak=(cur.streak||0)+1;cur.stage=Math.min(5,(cur.stage||0)+1);cur.nextAt=now+SRS_INT[cur.stage]}
+    else{cur.wrong=(cur.wrong||0)+1;cur.streak=0;cur.stage=Math.max(0,(cur.stage||0)-1);cur.nextAt=now+SRS_INT[0]}
+    cur.lastTs=now;bucket[key]=cur;this.save();return cur;
+  },
+  hitWord(w,zh,ok){
+    const k=normW(w);if(!k)return;
+    this._rec(this.load().words,k,{w,zh:zh||""},ok);
+    const{all,cur}=fDaily();
+    if(!Array.isArray(cur.vocabSet))cur.vocabSet=[];
+    if(!cur.vocabSet.includes(k)){cur.vocabSet.push(k);if(cur.vocabSet.length>200)cur.vocabSet=cur.vocabSet.slice(-200)}
+    fSaveDaily(all);
+  },
+  touchWord(w,zh){
+    const k=normW(w);if(!k)return;
+    const d=this.load().words;
+    if(!d[k]){d[k]={w,zh:zh||"",ok:1,wrong:0,streak:1,stage:1,lastTs:Date.now(),nextAt:Date.now()+SRS_INT[1]};this.save()}
+    const{all,cur}=fDaily();
+    if(!Array.isArray(cur.vocabSet))cur.vocabSet=[];
+    if(!cur.vocabSet.includes(k)){cur.vocabSet.push(k);if(cur.vocabSet.length>200)cur.vocabSet=cur.vocabSet.slice(-200)}
+    fSaveDaily(all);
+  },
+  hitSent(u,s,zh,ok){
+    const k=normW(s);if(!k)return;
+    this._rec(this.load().sents,k,{u:u||"w",s,zh:zh||""},ok);
+  },
+  markWordMastered(k){
+    const d=this.load().words;if(!d[k])return;
+    d[k].stage=4;d[k].streak=Math.max(d[k].streak||0,3);d[k].nextAt=Date.now()+SRS_INT[4];this.save();this.renderPage();
+  },
+  isWordDue(w){
+    const r=this.load().words[normW(w)];
+    if(!r)return false;
+    return(r.wrong>0&&r.stage<3)||(r.nextAt<=Date.now()&&r.stage<4);
+  },
+  isSentDue(s){
+    const r=this.load().sents[normW(s)];
+    if(!r)return false;
+    return(r.wrong>0&&r.stage<3)||(r.nextAt<=Date.now()&&r.stage<4);
+  },
+  wordBadge(w){
+    const r=this.load().words[normW(w)];if(!r)return"";
+    if(r.wrong>0&&r.stage<3)return`<span class="w-m bad">錯${r.wrong}</span>`;
+    if(r.stage>=3)return`<span class="w-m ok">熟</span>`;
+    return`<span class="w-m mid">練${r.ok}</span>`;
+  },
+  summary(){
+    const now=Date.now(),d=this.load(),wArr=Object.values(d.words),sArr=Object.values(d.sents);
+    const totalWords=new Set(W.flatMap(c=>c.w.map(x=>normW(x[0])))).size;
+    const totalSents=OD.length;
+    const wMastery=wArr.length?Math.round(wArr.reduce((a,r)=>a+Math.min(100,(r.stage/4)*85+(r.streak>0?15:0)),0)/wArr.length):0;
+    const sMastery=sArr.length?Math.round(sArr.reduce((a,r)=>a+Math.min(100,(r.stage/4)*85+(r.streak>0?15:0)),0)/sArr.length):0;
+    const wrongWords=wArr.filter(r=>r.wrong>0&&r.stage<4).sort((a,b)=>(b.wrong-a.wrong)||(b.lastTs-a.lastTs));
+    const allItems=[...wArr,...sArr];
+    const b=[0,0,0,0,0];
+    allItems.forEach(r=>{
+      const rem=(r.nextAt||now)-now;
+      if(rem<=0||(r.wrong>0&&r.stage<2))b[0]++;
+      else if(rem<=1.5*86400e3)b[1]++;
+      else if(rem<=4.5*86400e3)b[2]++;
+      else if(rem<=10*86400e3)b[3]++;
+      else b[4]++;
+    });
+    const ym=fToday().slice(0,7),days=fLoad(FK_DAY,{});
+    let mOk=0,mTot=0,mSessions=0,mVocab=0;
+    Object.entries(days).forEach(([k,v])=>{
+      if(!k.startsWith(ym)||!v)return;
+      const pOk=v.matchPairs||0,pMiss=v.matchMiss||0,oOk=v.orderCorrect||0,oTot=v.orderCount||0,nOk=v.numCorrect||0,nTot=v.numCount||0;
+      const tot=pOk+pMiss+oTot+nTot,ok=pOk+oOk+nOk;
+      if(tot>0)mSessions++;
+      mOk+=ok;mTot+=tot;
+      mVocab+=Array.isArray(v.vocabSet)?v.vocabSet.length:(v.matchPairs||0);
+    });
+    const monthAcc=mTot?Math.round((mOk/mTot)*100):0;
+    const unitStats=Object.entries(F).map(([code,name])=>{
+      const tot=OD.filter(q=>q[0]===code).length;
+      const items=sArr.filter(r=>r.u===code);
+      const pct=items.length?Math.round(items.reduce((a,r)=>a+Math.min(100,(r.stage/4)*100),0)/Math.max(items.length,Math.min(tot,6))):0;
+      return{code,name,pct,practiced:items.length,total:tot};
+    });
+    return{vocabPct:wMastery,sentPct:sMastery,wPracticed:wArr.length,totalWords,sPracticed:sArr.length,totalSents,wrongWords,dueReview:b[0],buckets:b,monthAcc,mOk,mTot,mSessions,mVocab,unitStats,ym};
+  },
+  curveSvg(sum){
+    const W_=760,H_=210,px=46,py=20,pw=W_-px-20,ph=H_-py-36;
+    const xs=d=>px+(d/30)*pw,ys=p=>py+ph-(p/100)*ph;
+    const decay=[];for(let d=0;d<=30;d+=1)decay.push(`${xs(d).toFixed(1)},${ys(Math.max(16,100*Math.exp(-d/3.6))).toFixed(1)}`);
+    const srsPts=[[0,100],[1,72],[1,96],[3,80],[3,97],[7,84],[7,98],[14,88],[14,98],[30,92]];
+    const srsPath=srsPts.map(([d,p],i)=>(i?"L":"M")+`${xs(d).toFixed(1)} ${ys(p).toFixed(1)}`).join(" ");
+    const marks=[[1,"第1天",sum.buckets[1]],[3,"第3天",sum.buckets[2]],[7,"第7天",sum.buckets[3]],[14,"第14天",sum.buckets[4]],[30,"穩固",0]];
+    return `<svg class="curve-svg" viewBox="0 0 ${W_} ${H_}" role="img" aria-label="艾賓浩斯記憶與間隔複習規劃曲線">
+      ${[25,50,75,100].map(v=>`<line x1="${px}" y1="${ys(v)}" x2="${W_-20}" y2="${ys(v)}" stroke="var(--line)" stroke-width="1"/><text x="${px-8}" y="${ys(v)+4}" text-anchor="end" font-size="11" fill="var(--soft)">${v}%</text>`).join("")}
+      <polyline points="${decay.join(" ")}" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-dasharray="6 5" opacity=".75"/>
+      <path d="${srsPath}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${marks.map(([d,lb,cnt])=>`<circle cx="${xs(d)}" cy="${ys(d===30?92:97)}" r="5" fill="var(--ok)" stroke="var(--card)" stroke-width="2"/>
+        <text x="${xs(d)}" y="${H_-14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--soft)">${lb}${cnt?`(${cnt})`:""}</text>`).join("")}
+      <text x="${px+6}" y="${py+14}" font-size="11.5" font-weight="700" fill="var(--ok)">━ 依複習曲線複習（記憶保留率 ≥ 85%）</text>
+      <text x="${px+265}" y="${py+14}" font-size="11.5" font-weight="700" fill="var(--red)">┅ 未複習遺忘曲線</text>
+    </svg>`;
+  },
+  renderReportCanvas(cv,compact){
+    if(!cv)return;
+    const sum=this.summary(),w=compact?640:840,h=compact?430:540;
+    cv.width=w;cv.height=h;
+    const ctx=cv.getContext("2d"),sx=w/840,sy=h/540;
+    ctx.save();ctx.scale(sx,sy);
+    const rr=(x,y,rw,rh,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+rw,y,x+rw,y+rh,r);ctx.arcTo(x+rw,y+rh,x,y+rh,r);ctx.arcTo(x,y+rh,x,y,r);ctx.arcTo(x,y,x+rw,y,r);ctx.closePath()};
+    ctx.fillStyle="#fbf7f2";ctx.fillRect(0,0,840,540);
+    // Header
+    ctx.fillStyle="#c8102e";ctx.fillRect(0,0,840,78);
+    ctx.fillStyle="#ffffff";ctx.font='800 24px "Noto Sans TC","Plus Jakarta Sans",sans-serif';
+    ctx.fillText(`印尼語月度學習月報 ・ ${sum.ym.replace("-"," 年 ")} 月`,28,40);
+    ctx.font='600 13px "Noto Sans TC",sans-serif';ctx.fillStyle="rgba(255,255,255,.88)";
+    ctx.fillText(`115-1 初級醫用印尼語 × 魚堡自動結算圖卡 ・ 更新：${fToday()}`,28,63);
+    // 4 KPI Cards
+    const kpis=[
+      {l:"本月答對率",v:`${sum.monthAcc}%`,s:`累計 ${sum.mOk}/${sum.mTot} 題`,c:"#0d7a6f"},
+      {l:"單字掌握度",v:`${sum.vocabPct}%`,s:`已練 ${sum.wPracticed}/${sum.totalWords} 字`,c:"#0d7a6f"},
+      {l:"句型熟悉度",v:`${sum.sentPct}%`,s:`已練 ${sum.sPracticed}/${sum.totalSents} 句`,c:"#1e1616"},
+      {l:"待複習 / 錯字",v:`${sum.dueReview} / ${sum.wrongWords.length}`,s:`本月練習 ${sum.mSessions} 天`,c:"#c8102e"}
+    ];
+    kpis.forEach((k,i)=>{
+      const x=24+i*200,y=94;
+      rr(x,y,188,82,12);ctx.fillStyle="#ffffff";ctx.fill();ctx.strokeStyle="#e6dcd5";ctx.lineWidth=2;ctx.stroke();
+      ctx.fillStyle="#6d5f5c";ctx.font='700 12.5px "Noto Sans TC",sans-serif';ctx.fillText(k.l,x+14,y+24);
+      ctx.fillStyle=k.c;ctx.font='800 26px "Plus Jakarta Sans","Noto Sans TC",sans-serif';ctx.fillText(k.v,x+14,y+54);
+      ctx.fillStyle="#6d5f5c";ctx.font='600 11.5px "Noto Sans TC",sans-serif';ctx.fillText(k.s,x+14,y+72);
+    });
+    // Left panel: Ebbinghaus SRS curve
+    rr(24,192,412,312,14);ctx.fillStyle="#ffffff";ctx.fill();ctx.strokeStyle="#e6dcd5";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#1e1616";ctx.font='800 15px "Noto Sans TC",sans-serif';ctx.fillText("📈 艾賓浩斯記憶 × SRS 複習規劃曲線",40,220);
+    const gx=58,gy=238,gw=356,gh=154;
+    ctx.strokeStyle="#eee5de";ctx.lineWidth=1;
+    [25,50,75,100].forEach(p=>{const y=gy+gh-(p/100)*gh;ctx.beginPath();ctx.moveTo(gx,y);ctx.lineTo(gx+gw,y);ctx.stroke();ctx.fillStyle="#6d5f5c";ctx.font='600 10.5px sans-serif';ctx.fillText(p+"%",gx-30,y+4)});
+    // Forgetting dashed line
+    ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle="#c8102e";ctx.lineWidth=2;ctx.beginPath();
+    for(let d=0;d<=30;d++){const x=gx+(d/30)*gw,y=gy+gh-(Math.max(16,100*Math.exp(-d/3.6))/100)*gh;d?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+    ctx.stroke();ctx.restore();
+    // SRS solid line
+    ctx.strokeStyle="#0d7a6f";ctx.lineWidth=3;ctx.beginPath();
+    [[0,100],[1,72],[1,96],[3,80],[3,97],[7,84],[7,98],[14,88],[14,98],[30,92]].forEach(([d,p],i)=>{const x=gx+(d/30)*gw,y=gy+gh-(p/100)*gh;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+    ctx.stroke();
+    // 5 Buckets under curve
+    const bLabs=["今日待複習","1天後","3天後","7天後","14天+穩固"];
+    sum.buckets.forEach((cnt,i)=>{
+      const bx=38+i*76,by=418;
+      rr(bx,by,70,66,9);ctx.fillStyle=i===0&&cnt>0?"#fde7ea":"#fbf7f2";ctx.fill();ctx.strokeStyle=i===0&&cnt>0?"#c8102e":"#e6dcd5";ctx.lineWidth=1.5;ctx.stroke();
+      ctx.fillStyle=i===0&&cnt>0?"#c8102e":"#1e1616";ctx.font='800 18px "Plus Jakarta Sans",sans-serif';ctx.textAlign="center";ctx.fillText(String(cnt),bx+35,by+32);
+      ctx.fillStyle="#6d5f5c";ctx.font='600 10.5px "Noto Sans TC",sans-serif';ctx.fillText(bLabs[i],bx+35,by+52);ctx.textAlign="left";
+    });
+    // Right top: Unit Sentence Familiarity
+    rr(450,192,366,158,14);ctx.fillStyle="#ffffff";ctx.fill();ctx.strokeStyle="#e6dcd5";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#1e1616";ctx.font='800 15px "Noto Sans TC",sans-serif';ctx.fillText("🧩 各單元句型熟悉度",466,218);
+    sum.unitStats.forEach((u,i)=>{
+      const uy=232+i*19;
+      ctx.fillStyle="#1e1616";ctx.font='600 11.5px "Noto Sans TC",sans-serif';ctx.fillText(u.name.slice(0,5),466,uy+10);
+      rr(534,uy+1,218,10,5);ctx.fillStyle="#eee5de";ctx.fill();
+      if(u.pct>0){rr(534,uy+1,Math.max(10,218*(u.pct/100)),10,5);ctx.fillStyle=u.pct>=70?"#0d7a6f":"#c8102e";ctx.fill()}
+      ctx.fillStyle="#1e1616";ctx.font='700 11px sans-serif';ctx.textAlign="right";ctx.fillText(u.pct+"%",798,uy+10);ctx.textAlign="left";
+    });
+    // Right bottom: Top Wrong Words
+    rr(450,362,366,142,14);ctx.fillStyle="#ffffff";ctx.fill();ctx.strokeStyle="#e6dcd5";ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle="#c8102e";ctx.font='800 15px "Noto Sans TC",sans-serif';ctx.fillText("📝 本月重點錯字本（優先複習）",466,388);
+    if(!sum.wrongWords.length){
+      ctx.fillStyle="#0d7a6f";ctx.font='700 13px "Noto Sans TC",sans-serif';ctx.fillText("太棒了！目前無待加強錯字，繼續保持 ✨",466,436);
+    }else{
+      sum.wrongWords.slice(0,5).forEach((r,i)=>{
+        const wy=408+i*18;
+        ctx.fillStyle="#1e1616";ctx.font='700 12px "Plus Jakarta Sans","Noto Sans TC",sans-serif';
+        const txt=`${r.w} — ${(r.zh||"").slice(0,12)}`;
+        ctx.fillText(txt,466,wy);
+        ctx.fillStyle="#c8102e";ctx.textAlign="right";ctx.fillText(`錯 ${r.wrong} 次`,798,wy);ctx.textAlign="left";
+      });
+    }
+    ctx.fillStyle="#6d5f5c";ctx.font='600 11px "Noto Sans TC",sans-serif';
+    ctx.fillText("🐟 魚堡長期學習結算專用圖卡 ・ 每週三、六定期複習，月底自動成書",28,526);
+    ctx.restore();
+  },
+  toDataUrl(){
+    try{
+      const cv=document.createElement("canvas");
+      this.renderReportCanvas(cv,true);
+      return cv.toDataURL("image/jpeg",0.76);
+    }catch(e){return""}
+  },
+  renderPage(){
+    const sum=this.summary();
+    $("#st-kpis").innerHTML=`
+      <div class="kpi ok"><div class="kl">本月答對率</div><div class="kv">${sum.monthAcc}%</div><div class="ks">答對 ${sum.mOk} / ${sum.mTot} 題</div></div>
+      <div class="kpi ok"><div class="kl">單字掌握度</div><div class="kv">${sum.vocabPct}%</div><div class="ks">已練 ${sum.wPracticed} / ${sum.totalWords} 字</div></div>
+      <div class="kpi"><div class="kl">句型熟悉度</div><div class="kv">${sum.sentPct}%</div><div class="ks">已練 ${sum.sPracticed} / ${sum.totalSents} 句</div></div>
+      <div class="kpi red"><div class="kl">錯字本 / 待複習</div><div class="kv">${sum.wrongWords.length} / ${sum.dueReview}</div><div class="ks">本月練習 ${sum.mSessions} 天</div></div>`;
+    $("#st-curve").innerHTML=this.curveSvg(sum);
+    const bLabs=["今日待複習","1天後複習","3天後複習","7天後複習","14天+穩固"];
+    $("#st-buckets").innerHTML=sum.buckets.map((n,i)=>`<div class="bk ${i===0&&n>0?"due":""}"><div class="bn">${n}</div><div class="bl">${bLabs[i]}</div></div>`).join("");
+    $("#st-units").innerHTML=sum.unitStats.map(u=>`<div class="u-row"><span>${esc(u.name)}</span><div class="u-bar"><i style="width:${u.pct}%"></i></div><span class="u-pct">${u.pct}%</span></div>`).join("");
+    $("#st-ww-cnt").textContent=`共 ${sum.wrongWords.length} 字待加強`;
+    $("#st-ww").innerHTML=sum.wrongWords.length?sum.wrongWords.slice(0,30).map(r=>`<div class="ww-item ${r.wrong>=2?"hot":""}">
+      <button type="button" class="ww-main" data-say="${esc(r.w)}"><b>${esc(r.w)}</b><span>${esc(r.zh||"點一下聽發音")}</span></button>
+      <div class="ww-meta">
+        <span class="ww-badge">錯 ${r.wrong} 次</span>
+        <span class="ww-badge ok">${SRS_LAB[r.stage||0]}</span>
+        <button type="button" class="btn" style="min-height:34px;padding:0 10px;font-size:12px" data-okw="${esc(normW(r.w))}">標記熟了</button>
+      </div></div>`).join(""):`<p class="empty">目前沒有錯字記錄！開始玩連連看或句型排序後，系統會自動把答錯的字收進這裡並排入複習曲線。</p>`;
+    this.renderReportCanvas($("#st-canvas"),false);
+  }
+};
+$("#st-ww").addEventListener("click",e=>{
+  const okb=e.target.closest("button[data-okw]");
+  if(okb){indoSRS.markWordMastered(okb.dataset.okw);fToast("已標記為熟練 ✓");return}
+  const sb=e.target.closest("button[data-say]");
+  if(sb)speak(sb.dataset.say);
+});
+$("#st-drill-due").addEventListener("click",()=>{
+  wscope="due";$("#wsel").value="due";wqueue=[];
+  const wi=U.findIndex(x=>x.words);
+  switchPage("game");if(wi>=0)go(wi,"zh",0,true);
+});
+$("#st-drill-sent").addEventListener("click",()=>{
+  osc="due";$("#osel").value="due";switchPage("order");oround();
+});
+$("#st-dl-img").addEventListener("click",()=>{
+  const cv=$("#st-canvas");indoSRS.renderReportCanvas(cv,false);
+  const a=document.createElement("a");a.href=cv.toDataURL("image/png");a.download=`indonesian-report-${fToday().slice(0,7)}.png`;a.click();
+});
+$("#st-sync-img").addEventListener("click",()=>{
+  if(!fishSync.cfg.token){fishSync.openModal();return}
+  fishSync.sync(true,true);
+});
 /* ---------- 魚堡（印尼堡）自動同步橋接 ---------- */
 const FISH_EP="https://pcarafriddjfkzkxrvhw.supabase.co/functions/v1/indo-sync";
 const FISH_KEY="sb_publishable_pAtFJy33FOU21E3jnNAKOA_Oj1QmaUo";
@@ -715,7 +1056,7 @@ const FK_CFG="indo.fish.v1",FK_DAY="indo.daily.v1";
 const fLoad=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const fSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const fToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-function fDaily(){const all=fLoad(FK_DAY,{}),t=fToday();if(!all[t])all[t]={matchGroups:0,matchPairs:0,orderCount:0,orderCorrect:0,numCount:0,numCorrect:0};return{all,t,cur:all[t]}}
+function fDaily(){const all=fLoad(FK_DAY,{}),t=fToday();if(!all[t])all[t]={matchGroups:0,matchPairs:0,matchMiss:0,orderCount:0,orderCorrect:0,numCount:0,numCorrect:0,vocabSet:[]};return{all,t,cur:all[t]}}
 function fSaveDaily(all){const ks=Object.keys(all).sort().slice(-30),o={};ks.forEach(k=>{o[k]=all[k]});fSave(FK_DAY,o)}
 function fToast(msg){let el=document.querySelector(".fish-toast");if(!el){el=document.createElement("div");el.className="fish-toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=msg;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},4200)}
 const fishSync={
@@ -757,16 +1098,28 @@ const fishSync={
     }catch(e){this.state={error:e.message}}
     this.render();
   },
-  async sync(forceFeed=false){
+  async sync(forceFeed=false,includeReport=false){
     if(!this.cfg.token||this.busy)return;
     this.busy=true;this.render();
-    const d=fDaily().cur;
+    const d=fDaily().cur,sum=indoSRS.summary();
+    const sendImg=!!(forceFeed||includeReport||this.reached(d));
+    const reportImg=sendImg?indoSRS.toDataUrl():"";
+    const vocabReviewed=Array.isArray(d.vocabSet)?d.vocabSet.length:(d.matchPairs||0);
+    const wrongSample=sum.wrongWords.slice(0,6).map(r=>`${r.w}${r.zh?"("+r.zh.slice(0,8)+")":""}`);
     try{
-      const res=await this.call({action:"sync",token:this.cfg.token,matchGroups:d.matchGroups||0,matchPairs:d.matchPairs||0,orderCount:d.orderCount||0,orderCorrect:d.orderCorrect||0,numCount:d.numCount||0,numCorrect:d.numCorrect||0,forceFeed:!!forceFeed});
+      const res=await this.call({
+        action:"sync",token:this.cfg.token,
+        matchGroups:d.matchGroups||0,matchPairs:d.matchPairs||0,matchMiss:d.matchMiss||0,
+        orderCount:d.orderCount||0,orderCorrect:d.orderCorrect||0,
+        numCount:d.numCount||0,numCorrect:d.numCorrect||0,
+        vocabReviewed,wrongCount:sum.wrongWords.length,wrongSample,
+        mastery:{vocabPct:sum.vocabPct,sentPct:sum.sentPct,dueReview:sum.dueReview,monthAcc:sum.monthAcc},
+        reportImg,forceFeed:!!forceFeed
+      });
       this.state=res;
-      if(res.fedNow)fToast(res.message||"🎉 已自動同步餵食魚堡！");
-      else if(forceFeed)fToast(res.message||"已同步到魚堡 ✓");
-    }catch(e){if(forceFeed)fToast("同步失敗："+e.message)}
+      if(res.fedNow)fToast(res.message||"🎉 已自動同步餵食與月報圖到魚堡！");
+      else if(forceFeed||includeReport)fToast(res.message||"已同步學習紀錄與月報圖到魚堡 ✓");
+    }catch(e){if(forceFeed||includeReport)fToast("同步失敗："+e.message)}
     finally{this.busy=false;this.render()}
   },
   track(kind,data={}){
@@ -774,14 +1127,15 @@ const fishSync={
     const was=this.reached(cur);
     let instant=false;
     if(kind==="pair")cur.matchPairs=(cur.matchPairs||0)+1;
+    else if(kind==="miss")cur.matchMiss=(cur.matchMiss||0)+1;
     else if(kind==="matchGroup"){cur.matchGroups=(cur.matchGroups||0)+1;instant=true}
     else if(kind==="order"){cur.orderCount=(cur.orderCount||0)+1;if(data.ok)cur.orderCorrect=(cur.orderCorrect||0)+1}
     else if(kind==="num"){cur.numCount=(cur.numCount||0)+1;if(data.ok)cur.numCorrect=(cur.numCorrect||0)+1}
     fSaveDaily(all);this.render();
     if(!this.cfg.token)return;
     const nowR=this.reached(cur);
-    if((!was&&nowR)||instant){clearTimeout(this.timer);this.sync(false)}
-    else{clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(false),5000)}
+    if((!was&&nowR)||instant){clearTimeout(this.timer);this.sync(false,nowR)}
+    else{clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(false,false),5000)}
   },
   render(){
     const bar=$("#fish-bar");if(!bar)return;
