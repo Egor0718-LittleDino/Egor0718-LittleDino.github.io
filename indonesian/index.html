@@ -129,11 +129,31 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
 .btn.w100{width:100%;min-height:52px;font-size:17px}
 .btn:disabled{opacity:.4;cursor:default}
 
+/* 魚堡自動同步連動條 */
+.fish-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;margin:0 0 12px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:13.5px}
+.fish-bar.on{border-color:var(--red);background:linear-gradient(135deg,var(--card),var(--redbg))}
+.fish-bar.fed{border-color:var(--ok);background:linear-gradient(135deg,var(--card),var(--okbg))}
+.fish-brand{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink)}
+.fish-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--soft)}
+.fish-bar.fed .fish-tag{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.fish-pills{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:140px}
+.fish-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--soft);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.fish-pill.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.fish-acts{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.fish-acts .btn{min-height:36px;padding:0 11px;font-size:13px;text-decoration:none;display:inline-flex;align-items:center}
+.fish-modal{position:fixed;inset:0;z-index:80;background:rgba(20,14,14,.58);display:grid;place-items:center;padding:16px}
+.fish-sheet{width:min(440px,100%);max-height:88vh;overflow-y:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:18px;border:2px solid var(--line);box-shadow:0 20px 48px rgba(0,0,0,.3)}
+.fish-sheet h3{margin:0 0 6px;font-size:18px;font-weight:800}
+.fish-sheet p{margin:0 0 10px;font-size:14px;color:var(--soft);line-height:1.6}
+.fish-sheet input[type=text]{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:15px inherit;margin-bottom:10px}
+.fish-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.3);max-width:calc(100vw - 28px);text-align:center}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header><h1>印尼語連連看<span>115-1 初級醫用印尼語・考試複習</span></h1></header>
+<div class="fish-bar" id="fish-bar" aria-live="polite"></div>
 
 <div class="pages" role="group" aria-label="頁面">
   <button data-p="game" aria-pressed="true">連連看</button>
@@ -478,7 +498,7 @@ board.addEventListener("click",e=>{
   const c=e.target.closest(".c");if(!c||c.classList.contains("ok"))return;
   if(!sel||sel.dataset.s===c.dataset.s){if(sel)sel.classList.remove("sel");if(sel===c){sel=null;return}sel=c;c.classList.add("sel");return}
   const a=sel.dataset.s==="l"?sel:c,b=sel.dataset.s==="l"?c:sel;sel.classList.remove("sel");sel=null;
-  if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);
+  if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);fishSync.track("pair");
     const x=cur[+a.dataset.i];speak(mode==="ans"&&!U[u].words?x[0]+" ... "+x[1]:x[0]);
     if(Object.keys(matched).length===cur.length)finish();
   }else{miss++;stat();a.classList.add("bad");b.classList.add("bad");flash=[a,b];draw();
@@ -490,7 +510,7 @@ function nextStep(){
   if(U[u].ans&&mode==="zh")return[u,"ans",0,"換「印尼語回答」模式"];
   const nu=(u+1)%U.length;return[nu,"zh",0,"下一單元："+U[nu].name];
 }
-function finish(){if(!U[u].words)done[key()]=1;renderTabs();
+function finish(){if(!U[u].words)done[key()]=1;renderTabs();fishSync.track("matchGroup");
   $("#wint").textContent=miss===0?"全對，一次都沒連錯！":`完成！這組連錯 ${miss} 次，可以再玩一次加強。`;
   $("#next").textContent=nextStep()[3];$("#win").classList.add("show")}
 function go(nu,m,ng,fresh){u=nu;mode=U[nu].ans?m:"zh";g=ng;setup(fresh)}
@@ -553,7 +573,7 @@ function nstat(){$("#nstat").innerHTML=nAll?`答對 <strong>${nOk}/${nAll}</stro
 $("#opts").addEventListener("click",e=>{const b=e.target.closest(".n");if(!b||answered)return;answered=true;nAll++;
   const right=+b.dataset.v===ans;if(right)nOk++;
   b.classList.add(right?"ok":"bad");if(!right)$(`#opts [data-v="${ans}"]`).classList.add("ok");
-  $("#spell").textContent=fmt(ans)+" ＝ "+idn(ans);nstat()});
+  $("#spell").textContent=fmt(ans)+" ＝ "+idn(ans);nstat();fishSync.track("num",{ok:right})});
 $("#play").addEventListener("click",()=>speak(idn(ans)));
 $("#slow").addEventListener("click",()=>speak(idn(ans),.6));
 $("#nnext").addEventListener("click",nq);
@@ -672,14 +692,14 @@ function ocheck(skip){const q=ocur.q;
   const alt=(q[3]||[]).length?`<div style="font-size:14px;margin-top:4px">也可以：${q[3].map(esc).join("／")}</div>`:"";
   $("#ofb").className="ofb "+(ok?"ok":"no");
   $("#ofb").innerHTML=ok?`<b>${ocur.rescued?"修正成功，答對了！":"答對了！"}</b><div class="s">${esc(q[2])}</div>${alt}`:`<b>${skip?"跳過，正確答案是：":"不對喔，正確答案是："}</b><div class="s">${esc(q[2])}</div>${alt}`;
-  ostate="fb";orender();speak(q[2]);
+  ostate="fb";orender();speak(q[2]);fishSync.track("order",{ok});
 }
 $("#ochk").addEventListener("click",()=>{if(ostate==="play"){if(ocur.ans.length)ocheck(false)}else onext()});
 $("#oskip").addEventListener("click",()=>{if(ostate==="play")ocheck(true)});
 function oend(){$("#oplay").hidden=true;
   $("#oend").hidden=false;
   $("#oend").innerHTML=`<p class="big">${ofirst}/${ostart}</p><p>一次就答對的題數（黃框修正後才對的不算）</p>${omissed.length?`<p class="stat">答錯過：${omissed.map(q=>esc(q[1])).join("、")}</p>`:"<p>全部一次答對！</p>"}<div class="btns" style="justify-content:center;margin-top:14px"><button class="btn p" id="oagain">再來一輪（隨機 10 題）</button>${omissed.length?'<button class="btn" id="owrong">只練答錯的</button>':""}</div>`;
-  $("#oagain").onclick=()=>oround();if(omissed.length){const m=omissed.slice();$("#owrong").onclick=()=>oround(shuffle(m))}}
+  $("#oagain").onclick=()=>oround();if(omissed.length){const m=omissed.slice();$("#owrong").onclick=()=>oround(shuffle(m))}fishSync.sync(false)}
 $("#osel").addEventListener("change",e=>{osc=e.target.value;oround()});
 
 /* ---------- 頁面切換 ---------- */
@@ -687,6 +707,139 @@ document.querySelector(".pages").addEventListener("click",e=>{const b=e.target.c
   document.querySelectorAll(".pages button").forEach(x=>x.setAttribute("aria-pressed",x===b));
   for(const p of["game","words","order","num"])$("#"+p).hidden=b.dataset.p!==p;
   if(b.dataset.p==="game")draw();if(b.dataset.p==="num"&&!ans)nq();if(b.dataset.p==="order"&&!ocur)oround()});
+/* ---------- 魚堡（印尼堡）自動同步橋接 ---------- */
+const FISH_EP="https://pcarafriddjfkzkxrvhw.supabase.co/functions/v1/indo-sync";
+const FISH_KEY="sb_publishable_pAtFJy33FOU21E3jnNAKOA_Oj1QmaUo";
+const FISH_APP="https://goldeeeefish.vercel.app";
+const FK_CFG="indo.fish.v1",FK_DAY="indo.daily.v1";
+const fLoad=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const fSave=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const fToday=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function fDaily(){const all=fLoad(FK_DAY,{}),t=fToday();if(!all[t])all[t]={matchGroups:0,matchPairs:0,orderCount:0,orderCorrect:0,numCount:0,numCorrect:0};return{all,t,cur:all[t]}}
+function fSaveDaily(all){const ks=Object.keys(all).sort().slice(-30),o={};ks.forEach(k=>{o[k]=all[k]});fSave(FK_DAY,o)}
+function fToast(msg){let el=document.querySelector(".fish-toast");if(!el){el=document.createElement("div");el.className="fish-toast";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=msg;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},4200)}
+const fishSync={
+  cfg:fLoad(FK_CFG,{token:""}),state:null,busy:false,timer:null,
+  captureUrlToken(){
+    try{
+      const sp=new URLSearchParams(location.search),hp=new URLSearchParams((location.hash||"").replace(/^#/,""));
+      const tok=(sp.get("fish_sync")||hp.get("fish_sync")||"").trim();
+      if(tok&&tok.length>=10){
+        this.cfg.token=tok;fSave(FK_CFG,this.cfg);
+        if(history.replaceState){sp.delete("fish_sync");hp.delete("fish_sync");const qs=sp.toString()?"?"+sp.toString():"";const hs=hp.toString()?"#"+hp.toString():"";history.replaceState(null,"",location.pathname+qs+hs)}
+        fToast("🐟 已自動連結魚堡！達成今日印尼語目標會自動餵魚");
+      }
+    }catch(e){}
+  },
+  async call(payload){
+    const r=await fetch(FISH_EP,{method:"POST",headers:{"Content-Type":"application/json","apikey":FISH_KEY},body:JSON.stringify(payload)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.error)throw new Error(j.error||("連線失敗 "+r.status));
+    return j;
+  },
+  targets(){return(this.state&&this.state.targets)||{dailyMatch:2,dailyOrder:10,dailyNum:10}},
+  reached(d){const tg=this.targets();return d.matchGroups>=tg.dailyMatch||d.orderCount>=tg.dailyOrder||d.numCount>=tg.dailyNum},
+  async refresh(){
+    if(!this.cfg.token){this.state=null;this.render();return}
+    try{
+      const res=await this.call({action:"status",token:this.cfg.token});
+      this.state=res;
+      if(res.todayLog){
+        const{all,cur}=fDaily();
+        cur.matchGroups=Math.max(cur.matchGroups||0,res.todayLog.matchGroups||0);
+        cur.matchPairs=Math.max(cur.matchPairs||0,res.todayLog.matchPairs||0);
+        cur.orderCount=Math.max(cur.orderCount||0,res.todayLog.orderCount||0);
+        cur.orderCorrect=Math.max(cur.orderCorrect||0,res.todayLog.orderCorrect||0);
+        cur.numCount=Math.max(cur.numCount||0,res.todayLog.numCount||0);
+        cur.numCorrect=Math.max(cur.numCorrect||0,res.todayLog.numCorrect||0);
+        fSaveDaily(all);
+      }
+    }catch(e){this.state={error:e.message}}
+    this.render();
+  },
+  async sync(forceFeed=false){
+    if(!this.cfg.token||this.busy)return;
+    this.busy=true;this.render();
+    const d=fDaily().cur;
+    try{
+      const res=await this.call({action:"sync",token:this.cfg.token,matchGroups:d.matchGroups||0,matchPairs:d.matchPairs||0,orderCount:d.orderCount||0,orderCorrect:d.orderCorrect||0,numCount:d.numCount||0,numCorrect:d.numCorrect||0,forceFeed:!!forceFeed});
+      this.state=res;
+      if(res.fedNow)fToast(res.message||"🎉 已自動同步餵食魚堡！");
+      else if(forceFeed)fToast(res.message||"已同步到魚堡 ✓");
+    }catch(e){if(forceFeed)fToast("同步失敗："+e.message)}
+    finally{this.busy=false;this.render()}
+  },
+  track(kind,data={}){
+    const{all,cur}=fDaily();
+    const was=this.reached(cur);
+    let instant=false;
+    if(kind==="pair")cur.matchPairs=(cur.matchPairs||0)+1;
+    else if(kind==="matchGroup"){cur.matchGroups=(cur.matchGroups||0)+1;instant=true}
+    else if(kind==="order"){cur.orderCount=(cur.orderCount||0)+1;if(data.ok)cur.orderCorrect=(cur.orderCorrect||0)+1}
+    else if(kind==="num"){cur.numCount=(cur.numCount||0)+1;if(data.ok)cur.numCorrect=(cur.numCorrect||0)+1}
+    fSaveDaily(all);this.render();
+    if(!this.cfg.token)return;
+    const nowR=this.reached(cur);
+    if((!was&&nowR)||instant){clearTimeout(this.timer);this.sync(false)}
+    else{clearTimeout(this.timer);this.timer=setTimeout(()=>this.sync(false),5000)}
+  },
+  render(){
+    const bar=$("#fish-bar");if(!bar)return;
+    const d=fDaily().cur,tg=this.targets(),st=this.state;
+    const pills=`<span class="fish-pills">
+      <span class="fish-pill ${d.matchGroups>=tg.dailyMatch?"done":""}">連連看 ${d.matchGroups}/${tg.dailyMatch} 組</span>
+      <span class="fish-pill ${d.orderCount>=tg.dailyOrder?"done":""}">排序 ${d.orderCount}/${tg.dailyOrder} 題</span>
+      <span class="fish-pill ${d.numCount>=tg.dailyNum?"done":""}">聽力 ${d.numCount}/${tg.dailyNum} 題</span>
+    </span>`;
+    if(!this.cfg.token){
+      bar.className="fish-bar";
+      bar.innerHTML=`<span class="fish-brand">🐟 魚堡同步</span>${pills}<span class="fish-acts"><button type="button" class="btn p" data-fa="modal">連結魚堡</button><a class="btn" href="${FISH_APP}" target="_blank" rel="noopener">開啟魚堡</a></span>`;
+      return;
+    }
+    const fed=st&&st.fedToday,gn=st&&st.goal?(st.goal.fishName||st.goal.title):"印尼堡";
+    const sTxt=this.busy?"同步中…":(st&&st.error)?"⚠️ 連線異常":fed?"✓ 今日已自動餵魚":(this.reached(d)?"🎯 已達標":"連線中");
+    bar.className="fish-bar "+(fed?"fed":"on");
+    bar.innerHTML=`<span class="fish-brand">🐟 ${esc(gn)} <span class="fish-tag">${sTxt}</span></span>${pills}
+      <span class="fish-acts"><button type="button" class="btn p" data-fa="sync" ${this.busy?"disabled":""}>立即同步</button><button type="button" class="btn" data-fa="modal">設定</button><a class="btn" href="${FISH_APP}" target="_blank" rel="noopener">回魚堡</a></span>`;
+  },
+  openModal(){
+    let ov=document.querySelector(".fish-modal");if(ov)ov.remove();
+    const st=this.state;
+    ov=document.createElement("div");ov.className="fish-modal";
+    ov.innerHTML=`<div class="fish-sheet" role="dialog" aria-modal="true" aria-label="魚堡同步設定">
+      <h3>🐟 連結魚堡（印尼語自動同步）</h3>
+      <p>貼上在 <b>魚堡 App → 印尼語學習站同步</b> 複製的同步碼，之後在這裡完成連連看、排序或數字聽力達標，就會自動幫魚餵食並加貝殼！</p>
+      ${st&&st.goal?`<p style="color:var(--ok);font-weight:700">目前綁定：${esc(st.goal.title)}（已餵 ${st.goal.passCount}/${st.goal.total} 次・🐚 ${st.shells||0}）</p>`:""}
+      ${st&&st.error?`<p style="color:var(--red);font-weight:700">${esc(st.error)}</p>`:""}
+      <input type="text" id="fish-tok-in" value="${esc(this.cfg.token||"")}" placeholder="貼上印尼語同步碼（indo_...）" autocomplete="off">
+      <div class="btns">
+        <button type="button" class="btn p" id="fish-tok-save">儲存並連線</button>
+        ${this.cfg.token?`<button type="button" class="btn" id="fish-tok-clear">解除連結</button>`:""}
+        <a class="btn" href="${FISH_APP}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">打開魚堡</a>
+        <button type="button" class="btn" id="fish-tok-close">關閉</button>
+      </div></div>`;
+    document.body.appendChild(ov);
+    ov.addEventListener("click",e=>{if(e.target===ov)ov.remove()});
+    ov.querySelector("#fish-tok-close").onclick=()=>ov.remove();
+    ov.querySelector("#fish-tok-save").onclick=async()=>{
+      const tok=ov.querySelector("#fish-tok-in").value.trim();
+      if(!tok||tok.length<10){fToast("請貼上完整的魚堡同步碼");return}
+      this.cfg.token=tok;fSave(FK_CFG,this.cfg);await this.refresh();
+      if(this.state&&!this.state.error){fToast("🐟 成功連結魚堡！");ov.remove()}
+      else fToast("連線失敗："+((this.state&&this.state.error)||"請檢查同步碼"));
+    };
+    const clr=ov.querySelector("#fish-tok-clear");
+    if(clr)clr.onclick=()=>{this.cfg.token="";this.state=null;fSave(FK_CFG,this.cfg);this.render();fToast("已解除魚堡連結");ov.remove()};
+  },
+  init(){
+    this.captureUrlToken();
+    const bar=$("#fish-bar");
+    if(bar)bar.addEventListener("click",e=>{const b=e.target.closest("button[data-fa]");if(!b)return;if(b.dataset.fa==="modal")this.openModal();else if(b.dataset.fa==="sync")this.sync(true)});
+    this.render();
+    if(this.cfg.token)this.refresh();
+  }
+};
+fishSync.init();
 renderWords();setup();
 }
 </script>
