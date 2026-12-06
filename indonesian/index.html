@@ -230,7 +230,7 @@ input[type=search]:focus{outline:none;border-color:var(--red)}
     <button class="btn" id="shuf">重新打亂</button>
   </div>
 </div>
-<p class="note">玩法：先點左邊，再點右邊對應的卡片（反過來也行）。配對成功會連線並念出印尼語。數字時間單元的「印尼語回答」為示範答句，數字與時間可自由替換；第 11 句本身是回答句，所以配對的是它的問句。交通問路單元已拿掉與數字時間重複的 Harganya berapa?。「單字」單元每組隨機抽 5 個，同一組不會出現意思相同的字。</p>
+<p class="note">玩法：點擊任一張印尼語單字或句子卡片就會立即發音（已配對的也可以點來重聽）。先點左邊，再點右邊對應的卡片即可配對連線。數字時間單元的「印尼語回答」為示範答句，數字與時間可自由替換；第 11 句本身是回答句，所以配對的是它的問句。交通問路單元已拿掉與數字時間重複的 Harganya berapa?。「單字」單元每組隨機抽 5 個，同一組不會出現意思相同的字。</p>
 </section>
 
 <section id="words" hidden>
@@ -471,10 +471,129 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let voice=true,idVoice=null;
-function findVoice(){try{const v=speechSynthesis.getVoices();idVoice=v.find(x=>/^id|^in[-_]/i.test(x.lang))||null;$("#nowarn").hidden=!v.length||!!idVoice}catch(e){}}
+function findVoice(){try{const v=speechSynthesis.getVoices();idVoice=v.find(x=>/^id|^in[-_]/i.test(x.lang))||null;if(!idAudio.ready)$("#nowarn").hidden=!v.length||!!idVoice}catch(e){}}
 if(window.speechSynthesis){findVoice();try{speechSynthesis.addEventListener("voiceschanged",findVoice)}catch(e){}}
-const plain=s=>s.replace(/\s*[\/＝=]\s*/g,", ").replace(/[()]/g,"").replace(/^-/,"");
-function speak(t,rate){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const x=new SpeechSynthesisUtterance(plain(t));x.lang="id-ID";if(idVoice)x.voice=idVoice;x.rate=rate||.9;speechSynthesis.speak(x)}catch(e){}}
+const plain=s=>String(s||"").replace(/\s*[\/＝=]\s*/g,", ").replace(/[()]/g,"").replace(/^-/,"").trim().replace(/\s+/g," ");
+
+/* ---------- 零延遲 Web Audio API 印尼語原生語音引擎 ---------- */
+const idAudio={
+  ctx:null,packs:{},bufs:new Map(),decPromises:new Map(),ready:false,seq:0,active:[],
+  ensureCtx(){
+    if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)this.ctx=new AC()}
+    if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});
+    return this.ctx;
+  },
+  preload(){
+    if(this._loading)return this._loading;
+    this._loading=Promise.all(["words","sents"].map(n=>fetch("audio/"+n+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))))
+      .then(([w,s])=>{Object.assign(this.packs,w,s);this.ready=Object.keys(this.packs).length>0;if(this.ready){$("#nowarn").hidden=true;this.warmBoard()}return this.packs});
+    return this._loading;
+  },
+  b64ToBuf(b64){
+    const bin=atob(b64),u8=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+    return u8.buffer;
+  },
+  decodeKey(k){
+    if(this.bufs.has(k))return Promise.resolve(this.bufs.get(k));
+    if(this.decPromises.has(k))return this.decPromises.get(k);
+    const b64=this.packs[k];if(!b64)return Promise.resolve(null);
+    const ctx=this.ensureCtx();if(!ctx)return Promise.resolve(null);
+    const p=ctx.decodeAudioData(this.b64ToBuf(b64)).then(buf=>{this.bufs.set(k,buf);this.decPromises.delete(k);return buf}).catch(()=>{this.decPromises.delete(k);return null});
+    this.decPromises.set(k,p);return p;
+  },
+  warm(list){
+    if(!this.ready||!this.ctx)return;
+    list.forEach(t=>{const k=plain(t).toLowerCase();if(this.packs[k]&&!this.bufs.has(k))this.decodeKey(k)});
+  },
+  warmBoard(){
+    if(!this.ready||!this.ctx)return;
+    const list=[];
+    cur.forEach(x=>{list.push(x[0]);if(mode==="ans"&&!U[u].words)list.push(x[1])});
+    ["nol","satu","dua","tiga","empat","lima","enam","tujuh","delapan","sembilan","sepuluh","sebelas","puluh","belas","ratus","ribu","juta","seratus","seribu","sejuta"].forEach(w=>list.push(w));
+    this.warm(list);
+  },
+  stop(){
+    const ctx=this.ctx;
+    this.active.forEach(({src,gain})=>{
+      try{
+        if(ctx&&gain){const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+0.012);src.stop(t+0.015)}
+        else src.stop();
+      }catch(e){}
+    });
+    this.active=[];
+  },
+  splitChunks(k){
+    const toks=k.split(/\s+/).filter(Boolean),out=[];
+    for(let i=0;i<toks.length;){
+      let hit=null;
+      for(let n=Math.min(3,toks.length-i);n>=1;n--){
+        const sub=toks.slice(i,i+n).join(" ");
+        if(this.packs[sub]){hit=[sub,n];break}
+      }
+      if(!hit)return null;
+      out.push(hit[0]);i+=hit[1];
+    }
+    return out.length?out:null;
+  },
+  playBufs(bufs,rate,mySeq){
+    if(mySeq!==this.seq||!bufs.length)return;
+    const ctx=this.ensureCtx();if(!ctx)return;
+    this.stop();
+    const spd=rate&&rate<0.85?0.82:1.0;
+    let t=ctx.currentTime+0.004;
+    bufs.forEach((buf,idx)=>{
+      const src=ctx.createBufferSource(),gain=ctx.createGain();
+      src.buffer=buf;src.playbackRate.value=spd;
+      const trimStart=buf.duration>0.25?0.032:0;
+      const playDur=Math.max(0.05,(buf.duration-trimStart)/spd);
+      gain.gain.setValueAtTime(1,t);
+      src.connect(gain);gain.connect(ctx.destination);
+      src.start(t,trimStart);
+      this.active.push({src,gain});
+      t+=Math.max(0.08,playDur-(idx<bufs.length-1?(rate&&rate<0.85?0.02:0.085):0));
+    });
+  },
+  async say(text,rate){
+    if(!voice||!text)return;
+    const mySeq=++this.seq;
+    this.stop();
+    try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+    const raw=plain(text);if(!raw)return;
+    const parts=raw.includes(" ... ")?raw.split(" ... ").map(s=>s.trim()).filter(Boolean):[raw];
+    const ctx=this.ensureCtx();
+    if(ctx){
+      if(!this.ready)await this.preload();
+      if(mySeq!==this.seq)return;
+      const keys=[];let allOk=true;
+      for(const p of parts){
+        const k=p.toLowerCase();
+        if(this.packs[k]){keys.push(k)}
+        else{const ch=this.splitChunks(k);if(ch)keys.push(...ch);else{allOk=false;break}}
+      }
+      if(allOk&&keys.length){
+        // Synchronous fast path when all buffers are already decoded!
+        if(keys.every(k=>this.bufs.has(k))){
+          this.playBufs(keys.map(k=>this.bufs.get(k)),rate,mySeq);
+          return;
+        }
+        const bufs=(await Promise.all(keys.map(k=>this.decodeKey(k)))).filter(Boolean);
+        if(bufs.length===keys.length){this.playBufs(bufs,rate,mySeq);return}
+      }
+    }
+    if(mySeq!==this.seq||!window.speechSynthesis)return;
+    try{const x=new SpeechSynthesisUtterance(raw);x.lang="id-ID";if(idVoice)x.voice=idVoice;x.rate=rate||.9;speechSynthesis.speak(x)}catch(e){}
+  }
+};
+const unlockIdAudio=()=>{idAudio.ensureCtx();idAudio.preload();idAudio.warmBoard()};
+document.addEventListener("pointerdown",unlockIdAudio,{passive:true});
+idAudio.preload();
+let lastSpoke={k:"",ts:0};
+function speak(t,rate){
+  if(!voice||!t)return;
+  lastSpoke={k:plain(t).toLowerCase(),ts:Date.now()};
+  idAudio.say(t,rate);
+}
 
 /* ---------- 連連看 ---------- */
 const L=$("#L"),R=$("#R"),svg=$("#svg"),board=$("#board");
@@ -556,7 +675,7 @@ function setup(newRound){
   R.innerHTML=o.map((k,j)=>`<button class="c ${mode==="zh"||W_?"zh":""}" data-s="r" data-i="${k}"><b>${"ABCDE"[j]}</b><span>${esc(cur[k][1])}</span></button>`).join("");
   $("#lh").textContent=W_?"印尼語單字":"印尼語原句";
   $("#rh").textContent=W_||mode==="zh"?"中文意思":"印尼語回答（或對應句）";
-  $("#win").classList.remove("show");vcards=[];vrender();renderTabs();stat();draw();
+  $("#win").classList.remove("show");vcards=[];vrender();renderTabs();stat();draw();idAudio.warmBoard();
 }
 function stat(){let s=`已配對 <strong>${Object.keys(matched).length}/${cur.length}</strong>・連錯 <strong>${miss}</strong> 次`;
   if(U[u].words)s+=`・此範圍已練 <strong>${wpool().filter(w=>wseen.has(w[0])).length}/${wpool().length}</strong> 個`;$("#stat").innerHTML=s}
@@ -570,7 +689,12 @@ function draw(){
 }
 const ro=new ResizeObserver(draw);ro.observe(board);
 board.addEventListener("click",e=>{
-  const c=e.target.closest(".c");if(!c||c.classList.contains("ok"))return;
+  const c=e.target.closest(".c");if(!c)return;
+  const cx=cur[+c.dataset.i];
+  const isIdCard=c.dataset.s==="l"||(c.dataset.s==="r"&&mode==="ans"&&!U[u].words);
+  const cardSay=cx?(c.dataset.s==="l"?cx[0]:cx[1]):"";
+  if(isIdCard&&cardSay)speak(cardSay);
+  if(c.classList.contains("ok"))return;
   if(!sel||sel.dataset.s===c.dataset.s){if(sel)sel.classList.remove("sel");if(sel===c){sel=null;return}sel=c;c.classList.add("sel");return}
   const a=sel.dataset.s==="l"?sel:c,b=sel.dataset.s==="l"?c:sel;sel.classList.remove("sel");sel=null;
   if(a.dataset.i===b.dataset.i){a.classList.add("ok");b.classList.add("ok");matched[a.dataset.i]=1;draw();stat();vadd(+a.dataset.i);
@@ -578,7 +702,7 @@ board.addEventListener("click",e=>{
     if(U[u].words){indoSRS.hitWord(x[0],x[1],true)}
     else{const uf=UF[U[u].name]||"w";indoSRS.hitSent(uf,x[0],x[1],true);split(x[0],uf).forEach(pw=>{if(pw[1]!=="（未收錄）")indoSRS.touchWord(pw[0],pw[1])})}
     fishSync.track("pair",{word:U[u].words?x[0]:""});
-    speak(mode==="ans"&&!U[u].words?x[0]+" ... "+x[1]:x[0]);
+    if(!isIdCard){const pk=plain(x[0]).toLowerCase();if(lastSpoke.k!==pk||Date.now()-lastSpoke.ts>1400)speak(x[0])}
     if(Object.keys(matched).length===cur.length)finish();
   }else{miss++;stat();a.classList.add("bad");b.classList.add("bad");flash=[a,b];draw();
     const xa=cur[+a.dataset.i],xb=cur[+b.dataset.i];
@@ -605,7 +729,7 @@ $("#again").addEventListener("click",()=>setup(false));
 $("#next").addEventListener("click",()=>{const s=nextStep();go(s[0],s[1],s[2]);$("#units").scrollIntoView({behavior:"smooth",block:"start"})});
 $("#show").addEventListener("click",()=>{cur.forEach((_,k)=>{matched[k]=1;if(!U[u].words)vadd(k)});
   document.querySelectorAll("#board .c").forEach(c=>{c.classList.add("ok");c.classList.remove("sel")});sel=null;stat();draw()});
-$("#voice").addEventListener("click",e=>{voice=!voice;e.currentTarget.textContent="發音："+(voice?"開":"關");e.currentTarget.setAttribute("aria-pressed",voice);if(!voice&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}});
+$("#voice").addEventListener("click",e=>{voice=!voice;e.currentTarget.textContent="發音："+(voice?"開":"關");e.currentTarget.setAttribute("aria-pressed",voice);if(!voice){idAudio.stop();if(window.speechSynthesis)try{speechSynthesis.cancel()}catch(x){}}});
 $("#wsel").innerHTML=`<option value="all">全部單字</option><option value="due">🔥 錯字／待複習優先</option><option value="d3">12/3 考試範圍</option><option value="d24">12/24 考試範圍</option>`+Object.entries(F).map(([k,v])=>`<option value="${k}">${v}（全部）</option>`).join("")+
   W.map((c,i)=>`<option value="c${i}">${F[c.f]}・${c.h}${c.sup?"（補充）":""}${EXAM[c.f]?"・"+EXAM[c.f]:""}</option>`).join("");
 $("#wsel").addEventListener("change",e=>{wscope=e.target.value;wqueue=[];setup()});
