@@ -364,7 +364,7 @@ RULES=[
  (r'Nucleotide|五碳糖|命名|anti|syn', 'nucleotide'),
  (r'Watson|穩定性|鹼基性質|stacking|A\(右|唯一已知功能', 'helix'),
 ]
-FALLBACK={'ch08':'helix','ch09':'plasmid','ch24':'chromosome'}
+FALLBACK={'ch08':'helix','ch09':'plasmid','ch24':'chromosome','ch25':'polymerase'}
 
 ANIM_CSS = """
 /* ---- 卡片小圖與動畫 ---- */

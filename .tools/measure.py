@@ -4,7 +4,7 @@ async def main():
     out={}
     async with async_playwright() as p:
         b=await p.chromium.launch()
-        for f in ('ch08','ch09','ch24'):
+        for f in ('ch08','ch09','ch24','ch25'):
             pg=await b.new_page(viewport={'width':1200,'height':900})
             await pg.goto(f'file:///home/claude/site/{f}.html'); await pg.wait_for_timeout(400)
             out.update(await pg.evaluate("""()=>Object.fromEntries([...document.querySelectorAll('.oc[data-k]')]

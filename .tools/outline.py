@@ -9,7 +9,7 @@ from lib import *
 from parse_ol import grab, split
 
 import glyphs, json, os, cardfig
-for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f','fig09g','fig09h','fig09i'):
+for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f','fig09g','fig09h','fig09i','fig25a','fig25b','fig25c','fig25d','fig25e','fig25f','fig25g','fig25h','fig25i'):
     try: __import__(_m)
     except ModuleNotFoundError: pass
 CSS = """
@@ -68,6 +68,9 @@ ASK = {
          '9.2':'怎麼證明它在做什麼','9.3':'放大到整個基因體會看到什麼'},
  'ch24':{'24.1':'一條染色體至少要有哪些零件','24.2':'怎麼折疊而不卡死',
          '24.3':'一萬倍壓縮怎麼分層完成'},
+ 'ch25':{'25.1':'一字不差地抄完,靠哪幾條鐵律','25.2':'誰來抄,又怎麼抄得這麼準',
+         '25.3':'七種蛋白怎麼排成一條流水線','25.4':'真核多了哪一層時間管制',
+         '25.5':'抄錯或壞掉了,怎麼分流去修'},
 }
 
 def tidy(x):
@@ -200,7 +203,8 @@ def tree(ch, secs):
             '<div class="dgw">'+''.join(o)+'</div></div>')
 
 def s_title(ch):
-    return {'ch08':'Ch8 核苷酸與核酸','ch09':'Ch9 DNA 技術','ch24':'Ch24 基因與染色體'}[ch]
+    return {'ch08':'Ch8 核苷酸與核酸','ch09':'Ch9 DNA 技術','ch24':'Ch24 基因與染色體',
+            'ch25':'Ch25 DNA 複製與修復'}[ch]
 
 SPAN_AT = 150   # natural content height (px) above which a card takes two rows
 
