@@ -43,7 +43,9 @@ def grab(ch):
     pristine <ol class="ol"> to ch/outline.src.html; later calls read that, so the
     rendered replacement can be regenerated any number of times."""
     import os
-    src=f'/home/claude/{ch}/outline.src.html'
+    here = os.path.dirname(os.path.abspath(__file__))
+    local_src = os.path.join(here, f'{ch}-outline.src.html')
+    src = local_src if os.path.exists(local_src) else f'/home/claude/{ch}/outline.src.html'
     if os.path.exists(src):
         html=open(src,encoding='utf8').read()
         p=OL(); p.feed(html)

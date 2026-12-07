@@ -1,0 +1,205 @@
+<section id="view-notes" class="notes">
+<p class="hint">一行一考點。灰色是講義 PDF 頁碼（26.1–26.2 是「Ch26.1 DNA dependent RNA synthesis」講義，標作 <i>p.X</i>；26.3–26.5 是「Ch26.2.3 RNA processing and RNA dependent DNA synthesis」講義，標作 <i>下 p.X</i>）；<span class="hit">國考</span> 是講義附的醫師/牙醫師國考題考過的點。看完切到「連連看」背配對，再用「題目練習」驗收。</p>
+
+<div class="cmap"><style>
+.cmap{--acc:var(--accent);--acc-soft:var(--accent-soft);--key:var(--bad-soft);--keyline:var(--bad);--side:var(--good-soft);--link:#8a5cc2}
+.cmap .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;margin-top:10px;width:min(1260px,calc(100vw - 24px));position:relative;left:50%;transform:translateX(-50%)}
+.cmap svg{display:block;width:100%;height:auto;font-family:inherit}
+.cmap .rt{fill:#2f6f8f}.cmap .rtt{fill:#fff;font-weight:700;font-size:17px}.cmap .rt+text+text{fill:#fff}
+.cmap .hd{fill:var(--acc-soft);stroke:var(--acc);stroke-width:1.5}.cmap .ht{fill:var(--ink);font-weight:700;font-size:16px}
+.cmap .b{fill:var(--surface);stroke:var(--line);stroke-width:1.2}.cmap .b.k{fill:var(--key);stroke:var(--keyline);stroke-width:1.6}.cmap .b.s{fill:var(--side);stroke-dasharray:4 3}
+.cmap .t1{fill:var(--ink);font-weight:700;font-size:14.5px}.cmap .t2{fill:var(--ink);font-size:13px}.cmap svg .pg{fill:var(--muted);font-size:11.5px;font-family:var(--font-mono)}
+.cmap svg .ar{fill:none;stroke:var(--muted);stroke-width:1.4}.cmap .ah{fill:var(--muted)}
+.cmap .cx{fill:none;stroke:var(--link);stroke-width:1.6;stroke-dasharray:6 4}.cmap .ah2{fill:var(--link)}.cmap .bg{fill:var(--link)}.cmap .bt{fill:#fff;font-size:12px;font-weight:700}
+.cmap .note{color:var(--muted);font-size:.88rem;margin:8px 0 0}
+.cmap .ol{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 38px;margin:10px 0 0}
+.cmap .ol>li{margin:6px 0 12px}.cmap .ol>li>b{font-size:1.02rem}
+.cmap .ol ol{padding-left:22px;list-style:lower-alpha}.cmap .ol ol li{margin:4px 0;font-size:.93rem}.cmap .ol ul{padding-left:20px;list-style:disc}
+.cmap .ol i{font-style:normal;font-family:var(--font-mono);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.cmap .x{font-size:.7rem;font-weight:600;color:var(--bad);background:var(--bad-soft);border-radius:4px;padding:0 6px;white-space:nowrap}
+.cmap details>summary{cursor:pointer;color:var(--muted);font-size:.9rem;margin-top:8px}
+</style>
+<h2>整章流程圖</h2>
+<div class="card" style="--mw:1100px"><div style="min-width:1100px">{{CONCEPT_MAP_SVG}}</div></div>
+<p class="note">手機可左右滑動看圖。紅框是必考核心，虛線綠框是臨床/演化補充。紫色虛線是跨節關聯：<b>A</b> 真核 Pol II 尾巴上的磷酸化 CTD（—YSPTSPS—）就是 26.3 協調 5′ Cap、剪接與 3′ Poly(A) 同步進行的總指揮台（p.32, 41、下 p.2, 25）；<b>B</b> 26.3 的 Group I/II 內含子與 26.4 切割 tRNA 5′ 端的 RNase P 皆為催化性 RNA（ribozyme），共同支撐 26.5 的 RNA 世界假說（下 p.14, 32, 34, 55）；<b>C</b> 26.4 成熟 tRNA 不只參與轉譯，還被 26.5 的反轉錄病毒打包帶走，當作反轉錄酶（RT）的合成引子（下 p.34, 42–43）。</p>
+</div>
+
+<h2>整章大綱</h2>
+{{OUTLINE_PLACEHOLDER}}
+
+<h2>26.1 原核轉錄與終止</h2>
+<ul class="pts">
+<li><b>RNA 的特性與四大類</b>：由 DNA 轉錄而來，多以<b>單股</b>發揮功能，因此結構多樣性遠大於 DNA；兼具資訊儲存、傳遞與催化角色。具催化能力的 RNA 稱為 <b>ribozyme（核酶）</b>，將酵素的定義擴展到蛋白質之外 <i>p.2</i></li>
+<li>四大類 RNA：<b>mRNA</b>（編碼蛋白質胺基酸序列）、<b>tRNA</b>（轉譯時運送胺基酸）、<b>rRNA</b>（核糖體組成，協助轉譯）、<b>ncRNA</b>（非編碼 RNA，具調控、催化與結構功能） <i>p.2</i></li>
+<li class="mem"><b>轉錄（transcription）vs DNA 複製</b>：相同點是化學機制、<b>5′→3′ 合成方向</b>、需模板、皆分 initiation / elongation / termination；<b>三大關鍵差異</b>：① 轉錄<b>不需要 primer</b> ② 只抄 DNA 的<b>局部區段</b>而非整條染色體 ③ 對特定 RNA 只以雙股中的<b>單一股</b>作模板 <i>p.5</i></li>
+<li><b>DNA-dependent RNA polymerase 基本需求</b>：四種 <b>ribonucleoside 5′-triphosphates（ATP、GTP、UTP、CTP）</b>、DNA 模板、<b>Mg²⁺ 輔因子</b> <i>p.6</i></li>
+<li class="mem"><b>催化化學與雙 Mg²⁺ 機制</b>：成長中 RNA 鏈的 <b>3′-OH 作為親核基</b>，以 S<sub>N</sub>2 攻擊進來 NTP 的 <b>α-磷酸</b>並釋出 PPi（於 <b>3′-OH 端</b>延伸，不是 5′-OH 端！）。左側 Mg²⁺ 配位 α-磷酸促親核攻擊；右側 Mg²⁺ 助 PPi 離去；兩個 Mg²⁺ 共同穩定負電過渡態 <span class="hit">國考</span> <i>p.6, 10, 15</i></li>
+<li><b>DNA vs RNA 比較與鹼催化水解</b>：兩者皆為 5′→3′ 磷酸雙酯鍵負電骨架；DNA 雙股且穩定、用 dNTP (T)；RNA 多單股且<b>極不穩定</b>、用 NTP (U)。RNA 因具 <b>2′-OH</b>，在鹼性條件下發生分子內親核攻擊形成 <b>2′,3′-cyclic monophosphate</b> 中間物，再水解成 2′- 與 3′-單磷酸混合物 <i>p.7–8</i></li>
+<li class="mem"><b>Template strand vs Coding strand</b>：RNA 聚合酶需要雙股 DNA 才能達最佳活性，但只抄其中一股。<b>Template strand（模板股）</b>供互補配對；<b>Coding strand（編碼股）</b>與模板股互補，因此鹼基序列與轉錄出的 <b>RNA 相同（僅 T 換成 U）</b>。兩股 DNA 在不同基因都可能作為模板 <i>p.9</i></li>
+<li><b>細菌 RNA polymerase 全酶（holoenzyme）</b>：形狀像<b>蟹鉗（crab claw）</b>，由 <b>6 個次單元</b>組成 = <b>核心酶 core enzyme（α₂ββ′ω）+ σ factor</b> <span class="hit">國考</span> <i>p.13–14</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>細菌 RNA pol 次單元</th><th>是否在核心酶</th><th>主要功能</th></tr></thead>
+<tbody>
+<tr><td><b>α（×2）</b></td><td>是</td><td>組裝骨架元件；<b>結合啟動子上的 UP element</b></td></tr>
+<tr><td><b>β</b></td><td>是</td><td><b>主要催化中心</b>（Rifampin 結合與抗藥突變位點）</td></tr>
+<tr><td><b>β′</b></td><td>是</td><td>負責 <b>DNA 結合</b></td></tr>
+<tr><td><b>ω</b></td><td>是</td><td>保護聚合酶<b>免於變性（denaturation）</b></td></tr>
+<tr><td><b>σ factor</b></td><td><b>否（暫時結合）</b></td><td><b>引導核心酶專一結合 DNA 啟動子</b>；將新生 RNA 導入 RNA exit channel <span class="hit">國考</span></td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li class="mem">國考常考兩題：① 細菌 RNA 聚合酶<b>核心酶（core enzyme）不包含 σ</b>；② σ factor 的功能是與核心酶結合後，<b>確保 RNA 聚合酶與啟動子結合的專一性</b> <span class="hit">國考</span> <i>p.14</i></li>
+<li><b>轉錄泡（transcription bubble）與超螺旋</b>：RNA pol 結合 DNA 涵蓋約 <b>35 bp</b>，局部解開形成約 <b>17 bp</b> 的轉錄泡，內部約 <b>8 bp</b> 的新生 RNA 與模板 DNA 配對成 hybrid。前進時受結構阻礙，會在<b>前方產生正超螺旋、後方產生負超螺旋</b>，靠 <b>topoisomerase</b> 消除正超螺旋。延長速率約 <b>50–90 nt/sec</b> <span class="hit">國考</span> <i>p.15</i></li>
+<li class="mem"><b>RNA 聚合酶保真度較低</b>：不像 DNA 聚合酶，RNA pol <b>缺乏專責的 3′→5′ exonuclease 校對位點</b> → 錯誤率約 <b>1/10⁴–10⁵</b>。但影響較小，因為單一基因會抄出多份 RNA，且 RNA 會被降解替換 <i>p.16</i></li>
+<li><b>E. coli 啟動子（Promoter）</b>：涵蓋 <b>-70 bp 至 +30 bp</b>（+1 為轉錄起點）。含保守共識序列：<b>-35 區（TTGACA）</b>與 <b>-10 區（Pribnow box：5′-TATAAT-3′）</b>，皆由 <b>σ⁷⁰</b> 辨識並使 DNA 彎折。高表現基因（如 rRNA）另含 <b>UP element（-60 至 -40 區，富含 AT）</b>，結合 <b>α 次單元</b>以助雙股分離 <i>p.17, 19</i></li>
+<li><b>DNase I Footprinting（足跡分析）</b>：單端放射標記 DNA，比較有/無 RNA pol 時以少量 DNase I（平均每股切一刀）處理再電泳；<b>空白缺帶（missing bands）</b>即為 RNA pol 結合保護的啟動子區段 <i>p.18</i></li>
+<li class="mem"><b>E. coli 轉錄六步驟</b>：① σ 引導全酶結合啟動子（<b>Closed complex</b>，DNA 仍雙股）→ ② <b>-10 至 +3</b> 局部解開成 <b>Open complex</b> → ③ 合成最初 RNA 引發構形轉變 → ④ <b>Promoter clearance：σ 次單元解離</b> → ⑤ <b>NusA 蛋白</b>取代 σ 進入延長 → ⑥ 終止後 NusA 與聚合酶解離，重新結合 σ⁷⁰ 或其他 σ 開啟新一輪 <i>p.20–23</i></li>
+<li class="mem"><b>原核最常用的基因表現調控：更換 σ factor</b>！透過不同 σ 次單元（以及調節 σ 合成/降解、轉譯後修飾、<b>anti-σ 蛋白</b>扣留）即可一次協調整批基因，例如熱休克時改用 <b>σ³²</b> 辨識 heat shock promoter <span class="hit">國考</span> <i>p.24–25</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>E. coli 七種 σ 次單元（Table 26-1）</th><th>K<sub>d</sub> (nM)</th><th>分子數/細胞</th><th>全酶比例 (%)</th><th>負責基因群</th></tr></thead>
+<tbody>
+<tr><td><b>σ⁷⁰</b></td><td>0.26</td><td>700</td><td><b>78</b></td><td><b>Housekeeping（管家基因）</b></td></tr>
+<tr><td>σ⁵⁴</td><td>0.30</td><td>110</td><td>8</td><td>調控細胞氮含量（nitrogen levels）</td></tr>
+<tr><td>σ³⁸</td><td>4.26</td><td>&lt;1</td><td>0</td><td>穩定期基因（stationary phase）</td></tr>
+<tr><td><b>σ³²</b></td><td>1.24</td><td>&lt;10</td><td>0</td><td><b>熱休克基因（heat shock）</b></td></tr>
+<tr><td>σ²⁸</td><td>0.74</td><td>370</td><td>14</td><td>鞭毛與趨化性基因（flagella &amp; chemotaxis）</td></tr>
+<tr><td>σ²⁴</td><td>2.43</td><td>&lt;10</td><td>0</td><td>胞質外功能與部分熱休克功能</td></tr>
+<tr><td>σ¹⁸</td><td>1.73</td><td>&lt;1</td><td>0</td><td>胞質外功能，含檸檬酸鐵運輸（ferric citrate）</td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li>RNA 轉錄具高 processivity，若提早脫落無法從中段續抄、必須從頭再來。細菌有兩種終止訊號：<b>ρ-independent</b> 與 <b>ρ-dependent</b> <i>p.26</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>原核終止類型</th><th>序列特徵</th><th>關鍵機制</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td><b>ρ-independent</b>（不需 ρ 蛋白）</td><td>① RNA 具自互補區段形成 <b>hairpin（髮夾）</b>；② 模板股含保守 <b>3 個 A</b> → RNA 3′ 端形成一串 <b>U</b></td><td>聚合酶停頓，髮夾破壞 RNA–DNA hybrid 中脆弱的 A–U 配對，轉錄本脫離</td><td><i>p.27</i></td></tr>
+<tr><td><b>ρ-dependent</b>（需 ρ 蛋白）</td><td>缺乏模板重複 A；RNA 上具富含 CA 的 <b>rut（rho utilization）元件</b></td><td>ρ 蛋白具 <b>ATP 依賴性 RNA–DNA helicase</b> 活性，水解 ATP 沿 RNA 移動並促使轉錄本釋放</td><td><i>p.28</i></td></tr>
+</tbody></table></div>
+
+<h2>26.2 真核轉錄與藥物</h2>
+<ul class="pts">
+<li class="mem"><b>真核細胞核內有三種 RNA 聚合酶</b>（國考連考三題！務必記死定位、產物與 α-amanitin 敏感度） <span class="hit">國考</span> <i>p.30, 46</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>真核 RNA 聚合酶</th><th>位置</th><th>合成產物</th><th>對 α-amanitin 反應</th></tr></thead>
+<tbody>
+<tr><td><b>RNA Pol I</b></td><td><b>核仁（Nucleolus）</b></td><td>Pre-rRNA（<b>18S、5.8S、28S rRNA</b> 前驅物） <span class="hit">國考</span></td><td><b>不敏感（Insensitive）</b></td></tr>
+<tr><td><b>RNA Pol II</b></td><td>核質（Nucleoplasm）</td><td><b>hnRNA / mRNA</b>、snRNA、ncRNA <span class="hit">國考</span></td><td><b>極度敏感（Strongly inhibited）</b> <span class="hit">國考</span></td></tr>
+<tr><td><b>RNA Pol III</b></td><td>核質（Nucleoplasm）</td><td><b>tRNA</b>、<b>5S rRNA</b>、部分 ncRNA（含剪接體的 <b>U6 snRNA</b>） <span class="hit">國考</span></td><td><b>高濃度下受抑制</b></td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li><b>RNA Polymerase II 結構與同源性</b>：由 <b>12 個次單元</b>組成，分子量 <b>&gt;510,000</b>。最大次單元 <b>RBP1</b> 高度同源於細菌 <b>β′</b>；<b>RBP2</b> 結構類似細菌 <b>β</b>；<b>RBP3 與 RBP11</b> 同源於細菌兩個 <b>α</b> 次單元 <i>p.31</i></li>
+<li class="mem"><b>RBP1 的 CTD（Carboxyl-terminal domain）</b>：長尾包含多組保守七肽重複序列 <b>—YSPTSPS—</b>（Y 酪胺酸、S 絲胺酸、P 脯胺酸、T 蘇胺酸）；<b>酵母有 26 次重複</b>（19 次完全吻合）、<b>小鼠與人類有 52 次重複</b>（21 次完全吻合）。主要在 <b>Ser</b> 殘基上磷酸化，負責協調轉錄啟動、延長與共轉錄 RNA 加工 <i>p.32, 41</i></li>
+<li class="mem"><b>真核 Pol II 啟動子元件</b>：常見 <b>-30 TATA box（TATAAA）</b>、<b>+1 Initiator element（Inr：YYAN(T/A)YY</b>，Y=C/T）、<b>CAAT box（5′-GGNCAATCT-3′）</b>、<b>GC box（5′-GGGCGG-3′）</b>與調控序列。<b>約 80% 人類啟動子缺乏 TATA box</b>，但 TFIID 仍能透過 Inr 等序列正確定位 TBP 與 Pol II。<b>陷阱：Pribnow box 屬於原核，真核啟動子不含 Pribnow box！</b> <span class="hit">國考</span> <i>p.35, 37</i></li>
+<li><b>Preinitiation complex（PIC）組裝順序</b>：逾 <b>50 條多肽</b>構成活性起始複合體：<b>TFIID（含 TBP）</b>認啟動子 → <b>TFIIB</b> 結合 TBP 並招募 Pol II–TFIIF → <b>TFIIA</b> 進一步穩定 TBP–TFIIB → <b>Pol II + TFIIF</b> 加入 → <b>TFIIE 與 TFIIH</b> 加入形成閉合 PIC <i>p.33–35</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>General Transcription Factor (GTF)</th><th>核心角色</th></tr></thead>
+<tbody>
+<tr><td><b>TBP / TFIID</b></td><td>TBP 結合 TATA box 啟動閉合複合體；無 TATA 時由大複合體 TFIID 藉 Inr 等定位</td></tr>
+<tr><td><b>TFIIA / TFIIB</b></td><td>穩定 TBP–DNA 複合體；TFIIB 進一步招募 Pol II–TFIIF</td></tr>
+<tr><td><b>TFIIF</b></td><td><b>Pol II 保護者（Protector）</b>，引導 Pol II 至啟動子並減少非專一 DNA 結合；<b>延長階段全程留任</b></td></tr>
+<tr><td><b>TFIIE</b></td><td>穩定 PIC，協助招募 TFIIH；合成 60–70 nt 後最先釋放</td></tr>
+<tr><td><b>TFIIH</b></td><td><b>三合一關鍵因子</b>：① <b>Helicase</b> 解開 Inr DNA ② <b>磷酸化 Pol II CTD</b> 啟動延長 ③ Pol II 遇 DNA 損傷卡住時<b>招募 NER 修復複合體</b> <span class="hit">國考</span></td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li class="mem"><b>Pol II 五階段與 CTD 開關</b>：① 組裝 PIC → ② TFIIH 解開 Inr DNA 形成起始複合體 → ③ <b>TFIIH 與 CDK9（pTEFb 複合體）磷酸化 CTD 的 Ser → 觸發構形改變並開始 Elongation</b> <span class="hit">國考</span> → ④ 合成最初 <b>60–70 nt</b> 時依序釋放 <b>TFIIE、TFIIH</b>，<b>TFIIF 持續伴隨 Pol II</b>，結合於磷酸化 CTD 的延長因子抑制停頓並協調 RNA 加工 → ⑤ 終止因子<b>去磷酸化 CTD</b>，延長因子解離、轉錄機器回收 <i>p.36, 38–43</i></li>
+<li class="mem"><b>國考必記雙題</b>：① 同時參與「RNA 轉錄」與「DNA 修復（NER）」的真核蛋白複合體是 <b>TFIIH</b>；② Pol II 的 CTD 被磷酸化時開始進行 <b>elongation</b> <span class="hit">國考</span> <i>p.40</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>轉錄抑制藥物</th><th>作用對象</th><th>作用機轉與臨床重點</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td><b>Actinomycin D / Acridine</b></td><td><b>原核 + 真核 皆抑制</b></td><td>平面結構嵌入雙股 DNA 相鄰 <b>G≡C 鹼基對之間</b>，阻擋聚合酶前進；常用於實驗室鑑定依賴 RNA 合成的過程</td><td><i>p.44</i></td></tr>
+<tr><td><b>Rifampin (Rifampicin)</b></td><td><b>只抑細菌</b> <span class="hit">國考</span></td><td>結合細菌 RNA pol 活性位附近，阻斷 RNA 延伸超過 <b>2–3 nt（卡死 promoter clearance）</b>；<b>肺結核（TB）主力用藥</b>。抗藥源自 <b>β 次單元 Asp516、His526、Ser531</b> 突變</td><td><i>p.45</i></td></tr>
+<tr><td><b>α-Amanitin</b></td><td><b>只抑真核</b> <span class="hit">國考</span></td><td>來自毒鵝膏（<i>Amanita phalloides</i> / 鬼笠）；<b>強烈抑制 Pol II</b>（有效抑制哺乳類 mRNA 合成）、高濃度抑 Pol III、對 Pol I 不敏感。致死量如一粒米，<b>48 小時猛爆肝衰竭</b>，僅能支持療法或肝臟移植</td><td><i>p.46</i></td></tr>
+</tbody></table></div>
+
+<h2>26.3 真核 mRNA 加工</h2>
+<ul class="pts">
+<li class="mem"><b>共轉錄三大加工由磷酸化 Pol II CTD 協調</b>：細菌 mRNA 多直接轉譯，但真核初級轉錄本（primary / precursor transcript）須經 <b>5′ Cap、Intron Splicing、3′ Poly(A) Tail</b>。三者彼此串連且由<b>磷酸化 CTD 同步協調</b>，<b>不是等 3′ poly(A) 完成後才進行 splicing！</b> <span class="hit">國考</span> <i>下 p.2–4, 25</i></li>
+<li class="mem"><b>5′ Cap 結構（轉錄前 20–30 nt 即加）</b>：由 <b>7-methylguanosine（m⁷G）</b>透過特殊的 <b>5′,5′-triphosphate 鍵結</b>反接於 mRNA 5′ 端第一個核苷酸。因為 5′ 端反接了一個 7-mG，所以<b>真核細胞 mRNA 的 5′ 端與 3′ 端核糖同時具有自由 3′-OH！</b> <span class="hit">國考</span> <i>下 p.5–6</i></li>
+<li><b>5′ Cap 四步酵素反應</b>（全掛於 Pol II CTD）：① <b>Phosphohydrolase</b> 水解掉 5′ 端 1 個 Pi → ② <b>Guanylyl transferase</b> 把 GTP 接到 β-磷酸上（形成 5′,5′-三磷酸）→ ③ <b>Guanine-7 methyltransferase</b>（用 adoMet）甲基化鳥嘌呤 N7 → ④ <b>2′-O-methyltransferase</b> 甲基化第 1、2 個核糖核苷酸的 2′-OH <i>下 p.6</i></li>
+<li><b>5′ Cap 四大功能</b>：① 保護 mRNA 免於 <b>5′-exonuclease</b> 降解 ② 被特定 <b>cap-binding complex（CBC）</b>辨識 ③ 提升轉譯效率，協助 mRNA 結合核糖體 ④ 促進 mRNA 輸出細胞核 <i>下 p.7</i></li>
+<li class="mem"><b>Exons 與 Introns</b>：1977 年 <b>Phillip Sharp 與 Richard Roberts</b> 獨立發現。多數 exon <b>&lt;1,000 bp（常 100–200 bp）</b>；intron 長度 <b>50–700,000 nt（平均 ~1,800 bp）</b>；人類基因體含 <b>&gt;200,000 個 introns</b> 分佈於 ~20,000 基因（<b>平均 8 個/基因</b>）。成熟真核 mRNA <b>不含 introns</b>（仍含 5′-UTR 與 3′-UTR 非編碼區）。<b>Histones 是少數不含 intron 的脊椎動物基因</b>。若直接把真核基因接入 <b>E. coli，因細菌無法移除 introns 而無法表現正確蛋白</b> <span class="hit">國考</span> <i>下 p.9, 24</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>四大類 Intron</th><th>分佈位置</th><th>剪接機制與關鍵親核基</th><th>是否形成 Lariat</th></tr></thead>
+<tbody>
+<tr><td><b>Group I</b>（自剪接 ribozyme）</td><td>核、粒線體、葉綠體 m/r/tRNA；亦見於細菌</td><td>靠<b>外來鳥嘌呤核苷/核苷酸（G 輔因子）的 3′-OH</b> 攻擊 5′ 切位（5′ U|A–intron–GU 3′）；接續 5′ exon 3′-OH 攻擊 3′ 切位接合 <span class="hit">國考</span></td><td>否（線性切出）</td></tr>
+<tr><td><b>Group II</b>（自剪接 ribozyme）</td><td>粒線體、葉綠體 mRNA；亦見於細菌</td><td>靠<b>內含子內部特定 Adenosine 的 2′-OH</b> 攻擊 5′ 切位形成套繩；接續 5′ exon 3′-OH 接合</td><td><b>是（Lariat 套繩）</b></td></tr>
+<tr><td><b>Spliceosomal</b>（<b>最大宗</b>，非自剪接）</td><td>真核細胞核 pre-mRNA（可進行選擇性剪接）</td><td>由 <b>Spliceosome（RNP）</b>執行，化學機制與 Group II 幾乎相同（內部 A 的 2′-OH 攻擊），具演化同源性 <span class="hit">國考</span></td><td><b>是（Lariat 套繩）</b></td></tr>
+<tr><td><b>Protein-catalyzed</b></td><td>部分 <b>tRNA</b> 與少數 mRNA（如 <b>XBP-1</b>）</td><td>仰賴蛋白酵素：<b>splicing endonuclease + ligase</b></td><td>否</td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li class="mem"><b>Ribozyme 的歷史里程碑</b>：1982 年 <b>Thomas Cech</b> 研究<b>四膜蟲（<i>Tetrahymena</i>）26S rRNA 的 Group I intron</b>，證明 RNA 不需任何蛋白即可在試管內自我剪接 → 提出 <b>ribozyme（核酶）</b>，成為 <b>RNA 世界假說</b>的關鍵證據 <i>下 p.14–15</i></li>
+<li class="mem"><b>Major Spliceosome</b>：辨識保守剪接序列 <b>5′-Exon / GU — intron (分支點 A) — AG / Exon-3′</b>。由 <b>5 個 snRNPs（U1、U2、U4、U5、U6</b>，每個 = snRNA + 蛋白）與 <b>NTC（NineTeen Complex / Prp19 複合體）</b>及逾 50 種蛋白構成；部分元件掛在 Pol II CTD 上協調轉錄與剪接 <span class="hit">國考</span> <i>下 p.16–19</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>Spliceosome 元件</th><th>核心分工</th></tr></thead>
+<tbody>
+<tr><td><b>U1 snRNP</b></td><td>與 <b>5′ splice site（GU）</b>互補配對（E-complex），隨後被 <b>U5</b> 取代</td></tr>
+<tr><td><b>U2 snRNP</b></td><td>結合 3′ 端/分支點區，<b>標定並凸出作為第一次轉酯化親核基的 Adenosine（A）</b>（A-complex）</td></tr>
+<tr><td><b>U4/U5/U6 tri-snRNP</b></td><td>加入組裝成 B-complex（逾 50 種蛋白），催化活性位於 RNA（U6）</td></tr>
+<tr><td><b>U4 snRNP</b></td><td>配對鎖住 U6，<b>防止 U6 snRNA 誤切非目標序列</b></td></tr>
+<tr><td><b>U5 snRNP</b></td><td><b>對齊 5′ 與 3′ 兩側剪接位點</b></td></tr>
+<tr><td><b>U6 snRNP</b></td><td>需<b>水解 ATP</b> 自 U4 解旋暴露活性位，負責剪接位辨識與<b>催化活性</b></td></tr>
+<tr><td><b>Minor Spliceosome</b>（~1% 人類 intron）</td><td>辨識稀有 <b>5′-AU / AC-3′</b> 序列；以 <b>U11、U12、U4atac、U6atac</b> 取代 U1、U2、U4、U6（仍保留 U5）</td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li class="mem"><b>3′ Poly(A) Tail 生成機制（國考超高頻！）</b>：Pol II 先轉錄超過加尾點 → 掛在 CTD 的內切酶辨識兩組訊號：① 切點<b>上游 10–30 nt</b> 的高度保守 <b>5′-AAUAAA-3′</b>（突變為 AAGAAA 則無法 polyadenylation！）② 切點<b>下游 20–40 nt</b> 的 <b>G/U-rich 區</b> → 切開暴露自由 3′-OH → <b>Polyadenylate polymerase（PAP）不需任何模板</b>（不是抄 DNA 上的 poly(T)！），以切開的 mRNA 作引子接上 <b>80–250 個 A</b> <span class="hit">國考</span> <i>下 p.24</i></li>
+<li class="mem"><b>Poly(A) Tail 功能與原核相反！</b>：在真核核內加長，出核至胞質後逐漸縮短（酵母約 30 A、動物約 50–100 A），結合特定蛋白以協調轉譯並<b>保護 mRNA 穩定性</b>（非磷酸化穩定！）；<b>Histone mRNA 沒有 3′ poly(A)</b>。<b>相反地，細菌 mRNA 加上 poly(A) 反而會促進降解（mRNA decay）！</b> <span class="hit">國考</span> <i>下 p.23–24</i></li>
+<li><b>Differential RNA Processing（差異性加工）</b>：透過 <b>Alternative splicing</b>（選擇保留不同 exon）與 <b>Poly(A) site choice</b>（多重加尾位點），讓單一基因產生多種蛋白。經典例：大鼠 <b>Calcitonin 基因</b>在<b>甲狀腺</b>保留 <b>Exon 1–2–3–4 + poly(A) → Calcitonin</b>；在<b>腦部</b>保留 <b>Exon 1–2–3–5–6 + poly(A) → CGRP</b>（calcitonin-gene-related peptide） <i>下 p.26–27</i></li>
+<li><b>臨床應用：脊髓性肌肉萎縮症（SMA）</b>：台灣帶因率 2–4%（第二高體染色體隱性遺傳病，僅次海洋性貧血），嬰幼兒致死率最高罕病。病因是 <b><i>SMN1</i> 基因突變</b>，而備用基因 <b><i>SMN2</i></b> 因單鹼基差異吸引 <b>hnRNP</b> 導致約 90% 轉錄本<b>跳過 Exon 7（SMNΔ7，蛋白不穩定）</b> <i>下 p.28–30</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>SMA 核准藥物</th><th>給藥方式</th><th>作用策略</th></tr></thead>
+<tbody>
+<tr><td><b>Zolgensma（諾健生）</b></td><td>單劑靜脈注射（~4,900 萬，健保給付）</td><td><b>AAV9 基因療法</b>：送入正常 <i>SMN1</i> 編碼 DNA 取代突變基因</td></tr>
+<tr><td><b>Spinraza（脊瑞拉 / nusinersen）</b></td><td>鞘內注射（不穿血腦屏障，半衰期 ~6 月）</td><td><b>反義寡核苷酸（ASO）剪接調節劑</b>：結合 <i>SMN2</i> 序列趕走 hnRNP → 恢復 <b>Exon 7 包含</b></td></tr>
+<tr><td><b>Evrysdi（服脊立 / RG7916）</b></td><td><b>口服</b>（可穿透血腦屏障）</td><td><b>小分子剪接調節劑</b>：促進備用 <i>SMN2</i> 保留 Exon 7 產生功能性 SMN 蛋白</td></tr>
+</tbody></table></div>
+
+<h2>26.4 其他 RNA 加工與降解</h2>
+<ul class="pts">
+<li class="mem"><b>修飾核苷酸比較（國考必考）</b>：<b>tRNA 具有最多種修飾核苷酸（81 種）</b>，遠多於 <b>rRNA（30 種）</b>，包含 N⁶-isopentenyladenosine (i⁶A)、ribothymidine (T)、pseudouridine (Ψ)、dihydrouridine (D) <span class="hit">國考</span> <i>下 p.31</i></li>
+<li><b>mRNA 疫苗的修飾原理（諾貝爾獎）</b>：未修飾含正常 <b>Uridine</b> 的外源 mRNA 注入細胞會觸發劇烈發炎反應；將其替換為經修飾的<b>假尿苷（Pseudouridine, Ψ）</b>後，不僅<b>不會觸發發炎反應</b>，還能大幅提高免疫蛋白（如棘蛋白）的合成量，促成 COVID-19 mRNA 疫苗誕生 <i>下 p.35</i></li>
+<li><b>E. coli 30S Pre-rRNA 加工</b>：全長約 <b>6,500 nt</b>（S = Svedberg unit），單一轉錄本內含 <b>16S、tRNA (4S)、23S、5S</b>。先經三類修飾：<b>甲基化（S-adenosylmethionine, SAM）</b>、<b>假尿苷（ΨU）</b>、<b>二氫尿苷（diHU）</b>；再依序由 <b>RNase III、RNase P（ribozyme）、RNase E</b> 切割成熟 <i>下 p.32</i></li>
+<li class="mem"><b>真核 rRNA 修飾 — snoRNP</b>：由 <b>60–300 nt 的 snoRNA</b> 與 4–5 個蛋白（含修飾酵素）組成；snoRNA 內含 <b>10–21 nt</b> 與修飾位點完全互補的導引序列。兩大類務必記熟：<b>Box H/ACA snoRNP → 催化假尿苷（Ψ）</b>；<b>Box C/D snoRNP → 催化 2′-O-甲基化（耗 adoMet）</b> <i>下 p.33</i></li>
+<li class="mem"><b>tRNA 加工與 3′-CCA 末端</b>：少數真核 tRNA 含 intron（由蛋白剪接酶移除）。<b>RNase P</b> 內切去除 5′ 端多餘 RNA；<b>RNase D</b> 內切去除 3′ 端多餘 RNA。接著 <b>tRNA nucleotidyltransferase</b> 以<b>自身結合位作為模板（不靠核酸模板）</b>接上所有成熟 tRNA 共同的 <b>3′-CCA-OH</b> 末端 <span class="hit">國考</span> <i>下 p.34</i></li>
+<li class="mem"><b>miRNA 生成與基因靜默</b>：約 <b>22 nt</b> 的非編碼 RNA，人類約 <b>1,500 個基因</b>編碼，調控多數蛋白基因。步驟：① 核內大前驅物 <b>pri-miRNA</b> 由 <b>Drosha</b> 切成 <b>70–80 nt 的 pre-miRNA</b> → ② 藉 <b>Exportin-5 + Ran-GTPase</b> 運出細胞核 → ③ 胞質 <b>Dicer</b> 切出成熟 miRNA → ④ 載入 <b>RISC（RNA-induced silencing complex）</b>結合目標 mRNA：<b>近完全互補 → 切割 mRNA 降解；部分互補 → 阻斷轉譯</b> <i>下 p.36</i></li>
+<li><b>mRNA 壽命與降解機器</b>：控制 RNA 半衰期本身就是基因調控手段。平均半衰期：<b>真核約 3 小時</b>，<b>原核僅約 1.5 分鐘</b> <i>下 p.37</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>對象</th><th>保護結構</th><th>核心降解酵素與機制</th><th>頁</th></tr></thead>
+<tbody>
+<tr><td><b>細菌</b></td><td>5′ Cap、3′ hairpin</td><td><b>RNase E 或 RNase Y</b> 內切啟動 → <b>3′→5′ 外切酶（E. coli RNase E）</b>或 <b>5′→3′ 外切酶（<i>B. subtilis</i> RNase J）</b>降解</td><td><i>下 p.37</i></td></tr>
+<tr><td><b>細菌 / 葉綠體 / 粒線體 PNPase</b></td><td>可克服 3′ hairpin</td><td><b>Polynucleotide phosphorylase（3′→5′ 外切）</b>：用<b>無機磷酸（orthophosphate）而非水</b>進行<b>可逆磷酸解（phosphorolysis）</b>；因可逆，亦可在細菌 mRNA 3′ 端加核苷酸暫緩降解，或對 3′ 髮夾反覆加長/縮短直至完全拆解</td><td><i>下 p.38</i></td></tr>
+<tr><td><b>真核 Exosome</b></td><td>5′ Cap、3′ Poly(A)</td><td>由<b>約 10 個蛋白組成的桶狀複合體</b>，具 <b>ATPase 與 RNA helicase</b> 解開二級結構，將幾乎所有類型的 RNA 導入 <b>3′→5′ 外切與內切酶</b>降解</td><td><i>下 p.39</i></td></tr>
+</tbody></table></div>
+
+<h2>26.5 反轉錄、端粒酶與 RNA 世界</h2>
+<ul class="pts">
+<li class="mem"><b>中心法則擴充與反轉錄酶（Reverse Transcriptase, RT）</b>：<b>Howard Temin 與 David Baltimore</b> 發現遺傳資訊可逆向由 <b>RNA → DNA</b>（加上 RNA 病毒的 RNA replication）。RT 催化<b>三種反應</b>：① <b>RNA 依賴性 DNA 合成</b>（RNA→DNA）② <b>RNA 降解</b>（移除用過的 RNA 模板）③ <b>DNA 依賴性 DNA 合成</b>（補齊第二股成 dsDNA） <span class="hit">國考</span> <i>下 p.41–42, 47</i></li>
+<li class="mem"><b>RT 的引子與高突變率</b>：合成方向 <b>5′→3′</b>，需以<b>前一次感染宿主細胞的 tRNA</b> 配對病毒 RNA 作引子；<b>缺乏 3′→5′ 校對活性</b>，錯誤率高達 <b>~1/20,000</b> → 病毒快速演化並產生新株 <i>下 p.42</i></li>
+<li><b>反轉錄病毒生活史</b>：① 帶病毒 RNA、RT 與前宿主 tRNA 進入細胞 → ② RT 立即合成 dsDNA → ③ 病毒 <b>integrase</b> 將 dsDNA 嵌入宿主染色體（類似細菌跳躍子，<b>交錯切開宿主雙股</b>，接合後留兩個 <b>9 bp 缺口</b>由 DNA Pol I 補齊 → 兩端出現 <b>9 bp 宿主短重複</b>）→ ④ 宿主轉錄轉譯產生新病毒元件 → ⑤ 經細胞裂解釋放新病毒 <i>下 p.43, 45</i></li>
+<li class="mem"><b>整合反轉錄病毒基因體構造</b>：兩端為 <b>LTR（Long terminal repeats）</b>，負責<b>促進病毒 DNA 嵌入宿主基因體</b>並含病毒基因<b>啟動子</b>（重複出現於嵌入位點兩端！）。中間含三大基因：<b><i>gag</i></b>（病毒內部核心/衣殼蛋白）、<b><i>pol</i></b>（編碼<b>蛋白酶 protease、整合酶 integrase、反轉錄酶 RT</b>）、<b><i>env</i></b>（外層套膜蛋白） <span class="hit">國考</span> <i>下 p.44</i></li>
+<li><b>RNA 腫瘤病毒與 HIV</b>：首個發現的致癌反轉錄病毒是 <b>Rous sarcoma virus</b>（Peyton Rous 發現可致雞肉瘤），攜帶 <b><i>src</i> 致癌基因</b>（編碼 <b>tyrosine kinase</b>，過表現導致細胞失控增殖）。<b>HIV</b> 基因體僅 <b>9.7 kb</b>，靠 <b>alternative splicing</b> 產生多種蛋白；不同於致癌病毒，HIV <b>直接殺死 T 淋巴球</b>造成 AIDS，且 HIV RT 錯誤率比其他 RT <b>再高 10 倍</b>（每次複製皆引入 1 個以上突變，使 env 套膜劇變、疫苗開發困難） <i>下 p.46–48</i></li>
+<li class="mem"><b>抗 HIV 藥物（AZT 國考連考 5 次！）</b>：因 HIV 高突變，臨床常<b>合併使用反轉錄酶抑制劑與蛋白酶抑制劑</b> <i>下 p.48–50</i></li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>抗 HIV / HBV 藥物</th><th>分類</th><th>作用機轉與考點</th></tr></thead>
+<tbody>
+<tr><td><b>AZT</b>（3′-azido-2′,3′-dideoxythymidine）</td><td>核苷反轉錄酶抑制劑</td><td>進入 T 細胞轉為 <b>AZT-TP</b>，對 HIV RT 親和力遠高於 dTTP；因<b>缺乏 3′-OH</b> 嵌入後立即造成 <b>DNA 鏈提早終止（chain terminator）</b>。人類 DNA pol 對其親和力較低，但過量仍會影響<b>骨髓細胞導致貧血</b> <span class="hit">國考</span></td></tr>
+<tr><td><b>Entecavir、Tenofovir disoproxil</b></td><td>核苷酸反轉錄酶抑制劑</td><td>可同時用於 <b>HIV/AIDS 與 HBV（B 型肝炎病毒）</b>抗病毒治療</td></tr>
+<tr><td><b>Indinavir、Lopinavir、Nelfinavir、Saquinavir</b></td><td>HIV 蛋白酶抑制劑（PI）</td><td>結構中的<b>羥基（–OH）作為四面體過渡態類似物（transition-state analog）</b>模擬水解中間物；相鄰 <b>benzyl 基</b>助藥物精準定位於 Asp²⁵ 活性位</td></tr>
+</tbody></table></div>
+<ul class="pts">
+<li class="mem"><b>線性染色體末端複製難題與端粒酶（Telomerase）</b>：Lagging 股最末端移除 RNA primer 後無法填補，導致 <b>5′ 端每複製一次就縮短</b>。端粒由重複 <b>T<sub>x</sub>G<sub>y</sub> / C<sub>y</sub>A<sub>x</sub></b> 組成，TG 股較長留出 <b>3′ 單股突出端</b>。<b>Elizabeth Blackburn 與 Carol Greider</b> 闡明 <b>Telomerase</b> 是一種<b>特化的細胞內反轉錄酶（RNP）</b>，人類自備約 <b>150 nt RNA</b>（含 <b>1.5 份 C<sub>y</sub>A<sub>x</sub> 模板</b>）延伸 3′ 端，再由 DNA pol 與 ligase 補齊互補股。<b>癌細胞端粒酶活性增加，使染色體不縮短而無法正常老化</b> <span class="hit">國考</span> <i>下 p.51–53</i></li>
+<li><b>端粒保護：T loop 與 TRF1/TRF2</b>：哺乳類較長的 3′ 單股端會回折「入侵」雙股端粒區形成 <b>T loop</b>（類似同源重組）；<b>TRF1 與 TRF2</b>（Telomere Repeat binding Factors，其中 <b>TRF2 是形成 T loop 關鍵</b>）結合保護末端，避免被核酸酶或雙股斷裂修復系統誤認 <i>下 p.53–54</i></li>
+<li><b>RNA 世界假說（RNA World Hypothesis）</b>：1960 年代由 <b>Carl Woese、Francis Crick、Leslie Orgel</b> 提出；RNA 同時具備資訊儲存與催化功能，解開早期演化「先有資訊還是先有酵素」的雞生蛋難題 <i>下 p.55</i></li>
+<li><b>前生物化學與自我複製核酶</b>：模擬早地大氣（<b>CH₄、NH₃、H₂O、H₂</b>）放電產生 <b>HCN</b> 與胺基酸；高濃度氰化銨可合成大量 <b>Adenine</b>（呼應 adenosine 為眾多現代輔酶核心）。2009 年 <b>Gerald Joyce</b> 設計雙核酶系統：<b>Ribozyme E</b> 組裝 A′+B′ 成 <b>E′</b>，<b>E′</b> 再組裝 A+B 成 <b>E</b>，不靠蛋白達成指數自我複製 <i>下 p.56–57</i></li>
+<li><b>Ribozyme 與蛋白酵素的共通性</b>：大小從 <b>&gt;400 nt</b>（四膜蟲 26S rRNA Group I intron）到 <b>41 nt</b>（hammerhead ribozyme）；同樣仰賴精密 <b>3D 摺疊</b>，高於 T<sub>m</sub> 加熱、變性劑、干擾配對的互補序列或關鍵核苷酸突變都會使其失活 <i>下 p.58</i></li>
+<li class="mem"><b>SELEX 篩選 Aptamer</b>（Systematic Evolution of Ligands by Exponential Enrichment）：從多達 <b>10¹⁵ 種隨機 25 nt RNA 池</b>出發 → ① 通過鍵結目標（如 ATP）的親和管柱篩選結合者，洗掉未結合者 → ② 鹽溶液洗脫回收 → ③ <b>反轉錄成 DNA、擴增、再轉錄回 RNA</b> → ④ 重複多輪指數富集，最終獲得對目標具高親和力與專一性的 <b>RNA aptamer</b> <i>下 p.59</i></li>
+</ul>
+</section>

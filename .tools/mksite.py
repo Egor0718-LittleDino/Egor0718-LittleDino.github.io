@@ -12,6 +12,7 @@ CH=[
  ("ch09","Ch9","DNA-Based Technologies","選殖五步驟、限制酶、vector 與篩選、CRISPR、人類基因體",66,69,"molbio-ch09-quiz-v1","分生"),
  ("ch24","Ch24","Genes &amp; Chromosomes","染色體元件、超螺旋與 Lk、topoisomerase、nucleosome",54,59,"molbio-ch24-quiz-v1","分生"),
  ("ch25","Ch25","DNA Replication &amp; Repair","複製四大規則與化學、聚合酶與保真度、E. coli 三階段、真核與 telomerase、五大修復系統",72,94,"molbio-ch25-quiz-v1","分生"),
+ ("ch26","Ch26","RNA Metabolism","原核與真核轉錄、Pol II CTD 與藥物、mRNA 三大加工、rRNA/tRNA/miRNA 與降解、反轉錄與 RNA 世界",72,95,"molbio-ch26-quiz-v1","分生"),
  ("natexam","國考題","National Exam Bank","民國 95–113 年醫師、牙醫師國考生化試題全收錄,可依類別、年度、章節、關鍵字篩選",0,1018,"natexam-quiz-v1","題庫"),
 ]
 # ---- nav bar ----
@@ -45,7 +46,7 @@ for slug,*_ ,grp in [(c[0],c[-1]) for c in CH]:
     dst=f'/home/claude/site/{slug}.html'
     if slug=='natexam':
         shutil.copy('/home/claude/natexam/natexam.html',dst)
-    elif slug in ('ch08','ch09','ch24','ch25'):
+    elif slug in ('ch08','ch09','ch24','ch25','ch26'):
         shutil.copy(src,dst)
     put_nav(dst,slug)
 # ---- hub ----
@@ -58,7 +59,7 @@ for slug,lab,en,desc,pairs,qs,key,grp in CH:
     meta = (f'<div class="meta"><span>作答模式</span><span>看答案模式</span><span>共 {qs} 題</span></div>'
             if pairs==0 else
             f'<div class="meta"><span>考點速記</span><span>連連看 {pairs} 對</span><span>單選 {qs} 題</span>'
-            + ('<span>流程圖 + 大綱</span>' if slug in ('ch08','ch09','ch24','ch25') else '')
+            + ('<span>流程圖 + 大綱</span>' if slug in ('ch08','ch09','ch24','ch25','ch26') else '')
             + '</div>')
     cards.append(f'<a class="card" href="{slug}.html"><div class="ct"><span class="num">{lab}</span><span class="en">{en}</span></div>\n'
       + f'<p class="desc">{desc}</p>\n'
@@ -68,7 +69,7 @@ t=open('/home/claude/site_index_template.html',encoding='utf8').read()
 t=t.replace('{{TM}}',str(sum(c[4] for c in CH))).replace('{{TQ}}',str(sum(c[5] for c in CH)))
 t=t.replace('單元 <b>7</b>','單元 <b>%d</b>'%len(CH))
 t=t.replace('七個單元,每章都有考點速記、連連看(配對成功附解釋)與英文單選題(附詳解與講義頁碼)。',
-  '生化七章、分生四章,每章都有考點速記、連連看(配對成功附解釋)與英文單選題(附詳解與講義頁碼);另附歷年國考題庫 1018 題。')
+  '生化七章、分生五章,每章都有考點速記、連連看(配對成功附解釋)與英文單選題(附詳解與講義頁碼);另附歷年國考題庫 1018 題。')
 # grid wrapper: CARDS already opens its own grid
 t=t.replace('<div class="grid">\n{{CARDS}}</div>','{{CARDS}}'.join(['','']) )
 t=t.replace('{{CARDS}}','\n'.join(cards)+'</div>')

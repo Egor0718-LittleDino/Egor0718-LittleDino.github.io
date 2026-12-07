@@ -19,6 +19,7 @@
     { key: "molbio-ch09-quiz-v1", name: "Ch9", n: 69 },
     { key: "molbio-ch24-quiz-v1", name: "Ch24", n: 59 },
     { key: "molbio-ch25-quiz-v1", name: "Ch25", n: 94 },
+    { key: "molbio-ch26-quiz-v1", name: "Ch26", n: 95 },
     { key: "natexam-quiz-v1", name: "國考題", n: 1018 }
   ];
 

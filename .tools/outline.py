@@ -3,13 +3,13 @@
    (1) a weight tree -- where the exam points actually sit, and
    (2) a card grid -- one card per outline item, chips instead of prose.
 Page refs and 國考 marks are preserved, demoted to corner type."""
-import sys, re, html as H
-sys.path.insert(0,'/home/claude/dgm')
+import sys, os, re, html as H
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from parse_ol import grab, split
 
-import glyphs, json, os, cardfig
-for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f','fig09g','fig09h','fig09i','fig25a','fig25b','fig25c','fig25d','fig25e','fig25f','fig25g','fig25h','fig25i'):
+import glyphs, json, cardfig
+for _m in ('fig24a','fig24b','fig24c','fig24d','fig24e','fig08a','fig08b','fig08c','fig08d','fig08e','fig08f','fig09a','fig09b','fig09c','fig09d','fig09e','fig09f','fig09g','fig09h','fig09i','fig25a','fig25b','fig25c','fig25d','fig25e','fig25f','fig25g','fig25h','fig25i','fig26a','fig26b','fig26c','fig26d','fig26e'):
     try: __import__(_m)
     except ModuleNotFoundError: pass
 CSS = """
@@ -71,6 +71,9 @@ ASK = {
  'ch25':{'25.1':'一字不差地抄完,靠哪幾條鐵律','25.2':'誰來抄,又怎麼抄得這麼準',
          '25.3':'七種蛋白怎麼排成一條流水線','25.4':'真核多了哪一層時間管制',
          '25.5':'抄錯或壞掉了,怎麼分流去修'},
+ 'ch26':{'26.1':'不靠引子、只抄單股，怎麼起跑又煞車','26.2':'真核三台聚合酶、CTD 與藥物標靶',
+         '26.3':'5′ Cap、剪接與 3′ Poly(A) 怎麼同步加工','26.4':'rRNA / tRNA / miRNA 怎麼熟成與降解',
+         '26.5':'RNA 怎麼倒抄回 DNA，又指向生命起源'},
 }
 
 def tidy(x):
@@ -204,15 +207,16 @@ def tree(ch, secs):
 
 def s_title(ch):
     return {'ch08':'Ch8 核苷酸與核酸','ch09':'Ch9 DNA 技術','ch24':'Ch24 基因與染色體',
-            'ch25':'Ch25 DNA 複製與修復'}[ch]
+            'ch25':'Ch25 DNA 複製與修復','ch26':'Ch26 RNA 代謝'}[ch]
 
 SPAN_AT = 150   # natural content height (px) above which a card takes two rows
 
 def build(ch, measure=False):
     root,_,_ = grab(ch)
     spans={}
-    if not measure and os.path.exists('/home/claude/dgm/spans.json'):
-        spans=json.load(open('/home/claude/dgm/spans.json'))
+    _sp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'spans.json')
+    if not measure and os.path.exists(_sp):
+        spans=json.load(open(_sp, encoding='utf8'))
     secs=[]; body=[]
     for sec in root:
         st,_,_,_ = split(sec['t'])
