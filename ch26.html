@@ -183,8 +183,8 @@ html,body{overflow-x:clip;max-width:100%}
 .vmap-snum{font-family:var(--font-mono);font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--surface)}
 .vmap-shd b{font-size:.96rem}
 .vmap-go{margin-left:auto;font-size:.8rem;color:var(--accent);font-weight:600}
-.vmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.vmap-node{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+.vmap-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vmap-node{flex:1 1 250px;font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
   background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
 .vmap-node.is-core{border-left:3.5px solid var(--bad)}
 .vmap-node:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -215,7 +215,8 @@ html,body{overflow-x:clip;max-width:100%}
 .ppt-ov-foot{margin-top:14px;font-size:.88rem;color:var(--muted);text-align:center}
 
 /* 投影片核心雙欄 */
-.ppt-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.98fr);gap:18px 24px;align-items:start}
+.ppt-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:16px 22px;align-items:start}
+.ppt-col-fig{display:flex;flex-direction:column;gap:12px;min-width:0}
 .ppt-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .ppt-pts > li{margin:0;padding:10px 14px;border-radius:0 10px 10px 0;background:var(--bg);border:0;border-left:3.5px solid var(--accent);
   font-size:.98rem;line-height:1.74;color:var(--ink)}
@@ -270,10 +271,13 @@ html,body{overflow-x:clip;max-width:100%}
 .fork-svg.has-focus .fk-node:not(.active){opacity:.48}
 .fork-svg .fk-node:hover{opacity:1!important}
 .fork-svg .fk-node.active .fk-halo{filter:url(#p26-glow);stroke-width:3.4}
-.fork-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px}
-.fork-pill{font:inherit;font-size:.84rem;font-weight:600;min-height:42px;padding:6px 10px;border-radius:10px;
+.fork-pills{display:flex;flex-wrap:wrap;gap:8px}
+.fork-pill{flex:1 1 calc(25% - 8px);min-width:130px;font:inherit;font-size:.84rem;font-weight:600;min-height:44px;padding:7px 11px;border-radius:10px;
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;
   display:flex;align-items:center;gap:7px;text-align:left;transition:border-color .15s,background .15s}
+.fork-pills.n-3 .fork-pill,.fork-pills.n-6 .fork-pill{flex:1 1 calc(33.333% - 8px)}
+.fork-pills.n-4 .fork-pill,.fork-pills.n-7 .fork-pill{flex:1 1 calc(25% - 8px)}
+.fork-pills.n-5 .fork-pill{flex:1 1 calc(20% - 8px);min-width:110px}
 .fork-pill:hover,.fork-pill.on{border-color:var(--accent);background:var(--accent-soft)}
 .fp-n{flex:0 0 auto;width:22px;height:22px;border-radius:999px;border:2px solid var(--accent);color:var(--accent);
   font-family:var(--font-mono);font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
@@ -398,12 +402,14 @@ mark.kw{background:rgba(240,154,138,.18);color:#ff6b6b;font-weight:700;padding:0
   .notes h2.ppt-title{font-size:1.18rem}
   .ppt-kbd-hint,.ov-carr{display:none}
   .fd-where{margin-left:0}
+  .fork-pills.n-6 .fork-pill,.fork-pills.n-5 .fork-pill{flex:1 1 calc(33.333% - 8px)}
+  .fork-pills.n-4 .fork-pill{flex:1 1 calc(50% - 8px)}
 }
 @media (max-width:560px){
   .wrap{padding:16px 12px 64px}
   .mb-trail-grid{grid-template-columns:1fr}
   .dr-mm{grid-template-columns:1fr}
-  .fork-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fork-pills .fork-pill{flex:1 1 calc(50% - 8px)!important;min-width:120px}
 }
 </style>
 </head>
@@ -961,7 +967,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </svg>
   </div>
 
-  <div class="fork-pills" id="p26-pills" role="tablist" aria-label="原核轉錄六大重點選單">
+  <div class="fork-pills n-6" id="p26-pills" role="tablist" aria-label="原核轉錄六大重點選單">
     <button type="button" class="fork-pill on" data-p26="1" role="tab" aria-selected="true">
       <span class="fp-n" style="border-color:#6fc0da;color:#6fc0da">1</span>
       <span class="fp-name">UP element ＋ α₂ 次單元</span>
@@ -1019,6 +1025,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="RNA 四大類與具催化活性的 ribozyme" preserveAspectRatio="xMidYMid meet"><rect x="8" y="18" width="64" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="40" y="33" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">mRNA</text><line x1="72" y1="29" x2="113" y2="29" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="72" cy="29" r="2.2" fill="var(--accent)"/><text x="116" y="32" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">編碼蛋白</text><rect x="8" y="50" width="64" height="22" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="40" y="65" fill="var(--good)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">tRNA</text><line x1="72" y1="61" x2="113" y2="61" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="72" cy="61" r="2.2" fill="var(--good)"/><text x="116" y="64" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">攜胺基酸</text><rect x="8" y="82" width="64" height="22" rx="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.3"/><text x="40" y="97" fill="var(--muted)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">rRNA</text><line x1="72" y1="93" x2="113" y2="93" stroke="var(--muted)" stroke-width="1" stroke-opacity=".75"/><circle cx="72" cy="93" r="2.2" fill="var(--muted)"/><text x="116" y="96" fill="var(--muted)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">核糖體核心</text><rect x="8" y="114" width="64" height="22" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="40" y="129" fill="var(--bad)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ncRNA</text><line x1="72" y1="125" x2="113" y2="125" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="72" cy="125" r="2.2" fill="var(--bad)"/><text x="116" y="128" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">調控/催化</text><path d="M 186 24 C 228 24 228 74 196 74 C 174 74 174 106 218 106" fill="none" stroke="var(--bad)" stroke-width="2.2"/><circle cx="198" cy="68" r="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.4"/><text x="200" y="126" fill="var(--bad)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Ribozyme</text><text x="200" y="139" fill="var(--muted)" font-size="8.2" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RNA 也能當酵素</text></svg></div>
+        
       </div>
     </div>
     
@@ -1056,7 +1063,11 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
     </div>
     <div class="st-note">延伸永遠發生在 <b>3′-OH 端</b>，絕不是 5′-OH 端！</div>
-  </div></li><li class="is-struct"><div class="st-block">
+  </div></li></ul>
+      </div>
+      <div class="ppt-col-fig">
+        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="轉錄 5′→3′ 雙 Mg²⁺ 催化與鹼催化 RNA 水解" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="30" x2="72" y2="30" stroke="var(--accent)" stroke-width="2.2"/><circle cx="74" cy="30" r="4.5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><rect x="102" y="20" width="28" height="20" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="116" y="34" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">NTP</text><path d="M 78 35 Q 92 50 105 38" fill="none" stroke="var(--good)" stroke-width="1.4"/><circle cx="88" cy="54" r="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><circle cx="106" cy="54" r="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="97" y="57" fill="var(--bad)" font-size="7.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2 Mg²⁺</text><line x1="74" y1="25" x2="143" y2="25" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="74" cy="25" r="2.2" fill="var(--good)"/><text x="146" y="24" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′-OH 攻擊 α-P</text><text x="146" y="36" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′→3′ · 免 primer</text><line x1="8" y1="84" x2="232" y2="84" stroke="var(--line)" stroke-width="1"/><polygon points="22,100 44,100 50,118 33,128 16,118" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4"/><circle cx="48" cy="124" r="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="48" y="140" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2′-OH</text><line x1="62" y1="114" x2="93.0" y2="114.0" stroke="var(--bad)" stroke-width="1.4"/><polygon points="96,114 90.6,116.6 90.6,111.4" fill="var(--bad)"/><rect x="102" y="98" width="128" height="36" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="166" y="113" fill="var(--bad)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2′,3′-環單磷酸</text><text x="166" y="127" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RNA 遇鹼不穩定</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct"><div class="st-block">
     <div class="st-hd"><b>RNA 鹼催化水解機制（為何 RNA 比 DNA 不穩定）</b><i>p.8</i></div>
     <div class="ppt-eq in-bullet">
       <div class="eq-rows">
@@ -1065,9 +1076,6 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </div>
     <div class="st-note">DNA 缺乏 2′-OH 故對鹼穩定（用 dNTP/T、雙股）；RNA 多單股且具 2′-OH（用 NTP/U）極易水解。</div>
   </div></li></ul>
-      </div>
-      <div class="ppt-col-fig">
-        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="轉錄 5′→3′ 雙 Mg²⁺ 催化與鹼催化 RNA 水解" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="30" x2="72" y2="30" stroke="var(--accent)" stroke-width="2.2"/><circle cx="74" cy="30" r="4.5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><rect x="102" y="20" width="28" height="20" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="116" y="34" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">NTP</text><path d="M 78 35 Q 92 50 105 38" fill="none" stroke="var(--good)" stroke-width="1.4"/><circle cx="88" cy="54" r="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><circle cx="106" cy="54" r="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="97" y="57" fill="var(--bad)" font-size="7.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2 Mg²⁺</text><line x1="74" y1="25" x2="143" y2="25" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="74" cy="25" r="2.2" fill="var(--good)"/><text x="146" y="24" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′-OH 攻擊 α-P</text><text x="146" y="36" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′→3′ · 免 primer</text><line x1="8" y1="84" x2="232" y2="84" stroke="var(--line)" stroke-width="1"/><polygon points="22,100 44,100 50,118 33,128 16,118" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4"/><circle cx="48" cy="124" r="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="48" y="140" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2′-OH</text><line x1="62" y1="114" x2="93.0" y2="114.0" stroke="var(--bad)" stroke-width="1.4"/><polygon points="96,114 90.6,116.6 90.6,111.4" fill="var(--bad)"/><rect x="102" y="98" width="128" height="36" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="166" y="113" fill="var(--bad)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2′,3′-環單磷酸</text><text x="166" y="127" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RNA 遇鹼不穩定</text></svg></div>
       </div>
     </div>
     
@@ -1095,6 +1103,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Template strand 與 Coding strand 的序列對應" preserveAspectRatio="xMidYMid meet"><line x1="14" y1="32" x2="144" y2="32" stroke="var(--muted)" stroke-width="2.4"/><line x1="14" y1="68" x2="144" y2="68" stroke="var(--accent)" stroke-width="2.4"/><line x1="14" y1="104" x2="144" y2="104" stroke="var(--good)" stroke-width="2.4"/><text x="16" y="25" fill="var(--muted)" font-size="9" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′  A T G C T A  3′</text><text x="16" y="61" fill="var(--accent)" font-size="9" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′  T A C G A T  5′</text><text x="16" y="97" fill="var(--good)" font-size="9" text-anchor="start" font-weight="600" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′  A U G C U A  3′</text><line x1="144" y1="32" x2="153" y2="32" stroke="var(--muted)" stroke-width="1" stroke-opacity=".75"/><circle cx="144" cy="32" r="2.2" fill="var(--muted)"/><text x="156" y="30" fill="var(--muted)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Coding 股</text><text x="156" y="42" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">與 RNA 同(T→U)</text><line x1="144" y1="68" x2="153" y2="68" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="144" cy="68" r="2.2" fill="var(--accent)"/><text x="156" y="74" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Template 股</text><text x="156" y="86" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">實際被抄的股</text><line x1="144" y1="104" x2="153" y2="104.5" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="144" cy="104" r="2.2" fill="var(--good)"/><text x="156" y="116" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">新生 RNA</text><text x="156" y="128" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′→3′ 合成</text><text x="12" y="142" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">雙股 DNA 皆可在不同基因作模板</text></svg></div>
+        
       </div>
     </div>
     
@@ -1165,6 +1174,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="136" y="128" fill="var(--good)" font-size="10.5" font-weight="700">σ 不在核心酶</text>
   <text x="136" y="141" fill="var(--muted)" font-size="8.8">專一辨識啟動子</text>
 </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1236,6 +1246,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="194" y="133" fill="var(--accent)" font-size="9.5" font-weight="700" text-anchor="middle">速率 50–90 nt/s</text>
   <text x="194" y="148" fill="var(--ink)" font-size="8.6" text-anchor="middle">Topo 解除前後超螺旋</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1259,13 +1270,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>E. coli 啟動子（Promoter）</b>：涵蓋 <b>-70 bp 至 +30 bp</b>（+1 為轉錄起點）。含保守共識序列：<b>-35 區（TTGACA）</b>與 <b>-10 區（Pribnow box：5′-TATAAT-3′）</b>，皆由 <b>σ⁷⁰</b> 辨識並使 DNA 彎折。高表現基因（如 rRNA）另含 <b>UP element（-60 至 -40 區，富含 AT）</b>，結合 <b>α 次單元</b>以助雙股分離 <i>p.17, 19</i></li><li><b>DNase I Footprinting（足跡分析）</b>：單端放射標記 DNA，比較有/無 RNA pol 時以少量 DNase I（平均每股切一刀）處理再電泳；<b>空白缺帶（missing bands）</b>即為 RNA pol 結合保護的啟動子區段 <i>p.18</i></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>E. coli 轉錄六步驟循環</b><i>p.20–23</i></div>
-    <div class="ppt-seq">
-      <div class="sq-node"><span class="sq-n">1</span><span>σ 引導全酶結合啟動子（<b>Closed complex</b>）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>−10 至 +3 局部解開雙股（<b>Open complex</b>）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>合成最初 RNA 引發構形轉變</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Promoter clearance</b>：σ 釋放離去</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span><b>NusA</b> 結合進入穩定延長（Elongation）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">6</span><span>終止釋放 RNA，NusA 離去、核心酶回收再接 σ</span></div>
-    </div>
-    
-  </div></li></ul>
+        <ul class="ppt-pts"><li><b>E. coli 啟動子（Promoter）</b>：涵蓋 <b>-70 bp 至 +30 bp</b>（+1 為轉錄起點）。含保守共識序列：<b>-35 區（TTGACA）</b>與 <b>-10 區（Pribnow box：5′-TATAAT-3′）</b>，皆由 <b>σ⁷⁰</b> 辨識並使 DNA 彎折。高表現基因（如 rRNA）另含 <b>UP element（-60 至 -40 區，富含 AT）</b>，結合 <b>α 次單元</b>以助雙股分離 <i>p.17, 19</i></li><li><b>DNase I Footprinting（足跡分析）</b>：單端放射標記 DNA，比較有/無 RNA pol 時以少量 DNase I（平均每股切一刀）處理再電泳；<b>空白缺帶（missing bands）</b>即為 RNA pol 結合保護的啟動子區段 <i>p.18</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 204" role="img" aria-label="E. coli 啟動子構造與轉錄六步驟">
@@ -1294,6 +1299,13 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <rect x="14" y="158" width="292" height="34" rx="8" fill="#142934" stroke="#6fc0da" stroke-width="1.4"/>
     <text x="160" y="179" text-anchor="middle" fill="#e6f1f6" font-size="10.5" font-weight="700">DNase I Footprinting：空白缺帶＝聚合酶結合保護區</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>E. coli 轉錄六步驟循環</b><i>p.20–23</i></div>
+    <div class="ppt-seq">
+      <div class="sq-node"><span class="sq-n">1</span><span>σ 引導全酶結合啟動子（<b>Closed complex</b>）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>−10 至 +3 局部解開雙股（<b>Open complex</b>）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>合成最初 RNA 引發構形轉變</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Promoter clearance</b>：σ 釋放離去</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span><b>NusA</b> 結合進入穩定延長（Elongation）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">6</span><span>終止釋放 RNA，NusA 離去、核心酶回收再接 σ</span></div>
+    </div>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -1321,6 +1333,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="換 σ 因子調控與兩種原核終止機制" preserveAspectRatio="xMidYMid meet"><rect x="8" y="10" width="102" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="59" y="24" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">σ⁷⁰ 管家基因</text><text x="59" y="36" fill="var(--muted)" font-size="7.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">換 σ = 原核主調控</text><line x1="112" y1="26" x2="129.0" y2="26.0" stroke="var(--bad)" stroke-width="1.4"/><polygon points="132,26 126.6,28.6 126.6,23.4" fill="var(--bad)"/><rect x="134" y="10" width="98" height="32" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="183" y="24" fill="var(--bad)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">σ³² 熱休克</text><text x="183" y="36" fill="var(--muted)" font-size="7.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">應變整批基因</text><path d="M 16 120 L 42 120 L 42 74 A 10 10 0 0 1 62 74 L 62 120 L 96 120" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="79" y="115" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">UUUU</text><text x="56" y="136" fill="var(--accent)" font-size="8.6" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ρ-indep：髮夾+U</text><line x1="130" y1="98" x2="230" y2="98" stroke="var(--muted)" stroke-width="2.2"/><rect x="138" y="92" width="26" height="12" rx="3" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="151" y="101" fill="var(--good)" font-size="8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">rut</text><circle cx="196" cy="98" r="14" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.5"/><text x="196" y="102" fill="var(--bad)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ρ</text><text x="180" y="76" fill="var(--bad)" font-size="8.2" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ATP 解旋酶</text><text x="180" y="136" fill="var(--bad)" font-size="8.6" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ρ-dep：rut + ATP</text></svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1408,6 +1421,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="真核三種核內 RNA 聚合酶分工" preserveAspectRatio="xMidYMid meet"><rect x="8" y="14" width="54" height="32" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5"/><text x="35" y="29" fill="var(--muted)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Pol I</text><text x="35" y="41" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">核仁</text><line x1="64" y1="30" x2="81.0" y2="30.0" stroke="var(--muted)" stroke-width="1.4"/><polygon points="84,30 78.6,32.6 78.6,27.4" fill="var(--muted)"/><rect x="86" y="14" width="146" height="32" rx="6" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.1"/><text x="159" y="34" fill="var(--ink)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">18S/5.8S/28S rRNA</text><rect x="8" y="60" width="54" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="35" y="75" fill="var(--accent)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Pol II</text><text x="35" y="87" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">核質</text><line x1="64" y1="76" x2="81.0" y2="76.0" stroke="var(--accent)" stroke-width="1.4"/><polygon points="84,76 78.6,78.6 78.6,73.4" fill="var(--accent)"/><rect x="86" y="60" width="146" height="32" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.1"/><text x="159" y="80" fill="var(--ink)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">hnRNA / mRNA / ncRNA</text><rect x="8" y="106" width="54" height="32" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="35" y="121" fill="var(--good)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Pol III</text><text x="35" y="133" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">核質</text><line x1="64" y1="122" x2="81.0" y2="122.0" stroke="var(--good)" stroke-width="1.4"/><polygon points="84,122 78.6,124.6 78.6,119.4" fill="var(--good)"/><rect x="86" y="106" width="146" height="32" rx="6" fill="var(--surface)" stroke="var(--good)" stroke-width="1.1"/><text x="159" y="126" fill="var(--ink)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">tRNA · 5S rRNA · U6</text></svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1471,6 +1485,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="130" y="125" fill="var(--ink)" font-size="9.8" font-weight="700" text-anchor="middle">重複次數：酵母 26 次・人類／小鼠 52 次</text>
   <text x="130" y="143" fill="var(--muted)" font-size="9" text-anchor="middle">磷酸化狀態像指揮棒：協調轉錄延長與 mRNA 加工</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1498,6 +1513,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="真核 Pol II 啟動子元件（無 Pribnow box）" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="54" x2="232" y2="54" stroke="var(--muted)" stroke-width="2.0" stroke-linecap="round"/><line x1="8" y1="58" x2="232" y2="58" stroke="var(--muted)" stroke-width="2.0" stroke-opacity="0.5" stroke-linecap="round"/><rect x="12" y="42" width="44" height="28" rx="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4"/><text x="34.0" y="60" fill="var(--muted)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">GC/CAAT</text><rect x="70" y="42" width="58" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="99.0" y="60" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TATA -30</text><rect x="150" y="42" width="58" height="28" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="179.0" y="60" fill="var(--good)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Inr +1</text><text x="99" y="84" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TATAAA</text><text x="179" y="84" fill="var(--good)" font-size="8" text-anchor="middle" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">YYAN(T/A)YY</text><text x="12" y="106" fill="var(--ink)" font-size="8.6" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">~80% 人類啟動子缺 TATA，仍由 TFIID 定位</text><rect x="12" y="118" width="216" height="24" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="120" y="134" fill="var(--bad)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">× 不含 Pribnow box（那是原核！）</text></svg></div>
+        
       </div>
     </div>
     
@@ -1572,6 +1588,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="130" y="138" fill="var(--ink)" font-size="9.2" font-weight="600" text-anchor="middle">完整活性 PIC 逾 50 條多肽</text>
   <text x="130" y="153" fill="var(--muted)" font-size="8.6" text-anchor="middle">TFIIF 護送 Pol II・TFIIH 兼具解旋酶與激酶（也參與 NER）</text>
 </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1609,16 +1626,17 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <div class="sq-node"><span class="sq-n">1</span><span>組裝閉合 PIC</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>TFIIH</b> 解開 +1 Inr DNA 形成起始複合體</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span><b>TFIIH ＋ CDK9 (pTEFb)</b> 磷酸化 CTD 的 Ser → 觸發構形改變切入 <b>Elongation</b></span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>合成 60–70 nt 後先釋放 TFIIE 再釋放 TFIIH（TFIIF 續陪延長）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span>終止時 <b>CTD 去磷酸化</b>，Pol II 回收進行下一輪</span></div>
     </div>
     
-  </div></li><li class="is-struct mem"><div class="st-block">
+  </div></li></ul>
+      </div>
+      <div class="ppt-col-fig">
+        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="TFIIH 磷酸化 CTD 啟動延長並偶聯 NER 修復" preserveAspectRatio="xMidYMid meet"><rect x="10" y="18" width="66" height="36" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.5"/><text x="43" y="35" fill="var(--bad)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TFIIH</text><text x="43" y="48" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">+ CDK9</text><line x1="78" y1="30" x2="111.0" y2="30.0" stroke="var(--good)" stroke-width="1.5"/><polygon points="114,30 108.6,32.6 108.6,27.4" fill="var(--good)"/><rect x="116" y="14" width="116" height="34" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="174" y="29" fill="var(--good)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">磷酸化 CTD Ser</text><text x="174" y="42" fill="var(--ink)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">→ 啟動 Elongation</text><line x1="43" y1="56" x2="43.0" y2="83.0" stroke="var(--accent)" stroke-width="1.5"/><polygon points="43,86 40.4,80.6 45.6,80.6" fill="var(--accent)"/><rect x="10" y="88" width="106" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="63" y="106" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">遇 DNA 損傷停滯</text><text x="63" y="122" fill="var(--ink)" font-size="8.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">招募 NER 修復</text><rect x="126" y="72" width="106" height="60" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="179" y="90" fill="var(--ink)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">60–70 nt 後</text><text x="179" y="106" fill="var(--muted)" font-size="8.4" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">釋放 IIE、IIH</text><text x="179" y="122" fill="var(--good)" font-size="8.4" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TFIIF 留任伴隨</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
     <div class="st-hd"><b>真核轉錄國考必記雙題</b><span class="hit">國考</span><i>p.40</i></div>
     <ol class="ppt-enum">
       <li><span class="en-n">1</span><div class="en-body">同時參與「<b>RNA 轉錄</b>」與「<b>DNA 修復（NER）</b>」的真核蛋白複合體 ＝ <b>TFIIH</b></div></li><li><span class="en-n">2</span><div class="en-body">Pol II 的 <b>CTD 被磷酸化</b>時，正式切換開始進行 <b>Elongation（延長）</b></div></li>
     </ol>
     
   </div></li></ul>
-      </div>
-      <div class="ppt-col-fig">
-        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="TFIIH 磷酸化 CTD 啟動延長並偶聯 NER 修復" preserveAspectRatio="xMidYMid meet"><rect x="10" y="18" width="66" height="36" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.5"/><text x="43" y="35" fill="var(--bad)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TFIIH</text><text x="43" y="48" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">+ CDK9</text><line x1="78" y1="30" x2="111.0" y2="30.0" stroke="var(--good)" stroke-width="1.5"/><polygon points="114,30 108.6,32.6 108.6,27.4" fill="var(--good)"/><rect x="116" y="14" width="116" height="34" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="174" y="29" fill="var(--good)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">磷酸化 CTD Ser</text><text x="174" y="42" fill="var(--ink)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">→ 啟動 Elongation</text><line x1="43" y1="56" x2="43.0" y2="83.0" stroke="var(--accent)" stroke-width="1.5"/><polygon points="43,86 40.4,80.6 45.6,80.6" fill="var(--accent)"/><rect x="10" y="88" width="106" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="63" y="106" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">遇 DNA 損傷停滯</text><text x="63" y="122" fill="var(--ink)" font-size="8.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">招募 NER 修復</text><rect x="126" y="72" width="106" height="60" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="179" y="90" fill="var(--ink)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">60–70 nt 後</text><text x="179" y="106" fill="var(--muted)" font-size="8.4" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">釋放 IIE、IIH</text><text x="179" y="122" fill="var(--good)" font-size="8.4" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TFIIF 留任伴隨</text></svg></div>
       </div>
     </div>
     
@@ -1676,6 +1694,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="120" y="121" fill="var(--ink)" font-size="9">只抑細菌・卡在 2–3 nt</text>
   <text x="130" y="148" fill="var(--muted)" font-size="8.6" text-anchor="middle">阻斷 promoter clearance；β 次單元突變會產生抗藥性</text>
 </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl" id="det-26-2-drugs"><table>
@@ -1731,6 +1750,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <rect x="8" y="132" width="244" height="23" rx="5" fill="var(--bg)" fill-opacity=".65" stroke="var(--line)" stroke-width=".9"/>
   <text x="130" y="147" fill="var(--muted)" font-size="8.8" text-anchor="middle">48 小時猛爆性肝衰竭・毒鵝膏致死量僅約一粒米</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1806,7 +1826,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </svg>
   </div>
 
-  <div class="fork-pills" id="p263-pills" role="tablist" aria-label="真核 mRNA 加工模組選單">
+  <div class="fork-pills n-4" id="p263-pills" role="tablist" aria-label="真核 mRNA 加工模組選單">
     <button type="button" class="fork-pill on" data-p263="1" role="tab" aria-selected="true">
       <span class="fp-n" style="border-color:#62c39a;color:#62c39a">1</span>
       <span class="fp-name">5′ Cap</span>
@@ -1845,6 +1865,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="磷酸化 CTD 協調 5′ Cap、剪接與 3′ Poly(A) 共轉錄進行" preserveAspectRatio="xMidYMid meet"><rect x="16" y="12" width="208" height="28" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/><text x="120" y="30" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">磷酸化 Pol II CTD（總指揮台）</text><line x1="46" y1="42" x2="46.0" y2="63.0" stroke="var(--good)" stroke-width="1.4"/><polygon points="46,66 43.4,60.6 48.6,60.6" fill="var(--good)"/><rect x="12" y="68" width="68" height="44" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="46" y="86" fill="var(--good)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′ Cap</text><text x="46" y="102" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">前 20–30 nt</text><line x1="120" y1="42" x2="120.0" y2="63.0" stroke="var(--bad)" stroke-width="1.4"/><polygon points="120,66 117.4,60.6 122.6,60.6" fill="var(--bad)"/><rect x="86" y="68" width="68" height="44" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="120" y="86" fill="var(--bad)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Splicing</text><text x="120" y="102" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">剪除 intron</text><line x1="194" y1="42" x2="194.0" y2="63.0" stroke="var(--accent)" stroke-width="1.4"/><polygon points="194,66 191.4,60.6 196.6,60.6" fill="var(--accent)"/><rect x="160" y="68" width="68" height="44" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="194" y="86" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Poly(A)</text><text x="194" y="102" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">AAUAAA+PAP</text><text x="120" y="136" fill="var(--ink)" font-size="8.6" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">三件事同步協調，不必等 Poly(A) 完成才剪接</text></svg></div>
+        
       </div>
     </div>
     
@@ -1874,12 +1895,6 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <li><span class="en-n">1</span><div class="en-body"><b>Phosphohydrolase</b>：水解掉 5′ 端最外側 1 個 Pi</div></li><li><span class="en-n">2</span><div class="en-body"><b>Guanylyl transferase</b>：把 GTP 反接到 β-磷酸上（形成 <b>5′,5′-三磷酸鍵</b>）</div></li><li><span class="en-n">3</span><div class="en-body"><b>Guanine-7-methyltransferase</b>：在鳥嘌呤 N-7 加上甲基</div></li><li><span class="en-n">4</span><div class="en-body"><b>2′-O-methyltransferase</b>：將第 1、第 2 個核苷酸核糖 2′-OH 甲基化</div></li>
     </ol>
     
-  </div></li><li class="is-struct"><div class="st-block">
-    <div class="st-hd"><b>5′ Cap 四大核心功能</b><i>下 p.7</i></div>
-    <ol class="ppt-enum">
-      <li><span class="en-n">1</span><div class="en-body">保護 mRNA 免於 <b>5′-exonuclease</b> 降解</div></li><li><span class="en-n">2</span><div class="en-body">被專一性 <b>cap-binding complex（CBC）</b>辨識</div></li><li><span class="en-n">3</span><div class="en-body">提升轉譯效率，協助 mRNA 結合核糖體</div></li><li><span class="en-n">4</span><div class="en-body">促進成熟 mRNA 輸出細胞核</div></li>
-    </ol>
-    
   </div></li></ul>
       </div>
       <div class="ppt-col-fig">
@@ -1899,6 +1914,13 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <rect x="14" y="158" width="292" height="34" rx="8" fill="#2d1917" stroke="#f09a8a" stroke-width="1.6"/>
     <text x="160" y="179" text-anchor="middle" fill="#f09a8a" font-size="11" font-weight="800">國考必殺：真核 mRNA「兩端」都有自由 3′-OH！</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct"><div class="st-block">
+    <div class="st-hd"><b>5′ Cap 四大核心功能</b><i>下 p.7</i></div>
+    <ol class="ppt-enum">
+      <li><span class="en-n">1</span><div class="en-body">保護 mRNA 免於 <b>5′-exonuclease</b> 降解</div></li><li><span class="en-n">2</span><div class="en-body">被專一性 <b>cap-binding complex（CBC）</b>辨識</div></li><li><span class="en-n">3</span><div class="en-body">提升轉譯效率，協助 mRNA 結合核糖體</div></li><li><span class="en-n">4</span><div class="en-body">促進成熟 mRNA 輸出細胞核</div></li>
+    </ol>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -1926,6 +1948,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="真核 Intron 與 Exon 構造；E. coli 無法移除 intron" preserveAspectRatio="xMidYMid meet"><rect x="10" y="22" width="36" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="28.0" y="38" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">E1</text><rect x="46" y="22" width="66" height="24" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="79.0" y="38" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Intron</text><rect x="112" y="22" width="34" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="129.0" y="38" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">E2</text><rect x="146" y="22" width="52" height="24" rx="4" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="172.0" y="38" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Intron</text><rect x="198" y="22" width="32" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="214.0" y="38" fill="var(--accent)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">E3</text><text x="12" y="66" fill="var(--ink)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">人類：>20萬 introns / ~2萬基因（均 8 個）</text><text x="12" y="84" fill="var(--muted)" font-size="8.4" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Exon 100–200 bp；Intron 均 ~1,800 bp</text><rect x="10" y="96" width="104" height="40" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="62" y="113" fill="var(--good)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Histone 例外</text><text x="62" y="127" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">脊椎動物無 intron</text><rect x="122" y="96" width="108" height="40" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="176" y="113" fill="var(--bad)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">E. coli 無法剪接</text><text x="176" y="127" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">塞真核基因難表現</text></svg></div>
+        
       </div>
     </div>
     
@@ -1982,6 +2005,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="136" y="122" fill="var(--good)" font-size="9.8" font-weight="700">內部 A 的 2′-OH 攻擊</text>
   <text x="136" y="137" fill="var(--muted)" font-size="8.6">形成套繩 lariat（同剪接體）</text>
 </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl" id="det-26-3-intron"><table>
@@ -2040,6 +2064,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <rect x="12" y="158" width="296" height="34" rx="8" fill="#121d23" stroke="#2c4350" stroke-width="1.3"/>
     <text x="160" y="179" text-anchor="middle" fill="#e6f1f6" font-size="10.5" font-weight="700">NTC 複合體協助穩定；整體屬大型核酶（RNP）</text>
   </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2077,6 +2102,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Minor Spliceosome 處理 ~1% AU–AC 稀有 intron" preserveAspectRatio="xMidYMid meet"><text x="12" y="20" fill="var(--ink)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Major (99%) vs Minor (~1%)</text><rect x="10" y="30" width="220" height="44" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="20" y="48" fill="var(--accent)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Major：GU — AG</text><text x="20" y="64" fill="var(--muted)" font-size="8.8" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">U1 · U2 · U4 · U6 (+ U5)</text><line x1="120" y1="76" x2="120.0" y2="87.0" stroke="var(--bad)" stroke-width="1.4"/><polygon points="120,90 117.4,84.6 122.6,84.6" fill="var(--bad)"/><rect x="10" y="92" width="220" height="48" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.4"/><text x="20" y="110" fill="var(--bad)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Minor：5′-AU — AC-3′</text><text x="20" y="128" fill="var(--ink)" font-size="8.5" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">U11 · U12 · U4atac · U6atac (+ U5)</text></svg></div>
+        
       </div>
     </div>
     
@@ -2106,10 +2132,11 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <div class="sq-node"><span class="sq-n">1</span><span>Pol II 轉錄超過加尾位點</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>掛在 CTD 的內切酶辨識上游 10–30 nt 的 <b>5′-AAUAAA-3′</b>（突變為 AAGAAA 則無法加尾）與下游 G/U 區</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>於切位切開產生游離 3′-OH</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Poly(A) polymerase（PAP）</b>不需 DNA 模板直接加上 <b>80–250 個 A</b></span></div>
     </div>
     
-  </div></li><li class="mem"><b>Poly(A) Tail 功能與原核相反！</b>：在真核核內加長，出核至胞質後逐漸縮短（酵母約 30 A、動物約 50–100 A），結合特定蛋白以協調轉譯並<b>保護 mRNA 穩定性</b>（非磷酸化穩定！）；<b>Histone mRNA 沒有 3′ poly(A)</b>。<b>相反地，細菌 mRNA 加上 poly(A) 反而會促進降解（mRNA decay）！</b> <span class="hit">國考</span> <i>下 p.23–24</i></li></ul>
+  </div></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="3′ Poly(A) Tail 訊號 AAUAAA、PAP 免模板與原核差異" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="38" x2="232" y2="38" stroke="var(--muted)" stroke-width="2.2"/><rect x="18" y="26" width="66" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="51" y="42" fill="var(--accent)" font-size="9" text-anchor="middle" font-weight="600" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">AAUAAA</text><text x="51" y="62" fill="var(--muted)" font-size="7.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">上游 10–30 nt</text><line x1="114" y1="14" x2="114.0" y2="29.0" stroke="var(--bad)" stroke-width="1.5"/><polygon points="114,32 111.4,26.6 116.6,26.6" fill="var(--bad)"/><text x="114" y="11" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">內切</text><rect x="148" y="26" width="72" height="24" rx="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><text x="184" y="42" fill="var(--muted)" font-size="8.6" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">G/U-rich</text><text x="184" y="62" fill="var(--muted)" font-size="7.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">下游 20–40 nt</text><rect x="10" y="76" width="220" height="32" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="120" y="90" fill="var(--good)" font-size="9.2" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">PAP 不需模板加 80–250 A</text><text x="120" y="103" fill="var(--ink)" font-size="8.2" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">不是抄 DNA poly(T)！（國考）</text><text x="12" y="128" fill="var(--accent)" font-size="8.4" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">真核：穩定＋促轉譯（胞質縮短）</text><text x="12" y="143" fill="var(--bad)" font-size="8.4" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">細菌：poly(A) 反而促進 mRNA 降解！</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem"><b>Poly(A) Tail 功能與原核相反！</b>：在真核核內加長，出核至胞質後逐漸縮短（酵母約 30 A、動物約 50–100 A），結合特定蛋白以協調轉譯並<b>保護 mRNA 穩定性</b>（非磷酸化穩定！）；<b>Histone mRNA 沒有 3′ poly(A)</b>。<b>相反地，細菌 mRNA 加上 poly(A) 反而會促進降解（mRNA decay）！</b> <span class="hit">國考</span> <i>下 p.23–24</i></li></ul>
       </div>
     </div>
     
@@ -2133,7 +2160,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>Differential RNA Processing（差異性加工）</b>：透過 <b>Alternative splicing</b>（選擇保留不同 exon）與 <b>Poly(A) site choice</b>（多重加尾位點），讓單一基因產生多種蛋白。經典例：大鼠 <b>Calcitonin 基因</b>在<b>甲狀腺</b>保留 <b>Exon 1–2–3–4 + poly(A) → Calcitonin</b>；在<b>腦部</b>保留 <b>Exon 1–2–3–5–6 + poly(A) → CGRP</b>（calcitonin-gene-related peptide） <i>下 p.26–27</i></li><li><b>臨床應用：脊髓性肌肉萎縮症（SMA）</b>：台灣帶因率 2–4%（第二高體染色體隱性遺傳病，僅次海洋性貧血），嬰幼兒致死率最高罕病。病因是 <b><i>SMN1</i> 基因突變</b>，而備用基因 <b><i>SMN2</i></b> 因單鹼基差異吸引 <b>hnRNP</b> 導致約 90% 轉錄本<b>跳過 Exon 7（SMNΔ7，蛋白不穩定）</b> <i>下 p.28–30</i></li></ul>
+        <ul class="ppt-pts"><li><b>Differential RNA Processing（差異性加工）</b>：透過 <b>Alternative splicing</b>（選擇保留不同 exon）與 <b>Poly(A) site choice</b>（多重加尾位點），讓單一基因產生多種蛋白。經典例：大鼠 <b>Calcitonin 基因</b>在<b>甲狀腺</b>保留 <b>Exon 1–2–3–4 + poly(A) → Calcitonin</b>；在<b>腦部</b>保留 <b>Exon 1–2–3–5–6 + poly(A) → CGRP</b>（calcitonin-gene-related peptide） <i>下 p.26–27</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 204" role="img" aria-label="Calcitonin/CGRP 差異剪接與 SMA 三種核准療法">
@@ -2148,6 +2175,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <text x="24" y="148" fill="#e6f1f6" font-size="10.5">• <tspan fill="#62c39a" font-weight="700">Spinraza</tspan>：鞘內 ASO 擋 hnRNP 救回 Exon 7</text>
     <text x="24" y="170" fill="#e6f1f6" font-size="10.5">• <tspan fill="#e9c46a" font-weight="700">Evrysdi</tspan>：口服小分子促進 SMN2 保留 Exon 7</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li><b>臨床應用：脊髓性肌肉萎縮症（SMA）</b>：台灣帶因率 2–4%（第二高體染色體隱性遺傳病，僅次海洋性貧血），嬰幼兒致死率最高罕病。病因是 <b><i>SMN1</i> 基因突變</b>，而備用基因 <b><i>SMN2</i></b> 因單鹼基差異吸引 <b>hnRNP</b> 導致約 90% 轉錄本<b>跳過 Exon 7（SMNΔ7，蛋白不穩定）</b> <i>下 p.28–30</i></li></ul>
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2184,7 +2212,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <div class="ov-mod-sub">點選下方任一條管線，快速對照酵素名字、修飾數字與原核／真核差異</div>
     </div>
   </div>
-  <div class="fork-pills" id="p264-pills" role="tablist">
+  <div class="fork-pills n-4" id="p264-pills" role="tablist">
     <button type="button" class="fork-pill on" data-p264="0" role="tab" aria-selected="true"><span class="fp-n">1</span><span class="fp-name">rRNA &amp; snoRNP</span></button>
     <button type="button" class="fork-pill" data-p264="1" role="tab" aria-selected="false"><span class="fp-n">2</span><span class="fp-name">tRNA (81 種修飾)</span></button>
     <button type="button" class="fork-pill" data-p264="2" role="tab" aria-selected="false"><span class="fp-n">3</span><span class="fp-name">miRNA → RISC</span></button>
@@ -2213,6 +2241,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="tRNA 修飾最多（81 種）與 mRNA 疫苗假尿苷原理" preserveAspectRatio="xMidYMid meet"><text x="10" y="18" fill="var(--ink)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">修飾核苷酸種類（國考）</text><text x="10" y="40" fill="var(--good)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">tRNA</text><rect x="50" y="27" width="142" height="18" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="198" y="40" fill="var(--good)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">81 種</text><text x="10" y="64" fill="var(--accent)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">rRNA</text><rect x="50" y="51" width="54" height="18" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="110" y="64" fill="var(--accent)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">30 種</text><line x1="8" y1="80" x2="232" y2="80" stroke="var(--line)" stroke-width="1"/><text x="10" y="96" fill="var(--accent)" font-size="8.8" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">mRNA 疫苗（諾貝爾獎關鍵）</text><rect x="10" y="104" width="96" height="36" rx="5" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/><text x="58" y="119" fill="var(--bad)" font-size="8.4" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">未修飾 Uridine</text><text x="58" y="133" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">觸發發炎反應</text><line x1="108" y1="122" x2="123.0" y2="122.0" stroke="var(--good)" stroke-width="1.5"/><polygon points="126,122 120.6,124.6 120.6,119.4" fill="var(--good)"/><rect x="128" y="104" width="102" height="36" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="179" y="119" fill="var(--good)" font-size="8.6" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">假尿苷 (Ψ)</text><text x="179" y="133" fill="var(--ink)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">不發炎 · 產量高</text></svg></div>
+        
       </div>
     </div>
     
@@ -2240,6 +2269,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="E. coli 30S Pre-rRNA 切割與三種修飾" preserveAspectRatio="xMidYMid meet"><text x="10" y="18" fill="var(--accent)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">30S Pre-rRNA（~6,500 nt）</text><rect x="10" y="30" width="56" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="38.0" y="46" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">16S</text><rect x="72" y="30" width="30" height="24" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="87.0" y="46" fill="var(--good)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">tRNA</text><rect x="108" y="30" width="76" height="24" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="146.0" y="46" fill="var(--accent)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">23S</text><rect x="190" y="30" width="40" height="24" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.3"/><text x="210.0" y="46" fill="var(--muted)" font-size="8.8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5S</text><line x1="69" y1="76" x2="69.0" y2="59.0" stroke="var(--bad)" stroke-width="1.3"/><polygon points="69,56 71.6,61.4 66.4,61.4" fill="var(--bad)"/><text x="69" y="88" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">III</text><line x1="105" y1="76" x2="105.0" y2="59.0" stroke="var(--bad)" stroke-width="1.3"/><polygon points="105,56 107.6,61.4 102.4,61.4" fill="var(--bad)"/><text x="105" y="88" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">P</text><line x1="187" y1="76" x2="187.0" y2="59.0" stroke="var(--bad)" stroke-width="1.3"/><polygon points="187,56 189.6,61.4 184.4,61.4" fill="var(--bad)"/><text x="187" y="88" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">E</text><text x="10" y="112" fill="var(--ink)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">切割：RNase III · RNase P(核酶) · RNase E</text><text x="10" y="132" fill="var(--muted)" font-size="8.4" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">修飾：甲基化(SAM) · 假尿苷(ΨU) · diHU</text></svg></div>
+        
       </div>
     </div>
     
@@ -2273,6 +2303,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="真核 snoRNP：Box H/ACA 做 Ψ、Box C/D 做 2′-O-Me" preserveAspectRatio="xMidYMid meet"><rect x="10" y="14" width="220" height="30" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="120" y="28" fill="var(--ink)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">snoRNA（60–300 nt）+ 4–5 蛋白</text><text x="120" y="40" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">10–21 nt 互補序列精準定位 rRNA 修飾點</text><line x1="64" y1="46" x2="64.0" y2="63.0" stroke="var(--accent)" stroke-width="1.4"/><polygon points="64,66 61.4,60.6 66.6,60.6" fill="var(--accent)"/><line x1="176" y1="46" x2="176.0" y2="63.0" stroke="var(--good)" stroke-width="1.4"/><polygon points="176,66 173.4,60.6 178.6,60.6" fill="var(--good)"/><rect x="10" y="68" width="106" height="68" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="63" y="88" fill="var(--accent)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Box H/ACA</text><text x="63" y="108" fill="var(--ink)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">假尿苷 (Ψ)</text><text x="63" y="124" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Pseudouridine</text><rect x="124" y="68" width="106" height="68" rx="7" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="177" y="88" fill="var(--good)" font-size="10" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Box C/D</text><text x="177" y="108" fill="var(--ink)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2′-O-甲基化</text><text x="177" y="124" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">耗 adoMet (SAM)</text></svg></div>
+        
       </div>
     </div>
     
@@ -2342,6 +2373,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="125" y="131" fill="var(--ink)" font-size="8.4">tRNA nucleotidyltransferase</text>
   <text x="125" y="145" fill="var(--muted)" font-size="8.4">不需核酸模板・靠結合位辨識</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -2390,6 +2422,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <text x="160" y="168" text-anchor="middle" fill="#f09a8a" font-size="11" font-weight="800">互補程度決定命運</text>
     <text x="160" y="184" text-anchor="middle" fill="#e6f1f6" font-size="10.5">幾近完全互補 → 切割 mRNA ｜ 部分互補 → 阻斷轉譯</text>
   </svg></div>
+        
       </div>
     </div>
     
@@ -2429,6 +2462,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <text x="24" y="163" fill="#e6f1f6" font-size="10">• 穿入桶內由 3′→5′ 外切酶與內切酶徹底分解</text>
     <text x="24" y="180" fill="#9db2bf" font-size="9.5">（5′ Cap ＋ 3′ Poly(A) 為真核 mRNA 雙保護屏障）</text>
   </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2501,7 +2535,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <text x="450" y="140" text-anchor="middle" fill="#cfdbe2" font-size="12.5" font-weight="600">國考高頻：LTR 重複出現於嵌入病毒 DNA 兩端；pol 編碼蛋白酶 / 整合酶 / 反轉錄酶；RSV 額外攜帶 src 致癌基因</text>
     </svg>
   </div>
-  <div class="fork-pills" id="p265-pills" role="tablist">
+  <div class="fork-pills n-3" id="p265-pills" role="tablist">
     <button type="button" class="fork-pill on" data-p265="0" role="tab" aria-selected="true"><span class="fp-n">1</span><span class="fp-name">RT 三活性 &amp; 抗 HIV 藥</span></button>
     <button type="button" class="fork-pill" data-p265="1" role="tab" aria-selected="false"><span class="fp-n">2</span><span class="fp-name">端粒酶 &amp; T loop</span></button>
     <button type="button" class="fork-pill" data-p265="2" role="tab" aria-selected="false"><span class="fp-n">3</span><span class="fp-name">RNA 世界 &amp; SELEX</span></button>
@@ -2531,10 +2565,11 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       <li><span class="en-n">1</span><div class="en-body"><b>RNA-dependent DNA synthesis</b>：以病毒 RNA 為模板合成互補 DNA</div></li><li><span class="en-n">2</span><div class="en-body"><b>RNase H 活性</b>：降解 RNA–DNA hybrid 中的原始 RNA 模板</div></li><li><span class="en-n">3</span><div class="en-body"><b>DNA-dependent DNA synthesis</b>：合成第二股 DNA 形成雙股病毒 dsDNA</div></li>
     </ol>
     <div class="st-note">Howard Temin 與 David Baltimore 發現反轉錄酶，擴充中心法則（RNA → DNA）。</div>
-  </div></li><li class="mem"><b>RT 的引子與高突變率</b>：合成方向 <b>5′→3′</b>，需以<b>前一次感染宿主細胞的 tRNA</b> 配對病毒 RNA 作引子；<b>缺乏 3′→5′ 校對活性</b>，錯誤率高達 <b>~1/20,000</b> → 病毒快速演化並產生新株 <i>下 p.42</i></li></ul>
+  </div></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="反轉錄酶（RT）三種活性與無校對高錯誤率" preserveAspectRatio="xMidYMid meet"><rect x="12" y="16" width="54" height="24" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="39" y="32" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DNA</text><rect x="12" y="72" width="54" height="24" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="39" y="88" fill="var(--good)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RNA</text><line x1="30" y1="42" x2="30.0" y2="67.0" stroke="var(--muted)" stroke-width="1.4"/><polygon points="30,70 27.4,64.6 32.6,64.6" fill="var(--muted)"/><line x1="48" y1="70" x2="48.0" y2="45.0" stroke="var(--bad)" stroke-width="1.8"/><polygon points="48,42 50.6,47.4 45.4,47.4" fill="var(--bad)"/><text x="62" y="59" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RT</text><rect x="92" y="14" width="140" height="84" rx="6" fill="var(--surface)" stroke="var(--bad)" stroke-width="1.2"/><text x="102" y="32" fill="var(--bad)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RT 三活性（5′→3′）</text><text x="102" y="50" fill="var(--ink)" font-size="8.6" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">① RNA→DNA</text><text x="102" y="66" fill="var(--ink)" font-size="8.6" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">② 降解 RNA 模板</text><text x="102" y="82" fill="var(--ink)" font-size="8.6" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">③ DNA→DNA</text><text x="10" y="120" fill="var(--ink)" font-size="8.6" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">引子：前宿主 tRNA（無 3′→5′ 校對）</text><text x="10" y="138" fill="var(--bad)" font-size="8.6" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">錯率 ~1/20,000 → 病毒快速演化</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem"><b>RT 的引子與高突變率</b>：合成方向 <b>5′→3′</b>，需以<b>前一次感染宿主細胞的 tRNA</b> 配對病毒 RNA 作引子；<b>缺乏 3′→5′ 校對活性</b>，錯誤率高達 <b>~1/20,000</b> → 病毒快速演化並產生新株 <i>下 p.42</i></li></ul>
       </div>
     </div>
     
@@ -2597,6 +2632,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
   <text x="18" y="127" fill="var(--good)" font-size="9.2" font-weight="700">pol 三酵素：蛋白酶 / 整合酶 / 反轉錄酶 (RT)</text>
   <text x="18" y="144" fill="var(--muted)" font-size="8.6">Integrase 交錯切宿主 DNA → 兩端留 9 bp 重複</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -2624,6 +2660,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Rous sarcoma virus (src) 與 HIV 高突變特性" preserveAspectRatio="xMidYMid meet"><rect x="8" y="14" width="224" height="54" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><text x="18" y="32" fill="var(--accent)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Rous sarcoma virus（腫瘤病毒）</text><text x="18" y="48" fill="var(--ink)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">帶 src 致癌基因（tyrosine kinase）</text><text x="18" y="62" fill="var(--muted)" font-size="8.2" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">過度表現 → 細胞失控增殖致癌</text><rect x="8" y="80" width="224" height="58" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><text x="18" y="98" fill="var(--bad)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">HIV（9.7 kb · 殺死 T 淋巴球）</text><text x="18" y="114" fill="var(--ink)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">選擇性剪接產多種蛋白</text><text x="18" y="130" fill="var(--bad)" font-size="8.4" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">RT 錯率再高 10 倍 → 疫苗難開發</text></svg></div>
+        
       </div>
     </div>
     
@@ -2663,6 +2700,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <text x="24" y="165" fill="#e6f1f6" font-size="10.2">• PI（Indinavir 等）：–OH 模擬過渡態、benzyl 定位</text>
     <text x="24" y="182" fill="#9db2bf" font-size="9.8">• 臨床合併 RT 抑制劑＋PI，對抗 HIV 高速突變</text>
   </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2696,6 +2734,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Telomerase 自帶 ~150 nt RNA 模板延伸染色體 3′ 端" preserveAspectRatio="xMidYMid meet"><line x1="10" y1="36" x2="156" y2="36" stroke="var(--accent)" stroke-width="2.6"/><line x1="10" y1="54" x2="108" y2="54" stroke="var(--muted)" stroke-width="2.4"/><text x="10" y="28" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′</text><text x="158" y="39" fill="var(--accent)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′ 突出端 (TxGy)</text><text x="112" y="57" fill="var(--bad)" font-size="8.2" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′ 逐代縮短</text><rect x="102" y="66" width="126" height="32" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.5"/><text x="165" y="80" fill="var(--good)" font-size="9" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Telomerase (RNP)</text><text x="165" y="93" fill="var(--ink)" font-size="7.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">~150 nt RNA (1.5× CyAx)</text><line x1="156" y1="66" x2="156.0" y2="45.0" stroke="var(--good)" stroke-width="1.5"/><polygon points="156,42 158.6,47.4 153.4,47.4" fill="var(--good)"/><text x="10" y="120" fill="var(--ink)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">特化反轉錄酶：延伸 3′ 端後 Pol 補齊</text><text x="10" y="138" fill="var(--bad)" font-size="8.6" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">國考：癌細胞活性高 → 無法正常老化</text></svg></div>
+        
       </div>
     </div>
     
@@ -2723,6 +2762,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="哺乳類端粒 3′ 端回折入侵形成 T loop 與 TRF1/2" preserveAspectRatio="xMidYMid meet"><path d="M 10 66 L 78 66 C 98 22 162 22 162 66 C 162 110 98 110 78 66" fill="none" stroke="var(--accent)" stroke-width="2.4"/><path d="M 10 72 L 74 72" fill="none" stroke="var(--muted)" stroke-width="2.2"/><circle cx="118" cy="34" r="8" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><text x="118" y="37" fill="var(--good)" font-size="8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">1</text><circle cx="80" cy="66" r="9" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.5"/><text x="80" y="69" fill="var(--bad)" font-size="8.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">2</text><line x1="156" y1="52" x2="171" y2="50" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="156" cy="52" r="2.2" fill="var(--accent)"/><text x="174" y="34" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">T loop</text><text x="174" y="46" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′ 入侵雙股</text><line x1="88" y1="68" x2="171" y2="72.8" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="88" cy="68" r="2.2" fill="var(--bad)"/><text x="174" y="84" fill="var(--bad)" font-size="9.2" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">TRF2 關鍵</text><text x="174" y="96" fill="var(--muted)" font-size="7.699999999999999" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">+ TRF1 護尾</text><text x="10" y="128" fill="var(--ink)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">隱藏末端 → 不被核酸酶或 DSB 修復誤切</text></svg></div>
+        
       </div>
     </div>
     
@@ -2746,13 +2786,7 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>RNA 世界假說（RNA World Hypothesis）</b>：1960 年代由 <b>Carl Woese、Francis Crick、Leslie Orgel</b> 提出；RNA 同時具備資訊儲存與催化功能，解開早期演化「先有資訊還是先有酵素」的雞生蛋難題 <i>下 p.55</i></li><li><b>前生物化學與自我複製核酶</b>：模擬早地大氣（<b>CH₄、NH₃、H₂O、H₂</b>）放電產生 <b>HCN</b> 與胺基酸；高濃度氰化銨可合成大量 <b>Adenine</b>（呼應 adenosine 為眾多現代輔酶核心）。2009 年 <b>Gerald Joyce</b> 設計雙核酶系統：<b>Ribozyme E</b> 組裝 A′+B′ 成 <b>E′</b>，<b>E′</b> 再組裝 A+B 成 <b>E</b>，不靠蛋白達成指數自我複製 <i>下 p.56–57</i></li><li><b>Ribozyme 與蛋白酵素的共通性</b>：大小從 <b>&gt;400 nt</b>（四膜蟲 26S rRNA Group I intron）到 <b>41 nt</b>（hammerhead ribozyme）；同樣仰賴精密 <b>3D 摺疊</b>，高於 T<sub>m</sub> 加熱、變性劑、干擾配對的互補序列或關鍵核苷酸突變都會使其失活 <i>下 p.58</i></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>SELEX 篩選高親和力 Aptamer（適體）循環</b><i>下 p.59</i></div>
-    <div class="ppt-seq">
-      <div class="sq-node"><span class="sq-n">1</span><span>從 <b>10¹⁵ 種</b>隨機 ~25 nt RNA 池出發</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>通過固定目標分子（如 ATP）的親和管柱，沖洗掉未結合序列</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>以高鹽緩衝液洗提出專一結合目標的 RNA</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>經 <b>反轉錄（RT）＋ 擴增 ＋ 再轉錄</b> 產生富集 RNA 池，重複數輪演化出高親和力 Aptamer</span></div>
-    </div>
-    
-  </div></li></ul>
+        <ul class="ppt-pts"><li><b>RNA 世界假說（RNA World Hypothesis）</b>：1960 年代由 <b>Carl Woese、Francis Crick、Leslie Orgel</b> 提出；RNA 同時具備資訊儲存與催化功能，解開早期演化「先有資訊還是先有酵素」的雞生蛋難題 <i>下 p.55</i></li><li><b>前生物化學與自我複製核酶</b>：模擬早地大氣（<b>CH₄、NH₃、H₂O、H₂</b>）放電產生 <b>HCN</b> 與胺基酸；高濃度氰化銨可合成大量 <b>Adenine</b>（呼應 adenosine 為眾多現代輔酶核心）。2009 年 <b>Gerald Joyce</b> 設計雙核酶系統：<b>Ribozyme E</b> 組裝 A′+B′ 成 <b>E′</b>，<b>E′</b> 再組裝 A+B 成 <b>E</b>，不靠蛋白達成指數自我複製 <i>下 p.56–57</i></li><li><b>Ribozyme 與蛋白酵素的共通性</b>：大小從 <b>&gt;400 nt</b>（四膜蟲 26S rRNA Group I intron）到 <b>41 nt</b>（hammerhead ribozyme）；同樣仰賴精密 <b>3D 摺疊</b>，高於 T<sub>m</sub> 加熱、變性劑、干擾配對的互補序列或關鍵核苷酸突變都會使其失活 <i>下 p.58</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 204" role="img" aria-label="RNA 世界假說、Joyce 交叉複製核酶與 SELEX 適體篩選">
@@ -2769,6 +2803,13 @@ Ch26 的五個小節，就是把「RNA 的一生」拆成五道必須依序解�
     <text x="160" y="166" text-anchor="middle" fill="#e9c46a" font-size="10.5" font-weight="800">核酶與蛋白酵素共通性</text>
     <text x="160" y="182" text-anchor="middle" fill="#cfdbe2" font-size="10">仰賴精密 3D 摺疊；高於 Tm、變性劑或關鍵突變皆失活</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>SELEX 篩選高親和力 Aptamer（適體）循環</b><i>下 p.59</i></div>
+    <div class="ppt-seq">
+      <div class="sq-node"><span class="sq-n">1</span><span>從 <b>10¹⁵ 種</b>隨機 ~25 nt RNA 池出發</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>通過固定目標分子（如 ATP）的親和管柱，沖洗掉未結合序列</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>以高鹽緩衝液洗提出專一結合目標的 RNA</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>經 <b>反轉錄（RT）＋ 擴增 ＋ 再轉錄</b> 產生富集 RNA 池，重複數輪演化出高親和力 Aptamer</span></div>
+    </div>
+    
+  </div></li></ul>
       </div>
     </div>
     

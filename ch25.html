@@ -182,8 +182,8 @@ html,body{overflow-x:clip;max-width:100%}
 .vmap-snum{font-family:var(--font-mono);font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent);color:var(--surface)}
 .vmap-shd b{font-size:.96rem}
 .vmap-go{margin-left:auto;font-size:.8rem;color:var(--accent);font-weight:600}
-.vmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.vmap-node{font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+.vmap-grid{display:flex;flex-wrap:wrap;gap:8px}
+.vmap-node{flex:1 1 250px;font:inherit;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
   background:var(--bg);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,background .15s}
 .vmap-node.is-core{border-left:3.5px solid var(--bad)}
 .vmap-node:hover{border-color:var(--accent);background:var(--accent-soft)}
@@ -218,7 +218,8 @@ html,body{overflow-x:clip;max-width:100%}
 .ppt-ov-foot{margin-top:14px;font-size:.88rem;color:var(--muted);text-align:center}
 
 /* 投影片核心雙欄（簡潔左色條・無冗餘雙層框） */
-.ppt-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.98fr);gap:18px 24px;align-items:start}
+.ppt-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:16px 22px;align-items:start}
+.ppt-col-fig{display:flex;flex-direction:column;gap:12px;min-width:0}
 .ppt-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .ppt-pts > li{margin:0;padding:10px 14px;border-radius:0 10px 10px 0;background:var(--bg);border:0;border-left:3.5px solid var(--accent);
   font-size:.98rem;line-height:1.74;color:var(--ink)}
@@ -329,10 +330,13 @@ html,body{overflow-x:clip;max-width:100%}
 .fork-svg.has-focus .fk-node:not(.active){opacity:.48}
 .fork-svg .fk-node:hover{opacity:1!important}
 .fork-svg .fk-node.active .fk-halo{filter:url(#fk-glow);stroke-width:3.6}
-.fork-pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px}
-.fork-pill{font:inherit;font-size:.84rem;font-weight:600;min-height:42px;padding:6px 10px;border-radius:10px;
+.fork-pills{display:flex;flex-wrap:wrap;gap:8px}
+.fork-pill{flex:1 1 calc(25% - 8px);min-width:130px;font:inherit;font-size:.84rem;font-weight:600;min-height:44px;padding:7px 11px;border-radius:10px;
   border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;
   display:flex;align-items:center;gap:7px;text-align:left;transition:border-color .15s,background .15s}
+.fork-pills.n-3 .fork-pill,.fork-pills.n-6 .fork-pill{flex:1 1 calc(33.333% - 8px)}
+.fork-pills.n-4 .fork-pill,.fork-pills.n-7 .fork-pill{flex:1 1 calc(25% - 8px)}
+.fork-pills.n-5 .fork-pill{flex:1 1 calc(20% - 8px);min-width:110px}
 .fork-pill:hover,.fork-pill.on{border-color:var(--accent);background:var(--accent-soft)}
 .fp-n{flex:0 0 auto;width:22px;height:22px;border-radius:999px;border:2px solid var(--accent);
   font-family:var(--font-mono);font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
@@ -364,8 +368,8 @@ html,body{overflow-x:clip;max-width:100%}
 .ew-flow i{font-style:normal;color:var(--accent);font-weight:800}
 .ew-note{margin:0;font-size:.88rem;color:var(--muted);line-height:1.55}
 .ew-arrow{text-align:center;font-size:.82rem;font-weight:700;color:var(--accent)}
-.ov-euk-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:7px}
-.em-item{padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.ov-euk-map{display:flex;flex-wrap:wrap;gap:8px}
+.em-item{flex:1 1 160px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .em-item b{font-size:.88rem;color:var(--accent)}
 .em-item span{font-size:.8rem;color:var(--muted)}
 
@@ -471,12 +475,13 @@ mark.kw{background:rgba(240,154,138,.18);color:#ff6b6b;font-weight:700;padding:0
   .notes h2.ppt-title{font-size:1.18rem}
   .ppt-kbd-hint,.ov-carr{display:none}
   .fd-where{margin-left:0}
+  .fork-pills.n-7 .fork-pill,.fork-pills.n-6 .fork-pill,.fork-pills.n-5 .fork-pill{flex:1 1 calc(33.333% - 8px)}
 }
 @media (max-width:560px){
   main{padding:16px 12px 64px}
   .mb-trail-grid{grid-template-columns:1fr}
   .dr-mm{grid-template-columns:1fr}
-  .fork-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fork-pills .fork-pill{flex:1 1 calc(50% - 8px)!important;min-width:120px}
 }
 </style>
 </head>
@@ -1144,6 +1149,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <rect x="4" y="135" width="252" height="28" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/>
   <text x="130" y="153" fill="var(--ink)" font-size="10.2" font-weight="600" text-anchor="middle">共同點：親核攻擊 → 生成與斷裂磷酸雙酯鍵</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1177,6 +1183,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="複製的四大規則" preserveAspectRatio="xMidYMid meet"><line x1="12" y1="26" x2="54" y2="26" stroke="var(--muted)" stroke-width="2.2"/><line x1="12" y1="31" x2="54" y2="31" stroke="var(--accent)" stroke-width="2.2"/><line x1="70" y1="26" x2="112" y2="26" stroke="var(--accent)" stroke-width="2.2"/><line x1="70" y1="31" x2="112" y2="31" stroke="var(--muted)" stroke-width="2.2"/><text x="62" y="52" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">semiconservative</text><text x="62" y="66" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">舊股 + 新股</text><circle cx="190" cy="27" r="19" fill="none" stroke="var(--muted)" stroke-width="2.2"/><path d="M 178 12 A 19 19 0 0 1 202 12" fill="none" stroke="var(--accent)" stroke-width="2.6"/><line x1="177" y1="13" x2="172.0" y2="18.7" stroke="var(--accent)" stroke-width="1.3"/><polygon points="170,21 171.6,15.2 175.5,18.7" fill="var(--accent)"/><line x1="203" y1="13" x2="208.0" y2="18.7" stroke="var(--accent)" stroke-width="1.3"/><polygon points="210,21 204.5,18.7 208.4,15.2" fill="var(--accent)"/><circle cx="190" cy="8" r="3" fill="var(--bad)"/><text x="190" y="52" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">origin 雙向</text><text x="190" y="66" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">從同一點往兩邊</text><line x1="12" y1="98" x2="112" y2="98" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round"/><line x1="12" y1="103" x2="112" y2="103" stroke="var(--muted)" stroke-width="2.2" stroke-opacity="0.55" stroke-linecap="round"/><line x1="16" y1="112" x2="101.0" y2="112.0" stroke="var(--accent)" stroke-width="2.0"/><polygon points="104,112 98.6,114.6 98.6,109.4" fill="var(--accent)"/><text x="10" y="126" fill="var(--muted)" font-size="9" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">5′</text><text x="104" y="126" fill="var(--muted)" font-size="9" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">3′</text><text x="62" y="142" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">一律 5′→3′</text><line x1="140" y1="96" x2="238" y2="96" stroke="var(--accent)" stroke-width="2.2"/><line x1="140" y1="112" x2="166" y2="112" stroke="var(--accent)" stroke-width="2.2"/><line x1="172" y1="112" x2="198" y2="112" stroke="var(--accent)" stroke-width="2.2"/><line x1="206" y1="112" x2="232" y2="112" stroke="var(--accent)" stroke-width="2.2"/><text x="189" y="142" fill="var(--accent)" font-size="9.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">semi-discontinuous</text><text x="189" y="126" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">一股連續、一股分段</text></svg></div>
+        
       </div>
     </div>
     
@@ -1204,6 +1211,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Meselson–Stahl:要看第二代才分得出半保留" preserveAspectRatio="xMidYMid meet"><rect x="16" y="18" width="26" height="100" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="29" y="132" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">親代</text><rect x="56" y="18" width="26" height="100" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="69" y="132" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">第一代</text><rect x="96" y="18" width="26" height="100" rx="6" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/><text x="109" y="132" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">第二代</text><rect x="18" y="96" width="22" height="8" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><rect x="58" y="66" width="22" height="8" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><rect x="98" y="66" width="22" height="8" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><rect x="98" y="36" width="22" height="8" rx="2" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="6" y="30" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">輕</text><text x="6" y="116" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">重</text><line x1="120" y1="40" x2="143" y2="40" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="120" cy="40" r="2.2" fill="var(--good)"/><text x="146" y="42" fill="var(--good)" font-size="10.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">hybrid + light</text><text x="146" y="54" fill="var(--muted)" font-size="9.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">= 半保留</text><line x1="80" y1="70" x2="143" y2="83.5" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="80" cy="70" r="2.2" fill="var(--accent)"/><text x="146" y="96" fill="var(--accent)" font-size="10.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">只有 hybrid</text><text x="146" y="108" fill="var(--muted)" font-size="9.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">排除 conservative</text><text x="8" y="148" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">全 hybrid 才是 dispersive(已排除)</text></svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1264,6 +1272,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="144" y="123" fill="var(--muted)" font-size="8.8">電顯下看到的結構：</text>
   <text x="144" y="138" fill="var(--ink)" font-size="9.6" font-weight="600">denaturation bubble</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1340,6 +1349,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="18" y="129" fill="var(--ink)" font-size="9.8" font-weight="600">pyrophosphatase 水解 PPi → 反應不可逆</text>
   <text x="18" y="146" fill="var(--accent)" font-size="9.5" font-weight="600">每接 1 個核苷酸：淨耗 2 個高能磷酸鍵</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1409,6 +1419,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <rect x="6" y="132" width="248" height="27" rx="6" fill="var(--bg)" fill-opacity=".65" stroke="var(--line)" stroke-width="1"/>
   <text x="130" y="149" fill="var(--ink)" font-size="9.6" font-weight="600" text-anchor="middle">聚合酶沒有 3′→5′ 合成版，只好把其中一股倒著做</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1528,6 +1539,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
 
   <text x="130" y="158" fill="var(--muted)" font-size="9" text-anchor="middle">方向名稱 ＝「從哪一端往哪邊啃」</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1592,6 +1604,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="136" y="142" fill="var(--good)" font-size="10.2" font-weight="700">Thumb</text>
   <text x="136" y="154" fill="var(--muted)" font-size="9">固定 primer:template</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1625,6 +1638,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="聚合酶只要兩樣:template 與提供自由 3′-OH 的 primer" preserveAspectRatio="xMidYMid meet"><text x="8" y="16" fill="var(--muted)" font-size="9" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">可以:</text><line x1="8" y1="38" x2="104" y2="38" stroke="var(--muted)" stroke-width="2.4"/><line x1="8" y1="46" x2="52" y2="46" stroke="var(--good)" stroke-width="2.4"/><circle cx="55" cy="46" r="4.4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.4"/><line x1="62" y1="46" x2="81.0" y2="46.0" stroke="var(--accent)" stroke-width="1.4"/><polygon points="84,46 78.6,48.6 78.6,43.4" fill="var(--accent)"/><line x1="80" y1="38" x2="129" y2="38" stroke="var(--muted)" stroke-width="1" stroke-opacity=".75"/><circle cx="80" cy="38" r="2.2" fill="var(--muted)"/><text x="132" y="24" fill="var(--muted)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">template</text><text x="132" y="36" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">依 Watson–Crick 配對</text><line x1="55" y1="50" x2="129" y2="50.5" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="55" cy="50" r="2.2" fill="var(--good)"/><text x="132" y="62" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">primer 的 3′-OH</text><text x="132" y="74" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DNA 或 RNA 都行</text><text x="8" y="92" fill="var(--muted)" font-size="9" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">不行:</text><line x1="8" y1="112" x2="104" y2="112" stroke="var(--muted)" stroke-width="2.4"/><line x1="50" y1="106" x2="62" y2="118" stroke="var(--bad)" stroke-width="1.8"/><line x1="50" y1="118" x2="62" y2="106" stroke="var(--bad)" stroke-width="1.8"/><line x1="70" y1="112" x2="129" y2="112" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="70" cy="112" r="2.2" fill="var(--bad)"/><text x="132" y="112" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">沒有 primer</text><text x="132" y="124" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">就無法起始</text><text x="8" y="142" fill="var(--ink)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">複製時的 primer 多數是 RNA</text></svg></div>
+        
       </div>
     </div>
     
@@ -1702,6 +1716,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="136" y="141" fill="var(--ink)" font-size="10.2" font-weight="700">保守 Asp 殘基</text>
   <text x="136" y="154" fill="var(--muted)" font-size="9">負責抓住兩個 Mg²⁺</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -1729,6 +1744,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="準確度三層:幾何 → 3′→5′ 校對 → mismatch repair" preserveAspectRatio="xMidYMid meet"><rect x="8" y="18" width="120" height="28" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.1"/><text x="16" y="37" fill="var(--ink)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">① 鹼基配對幾何</text><text x="150" y="37" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">錯誤率 10⁻⁴</text><line x1="68.0" y1="48" x2="72.2" y2="53.6" stroke="var(--muted)" stroke-width="1.2"/><polygon points="74.0,56 68.7,53.2 72.8,50.1" fill="var(--muted)"/><rect x="20" y="58" width="108" height="28" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/><text x="28" y="77" fill="var(--accent)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">② 3′→5′ 校對</text><text x="150" y="77" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">錯誤率 10⁻⁶</text><line x1="74.0" y1="88" x2="78.2" y2="93.6" stroke="var(--muted)" stroke-width="1.2"/><polygon points="80.0,96 74.7,93.2 78.8,90.1" fill="var(--muted)"/><rect x="32" y="98" width="96" height="28" rx="5" fill="var(--surface)" stroke="var(--good)" stroke-width="1.1"/><text x="40" y="117" fill="var(--ink)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">③ mismatch repair</text><text x="150" y="117" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">錯誤率 10⁻⁹</text><text x="150" y="56" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">× 100–1,000</text><text x="150" y="96" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">× 1,000</text><text x="8" y="142" fill="var(--muted)" font-size="9" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">「準」靠這三層;「快」靠 clamp,是兩回事</text></svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -1764,7 +1780,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <li><span class="en-n">1</span><div class="en-body"><b>5′→3′ 聚合酶活性</b>（Klenow 保留）</div></li><li><span class="en-n">2</span><div class="en-body"><b>3′→5′ exonuclease 校對活性</b>（Klenow 保留）</div></li><li><span class="en-n">3</span><div class="en-body"><b>5′→3′ exonuclease 活性</b>：移除 RNA primer 與 DNA 修復（<b>Klenow 去掉此活性</b> → 不能做 nick translation）</div></li>
     </ol>
     
-  </div></li><li><b>Nick translation</b>:Pol I 找到 nick,一邊用 <b>5′→3′ exo 把前方的 RNA primer / 受損段切掉</b>,一邊在後方合成 DNA,缺口往前「平移」;這是原核移除 RNA primer 與 DNA 修復的方式 <span class="hit">國考</span> <i>p.21</i></li><li>Pol I <b>不適合當複製主力</b>:速度約 600 nt/min 太慢,而且每個細胞有 &gt;400 copies。1970 年代 Cairns 分離出 <b>polA</b> 溫度敏感突變株仍能存活 → 證明 <b>Pol III 才是複製酵素</b>,Pol I 管修復;1999 年再找到 Pol IV、Pol V <i>p.22–23</i></li></ul>
+  </div></li><li><b>Nick translation</b>:Pol I 找到 nick,一邊用 <b>5′→3′ exo 把前方的 RNA primer / 受損段切掉</b>,一邊在後方合成 DNA,缺口往前「平移」;這是原核移除 RNA primer 與 DNA 修復的方式 <span class="hit">國考</span> <i>p.21</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 260 165" role="img" aria-label="完整 DNA Pol I 與 Klenow fragment 及 nick translation" preserveAspectRatio="xMidYMid meet">
@@ -1796,6 +1812,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="64" y="152" fill="var(--accent)" font-size="8.5" font-weight="600" text-anchor="middle">後方補 DNA →</text>
   <text x="144" y="152" fill="var(--good)" font-size="8.5" font-weight="600" text-anchor="middle">✂ 切前方 RNA</text>
 </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li>Pol I <b>不適合當複製主力</b>:速度約 600 nt/min 太慢,而且每個細胞有 &gt;400 copies。1970 年代 Cairns 分離出 <b>polA</b> 溫度敏感突變株仍能存活 → 證明 <b>Pol III 才是複製酵素</b>,Pol I 管修復;1999 年再找到 Pol IV、Pol V <i>p.22–23</i></li></ul>
       </div>
     </div>
     
@@ -1825,7 +1842,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span>Pol IV / Pol V 缺乏 3′→5′ exonuclease</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>無法進行即時校對（proofreading）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>Translesion synthesis（TLS）錯誤率高達 ~1/1,000（見 25.5）</span></div>
     </div>
     
-  </div></li><li>Pol III 是五種裡最大的:講義 p.22 的表列 <b>Mr 1,065,400</b>,p.25 的複製叉蛋白表則把 holoenzyme 列為 <b>791,500</b> — 兩張表的計算範圍不同(是否把每種次單元的多個拷貝都算進去),<b>考試照表作答即可</b>。Pol III holoenzyme 共 <b>9 種次單元</b> <i>p.22, 24–25</i></li><li class="mem">單獨的 core 只有 10 nt/s;裝上 clamp loader 與 β clamp 之後,holoenzyme 可達 <b>~1,000 nt/s</b> — 速度不是來自酵素變快,而是<b>不再掉落</b> <i>p.24</i></li></ul>
+  </div></li><li>Pol III 是五種裡最大的:講義 p.22 的表列 <b>Mr 1,065,400</b>,p.25 的複製叉蛋白表則把 holoenzyme 列為 <b>791,500</b> — 兩張表的計算範圍不同(是否把每種次單元的多個拷貝都算進去),<b>考試照表作答即可</b>。Pol III holoenzyme 共 <b>9 種次單元</b> <i>p.22, 24–25</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 202" role="img" aria-label="Pol III holoenzyme 三大組件與五種 E. coli 聚合酶">
@@ -1851,6 +1868,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="160" y="167" text-anchor="middle" fill="#6fc0da" font-size="10.5" font-weight="700">Pol III：主力複製 ｜ Pol II：備援修復</text>
     <text x="160" y="183" text-anchor="middle" fill="#f09a8a" font-size="10.5" font-weight="700">Pol IV / V（無校對）：SOS 跨損傷 TLS</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem">單獨的 core 只有 10 nt/s;裝上 clamp loader 與 β clamp 之後,holoenzyme 可達 <b>~1,000 nt/s</b> — 速度不是來自酵素變快,而是<b>不再掉落</b> <i>p.24</i></li></ul>
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2048,7 +2066,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   </div>
 
   <!-- 7 Clickable Protein Selector Cards (Responsive Wrap, ZERO Horizontal Scroll) -->
-  <div class="fork-pills" id="fork-pills" role="tablist" aria-label="複製叉七大蛋白選單">
+  <div class="fork-pills n-7" id="fork-pills" role="tablist" aria-label="複製叉七大蛋白選單">
     <button type="button" class="fork-pill on" data-fp="1" role="tab" aria-selected="true">
       <span class="fp-n" style="border-color:#f09a8a;color:#f09a8a">1</span>
       <span class="fp-name">DNA gyrase</span>
@@ -2109,12 +2127,6 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span><b>Helicase (DnaB)</b> 沿 lagging 模板解雙股</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>Gyrase (topo II)</b> 鬆掉前方正超螺旋</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span><b>SSB</b> 保護單股防黏回與降解</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Primase (DnaG)</b> 合成 RNA primer</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span><b>Pol III holoenzyme</b> 主力合成</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">6</span><span><b>Pol I</b> 換掉 Okazaki 處的 primer</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">7</span><span><b>DNA ligase</b> 封口 nick</span></div>
     </div>
     
-  </div></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>E. coli 複製三階段各自需要的專用零件</b><span class="hit">國考</span><i>p.26</i></div>
-    <ol class="ppt-enum">
-      <li><span class="en-n">1</span><div class="en-body"><b>Initiation（起始）</b>：origin（oriC）＋ DnaA·ATP ＋ DnaC 裝載 helicase（DnaB）</div></li><li><span class="en-n">2</span><div class="en-body"><b>Elongation（延長）</b>：helicase、primase、topo II（gyrase）、SSB、Pol III、Pol I、ligase</div></li><li><span class="en-n">3</span><div class="en-body"><b>Termination（終止）</b>：Tus–Ter 單向阻擋複製叉 ＋ topo II（topo IV）解開連環體</div></li>
-    </ol>
-    
   </div></li></ul>
       </div>
       <div class="ppt-col-fig">
@@ -2133,6 +2145,13 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="24" y="167" fill="#f09a8a" font-size="11.5" font-weight="800">③ Termination 終止</text>
     <text x="24" y="184" fill="#e6f1f6" font-size="10.5">Tus–Ter 單向擋叉 ＋ Topo IV 解連環（catenane）</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>E. coli 複製三階段各自需要的專用零件</b><span class="hit">國考</span><i>p.26</i></div>
+    <ol class="ppt-enum">
+      <li><span class="en-n">1</span><div class="en-body"><b>Initiation（起始）</b>：origin（oriC）＋ DnaA·ATP ＋ DnaC 裝載 helicase（DnaB）</div></li><li><span class="en-n">2</span><div class="en-body"><b>Elongation（延長）</b>：helicase、primase、topo II（gyrase）、SSB、Pol III、Pol I、ligase</div></li><li><span class="en-n">3</span><div class="en-body"><b>Termination（終止）</b>：Tus–Ter 單向阻擋複製叉 ＋ topo II（topo IV）解開連環體</div></li>
+    </ol>
+    
+  </div></li></ul>
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -2166,10 +2185,11 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>oriC 只有 245 bp</b>,裡面兩種元件:<b>DUE</b>(DNA unwinding element)= <b>三段 A=T rich 的 13 bp</b> 序列(consensus GATCTNTTNTTTT);<b>R sites</b> = <b>五段 9 bp</b> 的 DnaA 結合序列(consensus TT(A/T)TNCACC)。另有 I 位點與 IHF、FIS 結合位,排列為 DUE–R1–IHF–R5–I1–I2–R2–FIS–R3–I3–R4 <i>p.27</i></li><li class="mem">記法:<b>13-mer 是要被拆開的(DUE),9-mer 是用來抓 DnaA 的(R)</b>;DUE 富含 A=T 所以是最容易解開的地方 <i>p.27</i></li></ul>
+        <ul class="ppt-pts"><li><b>oriC 只有 245 bp</b>,裡面兩種元件:<b>DUE</b>(DNA unwinding element)= <b>三段 A=T rich 的 13 bp</b> 序列(consensus GATCTNTTNTTTT);<b>R sites</b> = <b>五段 9 bp</b> 的 DnaA 結合序列(consensus TT(A/T)TNCACC)。另有 I 位點與 IHF、FIS 結合位,排列為 DUE–R1–IHF–R5–I1–I2–R2–FIS–R3–I3–R4 <i>p.27</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="oriC 只有 245 bp:13 bp 的 DUE 被拆開,9 bp 的 R 位點抓 DnaA" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="54" x2="128" y2="54" stroke="var(--muted)" stroke-width="2.4"/><rect x="10" y="46" width="11" height="16" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><rect x="23" y="46" width="11" height="16" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><rect x="36" y="46" width="11" height="16" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><rect x="56" y="48" width="10" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><rect x="70" y="48" width="10" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><rect x="84" y="48" width="10" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><rect x="98" y="48" width="10" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><rect x="112" y="48" width="10" height="12" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/><line x1="8" y1="34" x2="128" y2="34" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 2"/><text x="68" y="30" fill="var(--muted)" font-size="8.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">245 bp</text><line x1="21" y1="46" x2="143" y2="42" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="21" cy="46" r="2.2" fill="var(--bad)"/><text x="146" y="26" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DUE × 3</text><text x="146" y="38" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">13 bp,A=T rich,被拆開</text><line x1="96" y1="60" x2="143" y2="64.5" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="96" cy="60" r="2.2" fill="var(--accent)"/><text x="146" y="76" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">R 位點 × 5</text><text x="146" y="88" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">9 bp,DnaA 的結合序列</text><text x="8" y="108" fill="var(--muted)" font-size="8.5" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DUE:GATCTNTTNTTTT</text><text x="8" y="122" fill="var(--muted)" font-size="8.5" text-anchor="start" font-family="var(--font-mono)" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">R:TT(A/T)TNCACC</text><text x="8" y="142" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">另有 I 位點與 IHF、FIS 結合位</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem">記法:<b>13-mer 是要被拆開的(DUE),9-mer 是用來抓 DnaA 的(R)</b>;DUE 富含 A=T 所以是最容易解開的地方 <i>p.27</i></li></ul>
       </div>
     </div>
     
@@ -2205,10 +2225,11 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span><b>DnaC</b>（AAA+ ATPase）充當 helicase loader</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>打開 <b>DnaB 六聚體</b>環套到單股 DNA 上</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>兩股各裝一個 DnaB → 啟動雙向複製叉</span></div>
     </div>
     
-  </div></li><li class="mem"><b>DnaB helicase 沿 lagging strand 前進</b>,把 leading strand 排除在中央通道外;三個狀態循環(ATP / ADP+Pi / EMPTY) <i>p.29</i></li></ul>
+  </div></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="8 個 DnaA·ATP 形成 open complex;DnaC 把 DnaB 套上兩股" preserveAspectRatio="xMidYMid meet"><path d="M 8 40 Q 40 16 68 40" fill="none" stroke="var(--muted)" stroke-width="2.2"/><path d="M 8 48 Q 40 72 68 48" fill="none" stroke="var(--muted)" stroke-width="2.2"/><line x1="68" y1="40" x2="124" y2="40" stroke="var(--muted)" stroke-width="2.2"/><line x1="68" y1="48" x2="124" y2="48" stroke="var(--muted)" stroke-width="2.2"/><circle cx="78" cy="66" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="92" cy="66" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="106" cy="66" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="120" cy="66" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="78" cy="80" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="92" cy="80" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="106" cy="80" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><circle cx="120" cy="80" r="5.6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><line x1="38" y1="28" x2="143" y2="28" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="38" cy="28" r="2.2" fill="var(--accent)"/><text x="146" y="22" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">open complex</text><text x="146" y="34" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">13-mer 被拉開</text><line x1="106" y1="66" x2="143" y2="66" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="106" cy="66" r="2.2" fill="var(--accent)"/><text x="146" y="62" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DnaA·ATP × 8</text><text x="146" y="74" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">纏繞造成正超螺旋</text><circle cx="34" cy="112" r="13" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.6"/><circle cx="34" cy="112" r="5" fill="var(--surface)" stroke="var(--good)" stroke-width="1.1"/><circle cx="68" cy="112" r="13" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.6"/><circle cx="68" cy="112" r="5" fill="var(--surface)" stroke="var(--good)" stroke-width="1.1"/><text x="8" y="138" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DnaC 把環打開,兩股各套一個</text><line x1="51" y1="99" x2="143" y2="99" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="51" cy="99" r="2.2" fill="var(--good)"/><text x="146" y="110" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">DnaB helicase</text><text x="146" y="122" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">兩個 → 雙向複製叉</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem"><b>DnaB helicase 沿 lagging strand 前進</b>,把 leading strand 排除在中央通道外;三個狀態循環(ATP / ADP+Pi / EMPTY) <i>p.29</i></li></ul>
       </div>
     </div>
     
@@ -2238,7 +2259,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span>DnaB 解開雙股</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>Primase (DnaG) 下 RNA primer</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>Clamp loader 裝上 β₂ clamp</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>SSB 穩定單股</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span>DNA gyrase 鬆掉前方正超螺旋</span></div>
     </div>
     
-  </div></li><li class="mem"><b>Primase 對 leading strand 只做一個 RNA primer</b>;lagging strand 每一段 Okazaki fragment 都要一個,所以 primase 跟著 DnaB 形成可移動的 <b>primosome</b> <span class="hit">國考</span> <i>p.36</i></li><li>Primase 是一種特化的 <b>RNA 聚合酶</b>,在單股模板上以 <b>「GTA」三聯體</b>為起始點 <i>p.36</i></li><li><b>SSB</b> 以<b>協同方式</b>結合單股:防止重新黏回、擋住降解、把單股拉直好讓 primase 工作;是原核複製的<b>必需</b>蛋白 <i>p.35</i></li></ul>
+  </div></li><li class="mem"><b>Primase 對 leading strand 只做一個 RNA primer</b>;lagging strand 每一段 Okazaki fragment 都要一個,所以 primase 跟著 DnaB 形成可移動的 <b>primosome</b> <span class="hit">國考</span> <i>p.36</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 260 165" role="img" aria-label="Elongation：DnaB、gyrase、SSB、primase 在複製叉的分工" preserveAspectRatio="xMidYMid meet">
@@ -2292,6 +2313,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="156" y="143" fill="var(--accent)" font-size="10.2" font-weight="700">lagging 股</text>
   <text x="156" y="155" fill="var(--muted)" font-size="8.8">每段都要 1 個 primer</text>
 </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li>Primase 是一種特化的 <b>RNA 聚合酶</b>,在單股模板上以 <b>「GTA」三聯體</b>為起始點 <i>p.36</i></li><li><b>SSB</b> 以<b>協同方式</b>結合單股:防止重新黏回、擋住降解、把單股拉直好讓 primase 工作;是原核複製的<b>必需</b>蛋白 <i>p.35</i></li></ul>
       </div>
     </div>
     
@@ -2321,7 +2343,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span>Pol III 裝載完成</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>Hda</b>（Homologous to DnaA）結合 β clamp</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>促使 DnaA 上的 ATP 水解</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>DnaA 從 oriC 解離 → 拆除起始複合物</span></div>
     </div>
     
-  </div></li><li>Lagging strand 彎成一個 loop(trombone model):holoenzyme 的<b>一套 core 專做 leading strand,另外兩套 core 在 Okazaki fragment 之間輪替</b> <i>p.33, 37</i></li></ul>
+  </div></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 202" role="img" aria-label="Clamp loader 消耗 3 ATP 開關 beta clamp 並與 Hda 拆 DnaA">
@@ -2351,6 +2373,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="160" y="159" text-anchor="middle" fill="#e6f1f6" font-size="10">• Hda 結合 β clamp → 促 DnaA 水解 ATP → 拆起始複合物</text>
     <text x="160" y="177" text-anchor="middle" fill="#e6f1f6" font-size="10">• Lagging 股彎成 loop：1 套 core 做 Lead、2 套輪替做 Lag</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li>Lagging strand 彎成一個 loop(trombone model):holoenzyme 的<b>一套 core 專做 leading strand,另外兩套 core 在 Okazaki fragment 之間輪替</b> <i>p.33, 37</i></li></ul>
       </div>
     </div>
     
@@ -2414,6 +2437,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <rect x="134" y="135" width="112" height="18" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1"/>
   <text x="190" y="147.5" fill="var(--good)" font-size="8.6" font-weight="600" text-anchor="middle">真核 ATP → AMP + PPi</text>
 </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl" id="det-25-3-primer"><table>
@@ -2443,16 +2467,17 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>Termination</b>:<b>Ter 區</b>有 10 個相關位點 TerA–TerJ,各約 20 bp;<b>Tus</b>(Terminus Utilization Substance)結合 Ter。一個複製週期<b>只有一組 Tus–Ter 真正發揮作用</b>,而且<b>只阻擋從單一方向來的複製叉</b>,目的是防止過度複製 <i>p.40</i></li><li>結束後兩條子環會纏成 <b>catenane</b>(連環體),必須靠 <b>topoisomerase IV</b>(type II)分開 <i>p.41</i></li><li class="is-struct mem"><div class="st-block">
+        <ul class="ppt-pts"><li><b>Termination</b>:<b>Ter 區</b>有 10 個相關位點 TerA–TerJ,各約 20 bp;<b>Tus</b>(Terminus Utilization Substance)結合 Ter。一個複製週期<b>只有一組 Tus–Ter 真正發揮作用</b>,而且<b>只阻擋從單一方向來的複製叉</b>,目的是防止過度複製 <i>p.40</i></li><li>結束後兩條子環會纏成 <b>catenane</b>(連環體),必須靠 <b>topoisomerase IV</b>(type II)分開 <i>p.41</i></li></ul>
+      </div>
+      <div class="ppt-col-fig">
+        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Tus–Ter 單向擋叉、topo IV 解 catenane、SeqA 擋住再起始" preserveAspectRatio="xMidYMid meet"><circle cx="40" cy="40" r="28" fill="none" stroke="var(--muted)" stroke-width="2.2"/><rect x="34" y="8" width="13" height="8" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><rect x="34" y="64" width="13" height="8" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><line x1="22" y1="58" x2="27.9" y2="63.9" stroke="var(--accent)" stroke-width="1.2"/><polygon points="30,66 24.3,64.0 28.0,60.3" fill="var(--accent)"/><line x1="58" y1="58" x2="52.1" y2="63.9" stroke="var(--accent)" stroke-width="1.2"/><polygon points="50,66 52.0,60.3 55.7,64.0" fill="var(--accent)"/><line x1="47" y1="68" x2="97" y2="42" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="47" cy="68" r="2.2" fill="var(--bad)"/><text x="100" y="26" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Tus–Ter</text><text x="100" y="38" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">只擋單一方向</text><circle cx="38" cy="112" r="16" fill="none" stroke="var(--muted)" stroke-width="2.2"/><circle cx="62" cy="112" r="16" fill="none" stroke="var(--accent)" stroke-width="2.2"/><line x1="62" y1="96" x2="97" y2="96" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="62" cy="96" r="2.2" fill="var(--accent)"/><text x="100" y="96" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">catenane</text><text x="100" y="108" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">要 topo IV 才分得開</text><line x1="8" y1="138" x2="92" y2="138" stroke="var(--muted)" stroke-width="2"/><line x1="8" y1="144" x2="92" y2="144" stroke="var(--muted)" stroke-width="2" stroke-opacity=".5"/><circle cx="24" cy="138" r="3" fill="var(--good)"/><circle cx="52" cy="138" r="3" fill="var(--good)"/><circle cx="80" cy="138" r="3" fill="var(--good)"/><text x="100" y="134" fill="var(--good)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Dam 甲基化 GATC</text><text x="100" y="146" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">新股沒甲基 → SeqA 鎖住 oriC</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
     <div class="st-hd"><b>E. coli 防止「剛複製完又再複製」的因果鏈（Dam + SeqA）</b><span class="hit">國考</span><i>p.42</i></div>
     <div class="ppt-seq">
       <div class="sq-node"><span class="sq-n">1</span><span><b>Dam methylase</b> 甲基化親代股 GATC 的腺嘌呤 N⁶</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>剛複製完新生股尚未甲基化 → oriC 呈<b>半甲基化</b></span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span><b>SeqA</b> 專一結合半甲基化 GATC，擋住 DnaA·ATP 結合 oriC</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span>待 SeqA 解離、Dam 補完新股甲基化後才准許重新起始</span></div>
     </div>
     
   </div></li></ul>
-      </div>
-      <div class="ppt-col-fig">
-        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Tus–Ter 單向擋叉、topo IV 解 catenane、SeqA 擋住再起始" preserveAspectRatio="xMidYMid meet"><circle cx="40" cy="40" r="28" fill="none" stroke="var(--muted)" stroke-width="2.2"/><rect x="34" y="8" width="13" height="8" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><rect x="34" y="64" width="13" height="8" rx="2" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.3"/><line x1="22" y1="58" x2="27.9" y2="63.9" stroke="var(--accent)" stroke-width="1.2"/><polygon points="30,66 24.3,64.0 28.0,60.3" fill="var(--accent)"/><line x1="58" y1="58" x2="52.1" y2="63.9" stroke="var(--accent)" stroke-width="1.2"/><polygon points="50,66 52.0,60.3 55.7,64.0" fill="var(--accent)"/><line x1="47" y1="68" x2="97" y2="42" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="47" cy="68" r="2.2" fill="var(--bad)"/><text x="100" y="26" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Tus–Ter</text><text x="100" y="38" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">只擋單一方向</text><circle cx="38" cy="112" r="16" fill="none" stroke="var(--muted)" stroke-width="2.2"/><circle cx="62" cy="112" r="16" fill="none" stroke="var(--accent)" stroke-width="2.2"/><line x1="62" y1="96" x2="97" y2="96" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="62" cy="96" r="2.2" fill="var(--accent)"/><text x="100" y="96" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">catenane</text><text x="100" y="108" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">要 topo IV 才分得開</text><line x1="8" y1="138" x2="92" y2="138" stroke="var(--muted)" stroke-width="2"/><line x1="8" y1="144" x2="92" y2="144" stroke="var(--muted)" stroke-width="2" stroke-opacity=".5"/><circle cx="24" cy="138" r="3" fill="var(--good)"/><circle cx="52" cy="138" r="3" fill="var(--good)"/><circle cx="80" cy="138" r="3" fill="var(--good)"/><text x="100" y="134" fill="var(--good)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Dam 甲基化 GATC</text><text x="100" y="146" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">新股沒甲基 → SeqA 鎖住 oriC</text></svg></div>
       </div>
     </div>
     
@@ -2574,6 +2599,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="126" y="88" fill="var(--good)" font-size="10.2" font-weight="700">一條染色體多個 origin</text>
   <text x="126" y="147" fill="var(--muted)" font-size="8.8">實心＝本次啟動・空心＝備用</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -2607,6 +2633,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="G1 的 licensing:ORC → Cdc6/Cdt1 → 兩個 Mcm2-7 = pre-RC" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="24" x2="110" y2="24" stroke="var(--muted)" stroke-width="2.2"/><line x1="8" y1="64" x2="110" y2="64" stroke="var(--muted)" stroke-width="2.2"/><line x1="8" y1="104" x2="110" y2="104" stroke="var(--muted)" stroke-width="2.2"/><rect x="40" y="16" width="30" height="12" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="55" y="25" fill="var(--accent)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ORC</text><rect x="40" y="56" width="30" height="12" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="55" y="65" fill="var(--accent)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ORC</text><rect x="74" y="50" width="30" height="12" rx="3" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="89" y="59" fill="var(--good)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Cdc6</text><rect x="74" y="64" width="30" height="12" rx="3" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.3"/><text x="89" y="73" fill="var(--good)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Cdt1</text><rect x="40" y="96" width="30" height="12" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/><text x="55" y="105" fill="var(--accent)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ORC</text><circle cx="80" cy="96" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="80" cy="96" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/><circle cx="100" cy="96" r="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/><circle cx="100" cy="96" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1"/><line x1="20" y1="30" x2="20.0" y2="45.0" stroke="var(--muted)" stroke-width="1.2"/><polygon points="20,48 17.4,42.6 22.6,42.6" fill="var(--muted)"/><line x1="20" y1="70" x2="20.0" y2="85.0" stroke="var(--muted)" stroke-width="1.2"/><polygon points="20,88 17.4,82.6 22.6,82.6" fill="var(--muted)"/><line x1="55" y1="16" x2="123" y2="16" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="55" cy="16" r="2.2" fill="var(--accent)"/><text x="126" y="20" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">ORC</text><text x="126" y="32" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">認出 replicator</text><line x1="104" y1="56" x2="123" y2="56" stroke="var(--good)" stroke-width="1" stroke-opacity=".75"/><circle cx="104" cy="56" r="2.2" fill="var(--good)"/><text x="126" y="62" fill="var(--good)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Cdc6 與 Cdt1</text><text x="126" y="74" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">licensing factor</text><line x1="110" y1="96" x2="123" y2="96" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="110" cy="96" r="2.2" fill="var(--accent)"/><text x="126" y="104" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">Mcm2-7 × 2</text><text x="126" y="116" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">裝好就是 pre-RC</text><text x="8" y="142" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">只能在 G1、CDK 低的時候裝</text></svg></div>
+        
       </div>
     </div>
     
@@ -2674,6 +2701,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="126" y="140" fill="var(--ink)" font-size="9" font-weight="600">再組上 Pol α / Primase</text>
   <text x="126" y="153" fill="var(--ink)" font-size="9" font-weight="600">與 Pol δ 開始複製</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -2707,6 +2735,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="低 CDK 才准裝 helicase、高 CDK 才准開:所以一週期只複製一次" preserveAspectRatio="xMidYMid meet"><line x1="8" y1="92" x2="178" y2="92" stroke="var(--line)" stroke-width="1.2"/><path d="M 8 84 L 62 84 L 78 34 L 150 34 L 166 80" fill="none" stroke="var(--bad)" stroke-width="2.2"/><text x="8" y="78" fill="var(--bad)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">CDK</text><rect x="8" y="98" width="62" height="16" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="39" y="109" fill="var(--accent)" font-size="8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">G1</text><rect x="74" y="98" width="88" height="16" rx="4" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="118" y="109" fill="var(--good)" font-size="8" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">S</text><line x1="40" y1="84" x2="173" y2="92.5" stroke="var(--accent)" stroke-width="1" stroke-opacity=".75"/><circle cx="40" cy="84" r="2.2" fill="var(--accent)"/><text x="176" y="104" fill="var(--accent)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">低 CDK</text><text x="176" y="116" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">准裝 helicase</text><line x1="110" y1="34" x2="173" y2="34" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="110" cy="34" r="2.2" fill="var(--bad)"/><text x="176" y="26" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">高 CDK</text><text x="176" y="38" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">准開但禁止再裝</text><text x="8" y="130" fill="var(--ink)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">高 CDK 抑制 ORC、Cdc6、Cdt1</text><text x="8" y="144" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">→ S 期不可能再裝新的 helicase</text></svg></div>
+        
       </div>
     </div>
     
@@ -2769,6 +2798,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <rect x="12" y="164" width="296" height="28" rx="7" fill="#121d23" stroke="#2c4350" stroke-width="1.2"/>
     <text x="160" y="182" text-anchor="middle" fill="#e6f1f6" font-size="11" font-weight="700">口訣：ε = End (Leading) ・ δ = Delayed (Lagging)</text>
   </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl" id="det-25-4-euk"><table>
@@ -2837,6 +2867,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <rect x="14" y="154" width="292" height="34" rx="8" fill="#121d23" stroke="#2c4350" stroke-width="1.3"/>
     <text x="160" y="175" text-anchor="middle" fill="#e6f1f6" font-size="11" font-weight="700">防止染色體逐代變短・重建 3′ 突出端供 T loop 保護</text>
   </svg></div>
+        
       </div>
     </div>
     
@@ -2913,13 +2944,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li>為什麼 DNA 特別要修?蛋白與 RNA 壞了可以重做,<b>DNA 是不可取代的資訊</b> — 細胞把 DNA 完整性排在最優先 <i>修 p.2</i></li><li><b>突變與癌</b>:<b>Driver mutation</b> 真正推動癌化,一個腫瘤約 <b>1–10 個</b>;<b>Passenger mutation</b> 只是搭便車,可達 <b>數十到十萬個</b>。來源包括內在過程、環境暴露、mutator phenotype 與化療本身 <i>修 p.3–4, 6</i></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>三種 Nonsilent Mutation（非靜默突變）</b><i>修 p.5</i></div>
-    <ol class="ppt-enum">
-      <li><span class="en-n">1</span><div class="en-body"><b>Missense（錯義突變）</b>：密碼子改變 → 換成不同胺基酸</div></li><li><span class="en-n">2</span><div class="en-body"><b>Nonsense（無義突變）</b>：變成終止碼 → 蛋白質提早截短</div></li><li><span class="en-n">3</span><div class="en-body"><b>Frameshift（移碼突變）</b>：非 3 倍數插入或缺失 → 讀框全面位移</div></li>
-    </ol>
-    
-  </div></li></ul>
+        <ul class="ppt-pts"><li>為什麼 DNA 特別要修?蛋白與 RNA 壞了可以重做,<b>DNA 是不可取代的資訊</b> — 細胞把 DNA 完整性排在最優先 <i>修 p.2</i></li><li><b>突變與癌</b>:<b>Driver mutation</b> 真正推動癌化,一個腫瘤約 <b>1–10 個</b>;<b>Passenger mutation</b> 只是搭便車,可達 <b>數十到十萬個</b>。來源包括內在過程、環境暴露、mutator phenotype 與化療本身 <i>修 p.3–4, 6</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 260 162" role="img" aria-label="Driver vs passenger mutation 與三種 nonsilent mutation" preserveAspectRatio="xMidYMid meet">
@@ -2975,6 +3000,13 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   </g>
   <text x="130" y="154" fill="var(--muted)" font-size="9" text-anchor="middle">以上三種皆為 nonsilent mutation（改變蛋白質）</text>
 </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>三種 Nonsilent Mutation（非靜默突變）</b><i>修 p.5</i></div>
+    <ol class="ppt-enum">
+      <li><span class="en-n">1</span><div class="en-body"><b>Missense（錯義突變）</b>：密碼子改變 → 換成不同胺基酸</div></li><li><span class="en-n">2</span><div class="en-body"><b>Nonsense（無義突變）</b>：變成終止碼 → 蛋白質提早截短</div></li><li><span class="en-n">3</span><div class="en-body"><b>Frameshift（移碼突變）</b>：非 3 倍數插入或缺失 → 讀框全面位移</div></li>
+    </ol>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -3008,6 +3040,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="Ames test 與修復基因缺陷造成的癌症" preserveAspectRatio="xMidYMid meet"><circle cx="34" cy="36" r="24" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.4"/><circle cx="104" cy="36" r="24" fill="var(--surface)" stroke="var(--bad)" stroke-width="1.6"/><circle cx="28" cy="30" r="2.6" fill="var(--muted)"/><circle cx="40" cy="42" r="2.6" fill="var(--muted)"/><circle cx="96" cy="26" r="2.6" fill="var(--bad)"/><circle cx="110" cy="30" r="2.6" fill="var(--bad)"/><circle cx="100" cy="44" r="2.6" fill="var(--bad)"/><circle cx="114" cy="42" r="2.6" fill="var(--bad)"/><circle cx="104" cy="34" r="2.6" fill="var(--bad)"/><circle cx="92" cy="38" r="2.6" fill="var(--bad)"/><circle cx="116" cy="32" r="2.6" fill="var(--bad)"/><circle cx="98" cy="50" r="2.6" fill="var(--bad)"/><text x="34" y="70" fill="var(--muted)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">對照</text><text x="104" y="70" fill="var(--bad)" font-size="8" text-anchor="middle" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">加入待測物</text><line x1="118" y1="24" x2="143" y2="24" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="118" cy="24" r="2.2" fill="var(--bad)"/><text x="146" y="22" fill="var(--bad)" font-size="9.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">回復菌落變多</text><text x="146" y="34" fill="var(--muted)" font-size="8.0" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">= 致突變性強</text><text x="8" y="88" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">his 突變的 Salmonella 回復了</text><line x1="8" y1="96" x2="232" y2="96" stroke="var(--line)" stroke-width="1"/><rect x="8" y="103" width="52" height="12" rx="6" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.1"/><text x="34" y="112" fill="var(--bad)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">XP</text><text x="66" y="112" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">NER 壞掉</text><rect x="8" y="117" width="52" height="12" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.1"/><text x="34" y="126" fill="var(--accent)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">HNPCC</text><text x="66" y="126" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">MMR 壞掉</text><rect x="8" y="131" width="52" height="12" rx="6" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.1"/><text x="34" y="140" fill="var(--good)" font-size="7.5" text-anchor="middle" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">BRCA1/2</text><text x="66" y="140" fill="var(--muted)" font-size="8.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">雙股斷裂修復壞掉</text></svg></div>
+        
       </div>
     </div>
     
@@ -3064,6 +3097,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <text x="68" y="155" fill="#e6f1f6" font-size="10.5">修不完硬抄保命 → Pol IV/V・人類 Pol η</text>
     </g>
   </svg></div>
+        
       </div>
     </div>
     <div class="ppt-tbls"><div class="tbl"><table>
@@ -3099,12 +3133,6 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <div class="st-hd"><b>E. coli MMR 完整流程</b><i>修 p.13–14</i></div>
     <div class="ppt-seq">
       <div class="sq-node"><span class="sq-n">1</span><span><b>MutS</b> 掃描骨架、認出錯配扭曲</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>MutL</b> 結合 MutS，MutSL 滑動找半甲基化 GATC</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span><b>MutH</b> 切開未甲基化新生股 GATC 的 G 之 5′ 側</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>UvrD（helicase II）</b> 從切口解旋到 mismatch</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">5</span><span>Exonuclease 切除單股</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">6</span><span><b>Pol III 補齊 ＋ Ligase 封口</b></span></div>
-    </div>
-    
-  </div></li><li class="mem">解旋出來的單股<b>方向決定用哪個 exonuclease</b>:<b>5′→3′ 用 RecJ 或 ExoVII</b>;<b>3′→5′ 用 ExoI、ExoX 或 ExoVII</b>(ExoVII 兩邊都行)。整個過程<b>很耗能</b> <i>修 p.14</i></li><li class="is-struct"><div class="st-block">
-    <div class="st-hd"><b>真核 MMR 對應流程</b><i>修 p.14</i></div>
-    <div class="ppt-seq">
-      <div class="sq-node"><span class="sq-n">1</span><span><b>MSH2–MSH6</b> 認錯配與 1 bp 缺插；<b>MSH2–MSH3</b> 認 2–6 bp loop</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>MLH1–PMS2</b>（MutL homolog）在新生股切 nick</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>ExoVII / RecJ（5′→3′）或 ExoI（3′→5′）切除</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Pol δ/ε 補齊 ＋ Ligase I 封口</b></span></div>
     </div>
     
   </div></li></ul>
@@ -3161,6 +3189,13 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="130" y="134" fill="var(--ink)" font-size="9.5" font-weight="700" text-anchor="middle">MutS 認 → MutL 連 → MutH 切</text>
   <text x="130" y="149" fill="var(--muted)" font-size="8.8" text-anchor="middle">→ UvrD 解旋 → exo 切除 → Pol III 補 → ligase 封</text>
 </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem">解旋出來的單股<b>方向決定用哪個 exonuclease</b>:<b>5′→3′ 用 RecJ 或 ExoVII</b>;<b>3′→5′ 用 ExoI、ExoX 或 ExoVII</b>(ExoVII 兩邊都行)。整個過程<b>很耗能</b> <i>修 p.14</i></li><li class="is-struct"><div class="st-block">
+    <div class="st-hd"><b>真核 MMR 對應流程</b><i>修 p.14</i></div>
+    <div class="ppt-seq">
+      <div class="sq-node"><span class="sq-n">1</span><span><b>MSH2–MSH6</b> 認錯配與 1 bp 缺插；<b>MSH2–MSH3</b> 認 2–6 bp loop</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>MLH1–PMS2</b>（MutL homolog）在新生股切 nick</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>ExoVII / RecJ（5′→3′）或 ExoI（3′→5′）切除</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Pol δ/ε 補齊 ＋ Ligase I 封口</b></span></div>
+    </div>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -3221,6 +3256,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="18" y="132" fill="var(--ink)" font-size="9.2">約 1/250 人帶因・占所有大腸癌 ~15%</text>
   <text x="18" y="147" fill="var(--muted)" font-size="9">最常見突變基因：hMLH1 與 hMSH2</text>
 </svg></div>
+        
       </div>
     </div>
     
@@ -3250,16 +3286,17 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <li><span class="en-n">1</span><div class="en-body"><b>DNA glycosylase</b> 切斷 N-糖苷鍵拔掉壞鹼基（留下 AP site）</div></li><li><span class="en-n">2</span><div class="en-body"><b>AP endonuclease</b> 切開 AP site 的 5′ 側骨架</div></li><li><span class="en-n">3</span><div class="en-body"><b>DNA Pol I</b> 補上缺的核苷酸（留下單股 nick）</div></li><li><span class="en-n">4</span><div class="en-body"><b>DNA ligase</b> 封口完成修復</div></li>
     </ol>
     
-  </div></li><li class="is-struct"><div class="st-block">
+  </div></li></ul>
+      </div>
+      <div class="ppt-col-fig">
+        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="BER 四步:glycosylase → AP endonuclease → Pol I → ligase" preserveAspectRatio="xMidYMid meet"><rect x="8" y="8" width="104" height="22" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="14" y="18" fill="var(--good)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">① glycosylase</text><text x="118" y="18" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">切 N-糖苷鍵,拔掉壞鹼基</text><line x1="60" y1="31" x2="60.0" y2="32.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,35 57.4,29.6 62.6,29.6" fill="var(--muted)"/><rect x="8" y="34" width="104" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="14" y="44" fill="var(--accent)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">② AP endonuclease</text><text x="118" y="44" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">切 AP site 的 5′ 側</text><line x1="60" y1="57" x2="60.0" y2="58.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,61 57.4,55.6 62.6,55.6" fill="var(--muted)"/><rect x="8" y="60" width="104" height="22" rx="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><text x="14" y="70" fill="var(--muted)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">③ DNA pol I</text><text x="118" y="70" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">補上缺的核苷酸</text><line x1="60" y1="83" x2="60.0" y2="84.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,87 57.4,81.6 62.6,81.6" fill="var(--muted)"/><rect x="8" y="86" width="104" height="22" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="14" y="96" fill="var(--good)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">④ DNA ligase</text><text x="118" y="96" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">封掉 nick</text><line x1="8" y1="128" x2="112" y2="128" stroke="var(--muted)" stroke-width="2.2"/><rect x="52" y="120" width="14" height="10" rx="2" fill="var(--surface)" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="2 2"/><line x1="59" y1="120" x2="115" y2="120" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="59" cy="120" r="2.2" fill="var(--bad)"/><text x="118" y="124" fill="var(--bad)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">AP site</text><text x="118" y="136" fill="var(--muted)" font-size="7.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">糖與磷酸還在,只缺鹼基</text></svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct"><div class="st-block">
     <div class="st-hd"><b>人類四種 Uracil / 去胺相關 Glycosylase 分工</b><i>修 p.18</i></div>
     <ol class="ppt-enum">
       <li><span class="en-n">1</span><div class="en-body"><b>UNG</b>：移除複製時誤摻、取代 thymine 的 uracil</div></li><li><span class="en-n">2</span><div class="en-body"><b>hSMUG1</b>：專修單股 DNA 上的 uracil</div></li><li><span class="en-n">3</span><div class="en-body"><b>TDG 與 MBD4</b>：修復 cytosine 或 5-methylcytosine 去胺後與 guanine 錯配的 U 或 T</div></li>
     </ol>
     
   </div></li></ul>
-      </div>
-      <div class="ppt-col-fig">
-        <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 240 150" role="img" aria-label="BER 四步:glycosylase → AP endonuclease → Pol I → ligase" preserveAspectRatio="xMidYMid meet"><rect x="8" y="8" width="104" height="22" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="14" y="18" fill="var(--good)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">① glycosylase</text><text x="118" y="18" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">切 N-糖苷鍵,拔掉壞鹼基</text><line x1="60" y1="31" x2="60.0" y2="32.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,35 57.4,29.6 62.6,29.6" fill="var(--muted)"/><rect x="8" y="34" width="104" height="22" rx="5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/><text x="14" y="44" fill="var(--accent)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">② AP endonuclease</text><text x="118" y="44" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">切 AP site 的 5′ 側</text><line x1="60" y1="57" x2="60.0" y2="58.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,61 57.4,55.6 62.6,55.6" fill="var(--muted)"/><rect x="8" y="60" width="104" height="22" rx="5" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.2"/><text x="14" y="70" fill="var(--muted)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">③ DNA pol I</text><text x="118" y="70" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">補上缺的核苷酸</text><line x1="60" y1="83" x2="60.0" y2="84.0" stroke="var(--muted)" stroke-width="1.1"/><polygon points="60,87 57.4,81.6 62.6,81.6" fill="var(--muted)"/><rect x="8" y="86" width="104" height="22" rx="5" fill="var(--good-soft)" stroke="var(--good)" stroke-width="1.2"/><text x="14" y="96" fill="var(--good)" font-size="8.5" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">④ DNA ligase</text><text x="118" y="96" fill="var(--muted)" font-size="8" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">封掉 nick</text><line x1="8" y1="128" x2="112" y2="128" stroke="var(--muted)" stroke-width="2.2"/><rect x="52" y="120" width="14" height="10" rx="2" fill="var(--surface)" stroke="var(--bad)" stroke-width="1.3" stroke-dasharray="2 2"/><line x1="59" y1="120" x2="115" y2="120" stroke="var(--bad)" stroke-width="1" stroke-opacity=".75"/><circle cx="59" cy="120" r="2.2" fill="var(--bad)"/><text x="118" y="124" fill="var(--bad)" font-size="9" text-anchor="start" font-weight="600" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">AP site</text><text x="118" y="136" fill="var(--muted)" font-size="7.5" text-anchor="start" style="paint-order:stroke;stroke:var(--surface);stroke-width:3.2px;stroke-linejoin:round">糖與磷酸還在,只缺鹼基</text></svg></div>
       </div>
     </div>
     
@@ -3289,7 +3326,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span><b>UvrA + UvrB</b> 掃描扭曲（水解 ATP 後 UvrA 離開）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span><b>UvrC</b> 接上，在損傷 3′ 與 5′ 側各切一刀（距 12–13 nt）</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span><b>UvrD helicase</b> 拉掉受損單股片段</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">4</span><span><b>Pol II / Pol I 補齊 ＋ Ligase 封口</b></span></div>
     </div>
     
-  </div></li><li class="mem">切下來的長度:<b>E. coli 是 13-mer(−8 / +5)</b>;<b>人類是 29-mer(−23 / +6)</b>。真核還分 <b>GG-NER</b>(全基因體)與 <b>TC-NER</b>(轉錄偶聯),而且<b>兩個不同的核酸酶分別切 5′ 與 3′</b> <i>修 p.22</i></li></ul>
+  </div></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 202" role="img" aria-label="NER ABC excinuclease 兩側各切一刀">
@@ -3313,6 +3350,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="160" y="168" text-anchor="middle" fill="#e9c46a" font-size="11.5" font-weight="800">必考切除長度對比</text>
     <text x="160" y="184" text-anchor="middle" fill="#e6f1f6" font-size="10.5" font-weight="700">E. coli：13-mer (−8 / +5) ｜ 人類：29-mer (−23 / +6)</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="mem">切下來的長度:<b>E. coli 是 13-mer(−8 / +5)</b>;<b>人類是 29-mer(−23 / +6)</b>。真核還分 <b>GG-NER</b>(全基因體)與 <b>TC-NER</b>(轉錄偶聯),而且<b>兩個不同的核酸酶分別切 5′ 與 3′</b> <i>修 p.22</i></li></ul>
       </div>
     </div>
     
@@ -3342,13 +3380,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       <div class="sq-node"><span class="sq-n">1</span><span>RNA 聚合酶轉錄時撞到 DNA 損傷卡住</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">2</span><span>就地招募 CSA/CSB 等 NER 修復蛋白</span></div><span class="sq-arr" aria-hidden="true">→</span><div class="sq-node"><span class="sq-n">3</span><span>RNA pol 往後退或解離，讓修復複合物進場切除補封</span></div>
     </div>
     
-  </div></li><li>真核 NER 細節(參考):GG-NER 由 <b>XPC</b> 偵測扭曲並招來 <b>XPE 複合體(UV-DDB)</b>;TC-NER 由卡住的 RNA pol 招來 <b>CSA/CSB、XAB2、HMGN1</b>;<b>XPA</b> 做驗證(≈UvrB);<b>XPF 切 5′ 端</b>、<b>XPG 切 3′ 端</b>(≈UvrC);最後 <b>Pol ε/κ/δ + ligase</b> 補封 <i>修 p.24</i></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>NER 缺陷三大遺傳疾病（多數伴隨神經異常）</b><i>修 p.25</i></div>
-    <ol class="ppt-enum">
-      <li><span class="en-n">1</span><div class="en-body"><b>XPA ~ XPG 突變 → Xeroderma pigmentosum（XP 著色性乾皮症）</b>：日曬皮膚癌風險高 <b>&gt;1,000 倍</b></div></li><li><span class="en-n">2</span><div class="en-body"><b>XPB / XPD 突變 → Trichothiodystrophy（TTD 毛髮硫營養不良症）</b></div></li><li><span class="en-n">3</span><div class="en-body"><b>CSA / CSB 突變（影響 TC-NER）→ Cockayne's syndrome</b>：生長遲緩、神經異常、光敏感</div></li>
-    </ol>
-    
-  </div></li></ul>
+  </div></li><li>真核 NER 細節(參考):GG-NER 由 <b>XPC</b> 偵測扭曲並招來 <b>XPE 複合體(UV-DDB)</b>;TC-NER 由卡住的 RNA pol 招來 <b>CSA/CSB、XAB2、HMGN1</b>;<b>XPA</b> 做驗證(≈UvrB);<b>XPF 切 5′ 端</b>、<b>XPG 切 3′ 端</b>(≈UvrC);最後 <b>Pol ε/κ/δ + ligase</b> 補封 <i>修 p.24</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 202" role="img" aria-label="真核 NER 兩條路 GG-NER 與 TC-NER 及相關疾病">
@@ -3372,6 +3404,13 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="160" y="158" text-anchor="middle" fill="#f09a8a" font-size="11.5" font-weight="800">三大遺傳缺陷疾病</text>
     <text x="160" y="177" text-anchor="middle" fill="#e6f1f6" font-size="10" font-weight="600">XPA–G → XP（皮膚癌 &gt;1,000×）｜ CS → Cockayne ｜ XPB/D → TTD</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>NER 缺陷三大遺傳疾病（多數伴隨神經異常）</b><i>修 p.25</i></div>
+    <ol class="ppt-enum">
+      <li><span class="en-n">1</span><div class="en-body"><b>XPA ~ XPG 突變 → Xeroderma pigmentosum（XP 著色性乾皮症）</b>：日曬皮膚癌風險高 <b>&gt;1,000 倍</b></div></li><li><span class="en-n">2</span><div class="en-body"><b>XPB / XPD 突變 → Trichothiodystrophy（TTD 毛髮硫營養不良症）</b></div></li><li><span class="en-n">3</span><div class="en-body"><b>CSA / CSB 突變（影響 TC-NER）→ Cockayne's syndrome</b>：生長遲緩、神經異常、光敏感</div></li>
+    </ol>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -3411,15 +3450,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
       </div>
     </div>
     <div class="st-note">一個酵素只能修一個（自殺酵素），同時是自身基因的轉錄活化因子 → 高表現細胞對烷化劑更有抗性。</div>
-  </div></li><li><b>1-methyladenine 與 3-methylcytosine</b> 是 adenine / cytosine 的胺基被甲基化,<b>DNA 處於單股時特別容易發生</b> <i>修 p.29</i></li><li class="is-struct mem"><div class="st-block">
-    <div class="st-hd"><b>AlkB 氧化去甲基反應式（修 1-meA / 3-meC）</b><i>修 p.30</i></div>
-    <div class="ppt-eq in-bullet">
-      <div class="eq-rows">
-        <div class="eq-line"><span class="eq-term">α-KG + O₂</span> <span class="eq-arr">── AlkB (Fe²⁺) ──▶</span> <span class="eq-term hi">Succinate + CO₂</span></div><div class="eq-line"><span class="eq-term">鹼基-CH₃</span> <span class="eq-arr">── 羥化 ──▶</span> <span class="eq-term">鹼基-CH₂OH</span> <span class="eq-arr">──▶</span> <span class="eq-term hi">原 Adenine / Cytosine + HCHO（甲醛）</span></div>
-      </div>
-    </div>
-    
-  </div></li></ul>
+  </div></li><li><b>1-methyladenine 與 3-methylcytosine</b> 是 adenine / cytosine 的胺基被甲基化,<b>DNA 處於單股時特別容易發生</b> <i>修 p.29</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 320 202" role="img" aria-label="Direct repair 三大原地修復機制">
@@ -3436,6 +3467,15 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     <text x="24" y="162" fill="#62c39a" font-size="11.5" font-weight="800">3. AlkB（α-KG + Fe²⁺ + O₂ 氧化去甲基）</text>
     <text x="24" y="180" fill="#e6f1f6" font-size="10.5">修 1-meA / 3-meC → 產物 Succinate + CO₂ + HCHO</text>
   </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li class="is-struct mem"><div class="st-block">
+    <div class="st-hd"><b>AlkB 氧化去甲基反應式（修 1-meA / 3-meC）</b><i>修 p.30</i></div>
+    <div class="ppt-eq in-bullet">
+      <div class="eq-rows">
+        <div class="eq-line"><span class="eq-term">α-KG + O₂</span> <span class="eq-arr">── AlkB (Fe²⁺) ──▶</span> <span class="eq-term hi">Succinate + CO₂</span></div><div class="eq-line"><span class="eq-term">鹼基-CH₃</span> <span class="eq-arr">── 羥化 ──▶</span> <span class="eq-term">鹼基-CH₂OH</span> <span class="eq-arr">──▶</span> <span class="eq-term hi">原 Adenine / Cytosine + HCHO（甲醛）</span></div>
+      </div>
+    </div>
+    
+  </div></li></ul>
       </div>
     </div>
     
@@ -3459,7 +3499,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
     </div>
     <div class="ppt-grid">
       <div class="ppt-col-text">
-        <ul class="ppt-pts"><li><b>TLS 什麼時候啟動</b>:複製叉遇到太多損傷(雙股斷裂、cross-link、單股損傷、游離輻射、氧化反應)→ 只能用容易出錯的 translesion synthesis 硬做過去,代價是<b>引入突變</b> <i>修 p.32</i></li><li class="mem"><b>SOS response</b>(E. coli):所有複製叉卡住時誘導 <b>40 多種</b> SOS 蛋白(含 UvrA、UvrB)。<b>UmuC 與 UmuD</b> 要到 SOS 反應<b>晚期</b>才完全誘導;UmuD 被切成 <b>UmuD′</b>,與 <b>UmuC 及 RecA</b> 組成 <b>DNA polymerase V(UmuD′₂C·RecA)</b>;<i>dinB</i> 的 <b>Pol IV</b> 也同時被誘導。LexA repressor 被 RecA* 失活 <i>修 p.33–34</i></li><li class="mem">為什麼 TLS 容易錯?Pol IV / Pol V <b>沒有 exonuclease(不能校對)</b>,而且<b>活性位較寬鬆(accommodation 高)</b>,所以能把受損鹼基硬塞進去 — <b>錯誤率約 1/1,000</b>。β clamp 負責把 Pol III 換成 Pol IV/V,過了損傷再換回來 <i>修 p.34</i></li><li>人類的 TLS:<b>DNA pol η(eta)</b> 主要跨越 <b>cyclobutane T–T dimer</b>,傾向在對面<b>插入兩個 A</b>;<b>DNA pol β、ι(iota)、λ(lambda)</b> 在真核 BER 中有特殊角色 — 除聚合酶活性外還有 <b>5′-deoxyribose phosphate lyase</b> 活性,可移除 abasic site 並補上<b>常常只有 1 個核苷酸</b>的極短缺口 <i>修 p.35</i></li></ul>
+        <ul class="ppt-pts"><li><b>TLS 什麼時候啟動</b>:複製叉遇到太多損傷(雙股斷裂、cross-link、單股損傷、游離輻射、氧化反應)→ 只能用容易出錯的 translesion synthesis 硬做過去,代價是<b>引入突變</b> <i>修 p.32</i></li><li class="mem"><b>SOS response</b>(E. coli):所有複製叉卡住時誘導 <b>40 多種</b> SOS 蛋白(含 UvrA、UvrB)。<b>UmuC 與 UmuD</b> 要到 SOS 反應<b>晚期</b>才完全誘導;UmuD 被切成 <b>UmuD′</b>,與 <b>UmuC 及 RecA</b> 組成 <b>DNA polymerase V(UmuD′₂C·RecA)</b>;<i>dinB</i> 的 <b>Pol IV</b> 也同時被誘導。LexA repressor 被 RecA* 失活 <i>修 p.33–34</i></li><li class="mem">為什麼 TLS 容易錯?Pol IV / Pol V <b>沒有 exonuclease(不能校對)</b>,而且<b>活性位較寬鬆(accommodation 高)</b>,所以能把受損鹼基硬塞進去 — <b>錯誤率約 1/1,000</b>。β clamp 負責把 Pol III 換成 Pol IV/V,過了損傷再換回來 <i>修 p.34</i></li></ul>
       </div>
       <div class="ppt-col-fig">
         <div class="ppt-fig-box"><svg class="cf" viewBox="0 0 260 166" role="img" aria-label="TLS 與 SOS：Pol III 遇損傷卡住，β clamp 換手給 Pol IV / Pol V 硬做過去" preserveAspectRatio="xMidYMid meet">
@@ -3496,6 +3536,7 @@ Ch25 的五個小節,就是這個「又快又準」的要求被拆出來的五�
   <text x="16" y="132" fill="var(--muted)" font-size="9">② 活性位較寬鬆（把受損鹼基硬塞進去）</text>
   <text x="16" y="149" fill="var(--bad)" font-size="8.8" font-weight="600">E. coli SOS 晚期：UmuD′₂C · RecA ＝ Pol V</text>
 </svg></div>
+        <ul class="ppt-pts ppt-pts-right"><li>人類的 TLS:<b>DNA pol η(eta)</b> 主要跨越 <b>cyclobutane T–T dimer</b>,傾向在對面<b>插入兩個 A</b>;<b>DNA pol β、ι(iota)、λ(lambda)</b> 在真核 BER 中有特殊角色 — 除聚合酶活性外還有 <b>5′-deoxyribose phosphate lyase</b> 活性,可移除 abasic site 並補上<b>常常只有 1 個核苷酸</b>的極短缺口 <i>修 p.35</i></li></ul>
       </div>
     </div>
     
